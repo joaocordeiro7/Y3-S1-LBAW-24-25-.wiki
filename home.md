@@ -16,7 +16,7 @@
 ## Team
 
 * Rafael Campeão, up202207553@edu.fe.up.pt
-* Group member 2 name, email
+* João Cordeiro, up202205682@up.pt
 * Group member 3 name, email
 * Group member 4 name, email
 
