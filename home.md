@@ -1,6 +1,6 @@
 # The Bulletin
 
-> The name is being develop by a group of feup students as a product targeted at individual users that want to engage in discussions based around various different topics
+> The Bulltin is being develop by a group of feup students as a product targeted at individual users that want to engage in discussions based around different news topics
 
 ## Project Components
 
