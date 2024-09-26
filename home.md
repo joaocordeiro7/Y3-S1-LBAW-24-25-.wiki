@@ -1,6 +1,6 @@
 # The Bulletin
 
-> Project vision.
+> The name is being develop by a group of feup students as a product targeted at individual users that want to engage in discussions based around various different topics
 
 ## Project Components
 
@@ -15,7 +15,7 @@
 
 ## Team
 
-* Group member 1 name, email
+* Rafael Campeão, up202207553@edu.fe.up.pt
 * Group member 2 name, email
 * Group member 3 name, email
 * Group member 4 name, email
