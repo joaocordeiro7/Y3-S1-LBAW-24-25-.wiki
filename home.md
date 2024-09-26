@@ -1,4 +1,4 @@
-# Le Bulletin
+# The Bulletin
 
 > Project vision.
 
