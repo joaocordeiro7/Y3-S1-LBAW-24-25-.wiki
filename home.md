@@ -2,9 +2,9 @@
 
 > The Bulletin is being developed as a web-based platform for collaborative news management. Targeted at readers and content contributors, this system allows users to submit, vote on, and comment on news items. The platform also enables users to connect with others, filter news based on friendships or interests, and personalize their news feed.
 
- The system distinguishes between two user types: system managers and common users. System managers oversee content and user reports, while common users can post news, vote, comment, and interact with others. Users can follow other users, tags, and propose new topics.
+> The system distinguishes between two user types: system managers and common users. System managers oversee content and user reports, while common users can post news, vote, comment, and interact with others. Users can follow other users, tags, and propose new topics.
 
- The platform fosters a collaborative news ecosystem, where users help shape the news experience by contributing and voting. It includes a reputation system, responsive design for mobile and desktop, and ensures smooth navigation and interaction across devices.
+> The platform fosters a collaborative news ecosystem, where users help shape the news experience by contributing and voting. It includes a reputation system, responsive design for mobile and desktop, and ensures smooth navigation and interaction across devices.
 
 ## Project Components
 
@@ -25,4 +25,4 @@
 * Group member 4 name, email
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP104, 02/10/2024
