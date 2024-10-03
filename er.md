@@ -92,8 +92,9 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP104, 09/10/2024
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* João Cordeiro, 
+* Luana Lima, 
+* Miguel Neri,
+* Rafael Campeão, 
