@@ -23,7 +23,7 @@
 * Rafael Campeão, up202207553@edu.fe.up.pt
 * João Cordeiro, up202205682@up.pt
 * Miguel Neri, up202006475@up.pt
-* Group member 4 name, email
+* Luana Lima, up202206845@up.pt
 
 ***
 GROUP104, 02/10/2024
