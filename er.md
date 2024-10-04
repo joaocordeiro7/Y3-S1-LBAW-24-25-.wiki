@@ -23,8 +23,12 @@
 
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
-> Table identifying actors, including a brief description.
+![actors](uploads/bc3648efbbf562035761557e8c871868/actors.png)
+| Identifier | Description                      |
+| ---------- | -------------------------------- |
+| User       |                                  |
+| Visitor    |                                  |
+| 
 
 
 ### 2. User Stories
