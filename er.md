@@ -27,10 +27,10 @@
 | Identifier     | Description                      |
 | -------------- | -------------------------------- |
 | User           | A general term for individuals who access the platform to browse public news content. Users may be either authenticated or unauthenticated. Unauthenticated users can only view content but have no interaction capabilities. |
-| Visitor        |                                  |
-| Reader         |                                  |
-| Author         |                                  |
-| System Manager |                                  |
+| Visitor        | An unauthenticated user who can browse public news but cannot interact with content. Visitors have the option to register or sign in to unlock interaction features like commenting and voting. |
+| Reader         | An authenticated user who can fully interact with the platform by voting on, commenting on, and following news articles and other users. Readers primarily consume content but can engage with it through various interactions. They can potentially become authors by submitting news articles. |
+| Author         | A Reader who has published at least one news article. Authors can create, edit, and manage their own content in addition to all regular Reader functionalities (voting, commenting, following users). The distinction of Author only comes into play once a Reader contributes content to the platform. |
+| System Manager | An authenticated user with extended privileges, responsible for overseeing user management, content moderation, and handling reports or appeals. System Managers have all the capabilities of regular users (Reader/Author) but also ensure the platform functions correctly through supervisory tasks. |
 
 
 ### 2. User Stories
