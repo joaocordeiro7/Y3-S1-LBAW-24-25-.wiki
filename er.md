@@ -23,12 +23,14 @@
 
 ### 1. Actors
 
-![actors](uploads/bc3648efbbf562035761557e8c871868/actors.png)
-| Identifier | Description                      |
-| ---------- | -------------------------------- |
-| User       |                                  |
-| Visitor    |                                  |
-| 
+![actors.drawio](uploads/1fc230670db7e12229a3cb433a8d47c4/actors.drawio.png)
+| Identifier    | Description                      |
+| ------------- | -------------------------------- |
+| User          |                                  |
+| Visitor       |                                  |
+| Reader        |                                  |
+| Author        |                                  |
+| Administrator |                                  |
 
 
 ### 2. User Stories
