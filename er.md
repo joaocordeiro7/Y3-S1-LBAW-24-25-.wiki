@@ -23,10 +23,10 @@
 
 ### 1. Actors
 
-![actors](uploads/54e6f9ed12a9e7e0c15f113489fdfd60/actors.png)
+![Screenshot_from_2024-10-04_17-17-17](uploads/85384bfba56856c0c447c59e3432b8bc/Screenshot_from_2024-10-04_17-17-17.png)
 | Identifier     | Description                      |
 | -------------- | -------------------------------- |
-| User           |                                  |
+| User           | A general term for individuals who access the platform to browse public news content. Users may be either authenticated or unauthenticated. Unauthenticated users can only view content but have no interaction capabilities. |
 | Visitor        |                                  |
 | Reader         |                                  |
 | Author         |                                  |
