@@ -84,7 +84,15 @@
 | TR.03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
 | TR.04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
 #### 3.3. Restrictions
-
+| Identifier | Name                        | Description                                                                                                      |
+|------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
+| R.01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
+| R.02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |
+| R.03       | Deletion of Content          | Posts or comments with votes or responses cannot be deleted by their authors, which may limit a user's ability to retract or remove content they no longer wish to share. |
+| R.04       | Scalability Limits           | While the platform is designed for scalability, significant spikes in the number of active users or followers might temporarily degrade performance until additional resources are allocated. |
+| R.05       | OAuth/Third-Party Authentication | If integrating third-party services for authentication (like OAuth) is later considered, restrictions could arise from API rate limits, privacy policies, or dependency on external systems’ uptime. |
+| R.06       | Data Privacy Regulations     | All user data must comply with data protection laws (such as GDPR), which may limit the collection and use of personal data, and impose requirements on data deletion, consent, and access rights. |
+| R.07       | Voting Anonymity             | Voting on news and comments is anonymous, which could lead to potential abuse, such as "downvote brigades" targeting specific content or users. |
 
 ---
 
