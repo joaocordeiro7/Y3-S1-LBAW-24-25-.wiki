@@ -67,7 +67,15 @@
 > For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
 #### 3.1. Business rules
-
+| Identifier | Name                          | Description                                                                                 |
+|------------|-------------------------------|---------------------------------------------------------------------------------------------|
+| BR.101     | Anonymization on Deletion      | Upon account deletion, shared user data (e.g., comments, votes) is retained but anonymized.  |
+| BR.102     | Reputation Influence           | User reputation is determined by the number of likes and dislikes on their posts or comments.|
+| BR.103     | Content Deletion Restriction   | Users cannot delete posts or comments if they have received votes or comments from others.   |
+| BR.201     | Voting Limitations             | Users can vote on a news item or comment once and cannot vote on their own content.          |
+| BR.202     | Following-based Filtering           | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
+| BR.203     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
+| BR.204     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
 #### 3.2. Technical requirements
 
 #### 3.3. Restrictions
