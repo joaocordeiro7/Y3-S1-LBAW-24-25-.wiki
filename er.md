@@ -77,7 +77,12 @@
 | BR.203     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
 | BR.204     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
 #### 3.2. Technical requirements
-
+| Identifier | Name                | Description                                                                                           |
+|------------|---------------------|-------------------------------------------------------------------------------------------------------|
+| TR.01      | Performance          | The system should have response times shorter than 2 seconds to ensure the user's attention.           |
+| TR.02      | Robustness           | The system must be prepared to handle and continue operating when runtime errors occur.                |
+| TR.03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
+| TR.04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
 #### 3.3. Restrictions
 
 
