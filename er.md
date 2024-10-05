@@ -44,21 +44,28 @@
 
 
 
-#### 2.1. Actor 1
-
-#### 2.2. System Manager
+#### 2.4. Author
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US01        | Administer Accounts | High        | John Doe           | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
-|  US02        | Delete Accounts | Medium      | John Doe           | As an System Manager, I want to be able to delete user accounts, so that I can ban accounts from the site. |
-|  US03        | Block Users | Medium      | John Doe           | As an System Manager, I want to block users, so that I can stop them from posting. |
-|  US04        | Unblock Users | Medium      | John Doe           | As a System Manager, I want to unblock users, so that they can post again. |
-|  US05        | Administrator Account | Medium      | John Doe           | As a System Manager, I want to have an administrator account, so that I can have access to extra features beyond those available to users. |
-|  US06        | Manage Topic Proposals | Medium      | John Doe           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
-|  US07        | Manage Reports | Low         | John Doe           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
-|  US08        | Delete News | Low         | John Doe           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
+|  US52        | Create News Item | High        | John Doe           | As an author, I want to create a news item, so that I can share my news. |
+|  US53        | Edit my news | High        | John Doe           | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
+|  US54        | Delete my news | High        | John Doe           | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
+|  US55        | Add tags to my news | Medium      | John Doe           | As an author, I want to add tags to my news, so that they go to the correct categories. |
+|  US56        | Likes on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone likes my post, so that I can stay informed about how my contributions are being received. |
+|  US57        | Comments on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone comments on my posts, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
 
-#### 2.N. Actor n
+
+#### 2.5. System Manager
+| Identifier   | Name      | Priority    | Responsible        | Description                                           |
+| ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
+|  US58        | Administer Accounts | High        | John Doe           | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
+|  US59        | Delete Accounts | Medium      | John Doe           | As an System Manager, I want to be able to delete user accounts, so that I can ban accounts from the site. |
+|  US60        | Block Users | Medium      | John Doe           | As an System Manager, I want to block users, so that I can stop them from posting. |
+|  US61        | Unblock Users | Medium      | John Doe           | As a System Manager, I want to unblock users, so that they can post again. |
+|  US62        | Administrator Account | Medium      | John Doe           | As a System Manager, I want to have an administrator account, so that I can have access to extra features beyond those available to users. |
+|  US63        | Manage Topic Proposals | Medium      | John Doe           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
+|  US64        | Manage Reports | Low         | John Doe           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
+|  US65        | Delete News | Low         | John Doe           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
 
 
 ### 3. Supplementary Requirements
