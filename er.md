@@ -39,11 +39,18 @@
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 > Below is a template for presenting the user stories.
 
+
+System Manager
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US01        | US Name 1 | High        | Ana Alice          | As an \<actor\>, I want to \<what\>, so that \<why\>. |
-|  US02        | US Name 2 | Medium      | John Silva         | As an \<actor\>, I want to \<what\>, so that \<why\>. |
-|  US03        | US Name 3 | Low         | Francisco Alves    | As an \<actor\>, I want to \<what\>, so that \<why\>. |
+|  US01        | Delete Accounts | Medium      | John Doe           | As an System Manager, I want to be able to delete user accounts, so that I can ban accounts from the site. |
+|  US02        | Block Users | Medium      | John Doe           | As an System Manager, I want to block users, so that I can stop them from posting. |
+|  US03        | Unblock Users | Medium      | John Doe           | As a System Manager, I want to unblock users, so that they can post again. |
+|  US04        | Administer Accounts | High        | John Doe           | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
+|  US05        | Administrator Account | Medium      | John Doe           | As a System Manager, I want to have an administrator account, so that I can have access to extra features beyond those available to users. |
+|  US06        | Delete News | Low         | Francisco Alves    | As a System Manager, I want to delete a news item, so that I can moderate the site. |
+|  US07        | Manage Topic Proposals | Medium      | John Doe           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
+|  US08        | Manage Reports | Low         | John Doe           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
 
 
 #### 2.1. Actor 1
