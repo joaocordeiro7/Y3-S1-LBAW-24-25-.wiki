@@ -57,17 +57,17 @@ Table 2: Visitor User Stories
 |  US04        | See News Item | High        | Luana Lima           | As a user, I want to see a news item, so that I can read the entire article. |
 |  US05        | Exact Match Search | High        | João Cordeiro           | As a user, I want to search for news articles using an exact phrase, so that I can quickly find content that matches my specific query without unrelated results. |
 |  US06        | Full-Text Search | High        | João Cordeiro           | As a user, I want to perform a full-text search across all articles, so that I can find content that contains the keywords or phrases I'm looking for within the body of the text. |
-|  US07        | News Items Comments | Medium      | John Doe           | As a user, I want to view news item comments, so that I can see what other people think about that news article. |
-|  US08        | Recent News Feed | Medium      | John Doe           | As a user, I want to see the recent news feed, so that I can browse through the most recent topics. |
-|  US09        | Search News Items/Comments | Medium      | John Doe           | As a user, I want to be able to search for news items and comments, so that I can easily find what I’m looking for. |
-|  US10        | Search over Multiple Atributes | Medium      | John Doe           | As a user, I want to search for news articles using multiple attributes such as title, author, tags, and content, so that I can refine my search and find relevant results based on different criteria. |
-|  US11        | Search Filters | Medium      | John Doe           | As a user, I want to apply filters like date, popularity and tags to my search results, so that I can narrow down the results and find the most relevant articles quickly. |
-|  US12        | Placeholders in Form Input Fields | Medium      | John Doe           | As a user, I want to see helpful placeholders in form input fields, so that I can understand what information is expected and fill out forms correctly. |
-|  US13        | Contextual Error Messages | Medium      | John Doe           | As a user, I want to see clear and specific error messages related to the form field I am interacting with, so that I can easily correct mistakes without confusion. |
-|  US14        | Contextual Help | Medium      | John Doe           | As a user, I want to access quick contextual help (such as tooltips or pop-ups) near form inputs or features, so that I can get immediate assistance without leaving the page. |
-|  US15        | About Us | Medium      | John Doe           | As a user, I want to access an “About Us” section, so that I can learn more about the platform's mission, values, and the team behind it, helping me trust the platform. |
-|  US16        | Main Features | Medium      | John Doe           | As a user, I want to see a clear list or description of the platform’s main features, so that I can quickly understand the key functionalities and decide how to use the platform effectively. |
-|  US17        | Contacts | Medium      | John Doe           | As a user, I want to easily find contact information or a contact form, so that I can reach out to the support team or the platform administrators if I need help or have feedback. |
+|  US07        | View News Items Comments | Medium      | Miguel Neri           | As a user, I want to view news item comments, so that I can see what other people think about that news article. |
+|  US08        | Recent News Feed | Medium      | Miguel Neri           | As a user, I want to see the recent news feed, so that I can browse through the most recent topics. |
+|  US09        | Search News Items/Comments | Medium      | Miguel Neri           | As a user, I want to be able to search for news items and comments, so that I can easily find what I’m looking for. |
+|  US10        | Search over Multiple Atributes | Medium      | Miguel Neri           | As a user, I want to search for news articles using multiple attributes such as title, author, tags, and content, so that I can refine my search and find relevant results based on different criteria. |
+|  US11        | Search Filters | Medium      | Miguel Neri           | As a user, I want to apply filters like date, popularity and tags to my search results, so that I can narrow down the results and find the most relevant articles quickly. |
+|  US12        | Placeholders in Form Input Fields | Medium      | Miguel Neri           | As a user, I want to see helpful placeholders in form input fields, so that I can understand what information is expected and fill out forms correctly. |
+|  US13        | Contextual Error Messages | Medium      | Miguel Neri           | As a user, I want to see clear and specific error messages related to the form field I am interacting with, so that I can easily correct mistakes without confusion. |
+|  US14        | Contextual Help | Medium      | Miguel Neri           | As a user, I want to access quick contextual help (such as tooltips or pop-ups) near form inputs or features, so that I can get immediate assistance without leaving the page. |
+|  US15        | About Us | Medium      | Miguel Neri           | As a user, I want to access an “About Us” section, so that I can learn more about the platform's mission, values, and the team behind it, helping me trust the platform. |
+|  US16        | Main Features | Medium      | João Cordeiro           | As a user, I want to see a clear list or description of the platform’s main features, so that I can quickly understand the key functionalities and decide how to use the platform effectively. |
+|  US17        | Contacts | Medium      | João Cordeiro           | As a user, I want to easily find contact information or a contact form, so that I can reach out to the support team or the platform administrators if I need help or have feedback. |
 |  US18        | Ordering of Results | Low         | John Doe           | As a user, I want to sort my search results by different criteria such as date, relevance, and popularity, so that I can view the results in the order that is most useful to me. |
 
 Table 3: User User Stories
@@ -82,32 +82,32 @@ Table 3: User User Stories
 |  US22        | See Other Profiles | High        | Miguel Neri           | As a reader, I want to see other users profile, so that I can know more about them. |
 |  US23        | News Item Details | High        | Rafael Campeão           | As a reader, I want to see a news item details, so that I can see its author, the publication date and the votes. |
 |  US24        | Other Users News Feeds | High        | Miguel Neri           | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
-|  US25        | Delete My Account | Medium      | John Doe           | As a reader, I want to be able to delete my account, so that the system doesn’t keep my information. |
-|  US26        | Password Recovery | Medium      | John Doe           | As a reader, I want to have a password recuperation system, so that I don’t lose my account if I lose my password. |
-|  US27        | Profile Picture | Medium      | John Doe           | As a reader, I want to have a profile picture, so that other users can easily recognize me and I can personalize my account, making my interactions on the platform more engaging. |
-|  US28        | Personalised Notifications | Medium      | John Doe           | As a reader, I want to have personal notifications, so that keep up to date with my interests. |
-|  US29        | Upvote News Items and Comments | Medium      | John Doe           | As a reader, I want to upvote a news item or a comment, so that I can give reputation to the author. |
-|  US30        | Downvote News Items and Comments | Medium      | John Doe           | As a reader, I want to downvote a news item or a comment, so that I can take reputation from the author. |
-|  US31        | Change Vote on News Item/Comment | Medium      | John Doe           | As a reader, I want to be able to change my vote on a news item or on a comment, so that it correctly represents my opinion in case it changed. |
-|  US32        | Remove Vote on News Item/Comment | Medium      | John Doe           | As a reader, I want to be able to remove my vote on a news item or on a comment, so that it doesn't represents my opinion if I voted on it by mistake. |
-|  US33        | Comment on News Item | Medium      | John Doe           | As a reader, I want to comment on news items, so that I can express my thoughts about the news item in a detailed way. |
-|  US34        | See Users Reputation | Medium      | John Doe           | As a reader, I want to see other users reputation, so that i can verify how trustworthy they are. |
-|  US35        | See Post Tags | Medium      | John Doe           | As a reader, I want to see the tags of a post, so that I can see if it is within my interests. |
-|  US36        | Follow Users | Medium      | John Doe           | As a reader, I want to follow users, so that I can keep up to date with them. |
-|  US37        | Unfollow Users | Medium      | John Doe           | As a reader, I want to unfollow, so that they don’t appear in my feed as much. |
-|  US38        | Follow Tags | Medium      | John Doe           | As a reader, I want to follow tags, so that I can keep up to date with my interests. |
-|  US39        | Unfollow Tags | Medium      | John Doe           | As a reader, I want to unfollow tags, so that they stop appearing on my feed when I lose interest. |
-|  US40        | Edit Own Comments | Medium      | John Doe           | As a reader, I want to edit my own comments, so that I can correct errors and add/remove something to my comment. |
-|  US41        | Delete Own Comments | Medium      | John Doe           | As a reader, I want to delete my own comments, so that I´m not linked to comments that I no longer identify with or that I regret posting. |
-|  US42        | Notification on Voted Comments | Medium      | John Doe           | As a reader, I want to receive notifications when someone votes on my comments, so that I can stay informed about how my contributions are being received. |
-|  US43        | Notification on Commented Comments | Medium      | John Doe           | As a reader, I want to receive notifications when someone comments on my comments, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
-|  US44        | See Comment Details | Medium      | John Doe           | As a reader, I want to be able to see comment details, so that I know, not only who commented it, but also when was the comment written and how much approval/disapproval did it get. |
-|  US45        | Appeal for Unblock | Low         | John Doe           | As a reader, I want to be able to appeal for unblock, so that my account can be unlocked if it has been unfairly blocked. |
-|  US46        | Propose News Topics | Low         | John Doe           | As a reader, I want to be able to propose new news topics, so that I can better tailor the website to my liking and make it better and more complete with topics I find interesting and are missing. |
-|  US47        | Add to Favorites | Low         | John Doe           | As a reader, I want to be able to add news items to my favorites, so that I can revisit them easily. |
-|  US48        | Remove from Favorites | Low         | John Doe           | As a reader, I want to be able to remove news items from my favorites, so that they don’t appear anymore after I lost my interest in them. |
-|  US49        | Report News Items and Comments | Low         | John Doe           | As a reader, I want to be able to report news items and comments, so that they get deleted in case they are offensive or inappropriate and the user who posted them is properly  punished. |
-|  US50        | Report User | Low         | John Doe           | As a reader, I want to be able to report other users, so that users I find toxic to the website might get banned from it. |
+|  US25        | Delete My Account | Medium      | João Cordeiro           | As a reader, I want to be able to delete my account, so that the system doesn’t keep my information. |
+|  US26        | Password Recovery | Medium      | João Cordeiro           | As a reader, I want to have a password recuperation system, so that I don’t lose my account if I lose my password. |
+|  US27        | Profile Picture | Medium      | João Cordeiro           | As a reader, I want to have a profile picture, so that other users can easily recognize me and I can personalize my account, making my interactions on the platform more engaging. |
+|  US28        | Personalised Notifications | Medium      | Rafael Campeão           | As a reader, I want to have personal notifications, so that keep up to date with my interests. |
+|  US29        | Upvote News Items and Comments | Medium      | Luana Lima           | As a reader, I want to upvote a news item or a comment, so that I can give reputation to the author. |
+|  US30        | Downvote News Items and Comments | Medium      | Luana Lima           | As a reader, I want to downvote a news item or a comment, so that I can take reputation from the author. |
+|  US31        | Change Vote on News Item/Comment | Medium      | Luana Lima           | As a reader, I want to be able to change my vote on a news item or on a comment, so that it correctly represents my opinion in case it changed. |
+|  US32        | Remove Vote on News Item/Comment | Medium      | Luana Lima           | As a reader, I want to be able to remove my vote on a news item or on a comment, so that it doesn't represents my opinion if I voted on it by mistake. |
+|  US33        | Comment on News Item | Medium      | Rafael Campeão           | As a reader, I want to comment on news items, so that I can express my thoughts about the news item in a detailed way. |
+|  US34        | See Users Reputation | Medium      | Luana Lima           | As a reader, I want to see other users reputation, so that i can verify how trustworthy they are. |
+|  US35        | See Post Tags | Medium      | Luana Lima           | As a reader, I want to see the tags of a post, so that I can see if it is within my interests. |
+|  US36        | Follow Users | Medium      | Rafael Campeão           | As a reader, I want to follow users, so that I can keep up to date with them. |
+|  US37        | Unfollow Users | Medium      | Rafael Campeão           | As a reader, I want to unfollow, so that they don’t appear in my feed as much. |
+|  US38        | Follow Tags | Medium      | Rafael Campeão           | As a reader, I want to follow tags, so that I can keep up to date with my interests. |
+|  US39        | Unfollow Tags | Medium      | Rafael Campeão           | As a reader, I want to unfollow tags, so that they stop appearing on my feed when I lose interest. |
+|  US40        | Edit Own Comments | Medium      | Rafael Campeão           | As a reader, I want to edit my own comments, so that I can correct errors and add/remove something to my comment. |
+|  US41        | Delete Own Comments | Medium      | Rafael Campeão           | As a reader, I want to delete my own comments, so that I´m not linked to comments that I no longer identify with or that I regret posting. |
+|  US42        | Notification on Voted Comments | Medium      | Rafael Campeão           | As a reader, I want to receive notifications when someone votes on my comments, so that I can stay informed about how my contributions are being received. |
+|  US43        | Notification on Commented Comments | Medium      | Rafael Campeão           | As a reader, I want to receive notifications when someone comments on my comments, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
+|  US44        | See Comment Details | Medium      | Miguel Neri           | As a reader, I want to be able to see comment details, so that I know, not only who commented it, but also when was the comment written and how much approval/disapproval did it get. |
+|  US45        | Appeal for Unblock | Low         | Rafael Campeão           | As a reader, I want to be able to appeal for unblock, so that my account can be unlocked if it has been unfairly blocked. |
+|  US46        | Propose News Topics | Low         | Rafael Campeão           | As a reader, I want to be able to propose new news topics, so that I can better tailor the website to my liking and make it better and more complete with topics I find interesting and are missing. |
+|  US47        | Add to Favorites | Low         | Miguel Neri           | As a reader, I want to be able to add news items to my favorites, so that I can revisit them easily. |
+|  US48        | Remove from Favorites | Low         | Miguel Neri           | As a reader, I want to be able to remove news items from my favorites, so that they don’t appear anymore after I lost my interest in them. |
+|  US49        | Report News Items and Comments | Low         | Luana Lima           | As a reader, I want to be able to report news items and comments, so that they get deleted in case they are offensive or inappropriate and the user who posted them is properly  punished. |
+|  US50        | Report User | Low         | Luana Lima           | As a reader, I want to be able to report other users, so that users I find toxic to the website might get banned from it. |
 
 Table 4: Reader User Stories
 
@@ -115,12 +115,12 @@ Table 4: Reader User Stories
 #### 2.4. Author
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US51        | Create News Item | Rafael Campeão        | João Cordeiro           | As an author, I want to create a news item, so that I can share my news. |
-|  US52        | Edit my news | Rafael Campeão        | John Doe           | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
-|  US53        | Delete my news | Rafael Campeão        | John Doe           | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
-|  US54        | Add tags to my news | Medium      | John Doe           | As an author, I want to add tags to my news, so that they go to the correct categories. |
-|  US55        | Likes on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone likes my post, so that I can stay informed about how my contributions are being received. |
-|  US56        | Comments on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone comments on my posts, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
+|  US51        | Create News Item | High        | Rafael Campeão           | As an author, I want to create a news item, so that I can share my news. |
+|  US52        | Edit my news | High        | Rafael Campeão           | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
+|  US53        | Delete my news | High        | Rafael Campeão           | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
+|  US54        | Add tags to my news | Medium      | Luana Lima           | As an author, I want to add tags to my news, so that they go to the correct categories. |
+|  US55        | Likes on Posts Notifications | Medium      | Luana Lima           | As an author, I want to receive notifications when someone likes my post, so that I can stay informed about how my contributions are being received. |
+|  US56        | Comments on Posts Notifications | Medium      | Luana Lima           | As an author, I want to receive notifications when someone comments on my posts, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
 
 Table 5: Author User Stories
 
@@ -129,13 +129,14 @@ Table 5: Author User Stories
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
 |  US57        | Administer Accounts | High        | Luana Lima           | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
-|  US58        | Delete Accounts | Medium      | John Doe           | As an System Manager, I want to be able to delete user accounts, so that I can ban accounts from the site. |
-|  US59        | Block Users | Medium      | John Doe           | As an System Manager, I want to block users, so that I can stop them from posting. |
-|  US60        | Unblock Users | Medium      | John Doe           | As a System Manager, I want to unblock users, so that they can post again. |
-|  US61        | Administrator Account | Medium      | John Doe           | As a System Manager, I want to have an administrator account, so that I can have access to extra features beyond those available to users. |
-|  US62        | Manage Topic Proposals | Medium      | John Doe           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
-|  US63        | Manage Reports | Low         | John Doe           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
-|  US64        | Delete News | Low         | John Doe           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
+|  US58        | Delete Accounts | Medium      | João Cordeiro           | As an System Manager, I want to be able to delete user accounts, so that I can ban accounts from the site. |
+|  US59        | Block Users | Medium      | João Cordeiro           | As an System Manager, I want to block users, so that I can stop them from posting. |
+|  US60        | Unblock Users | Medium      | João Cordeiro           | As a System Manager, I want to unblock users, so that they can post again. |
+|  US61        | Administrator Account | Medium      | João Cordeiro           | As a System Manager, I want to have an administrator account, so that I can have access to extra features beyond those available to users. |
+|  US62        | Manage Topic Proposals | Medium      | João Cordeiro           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
+|  US63        | Manage Reports | Low         | João Cordeiro           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
+|  US64        | Delete News | Low         | João Cordeiro           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
+|  US65        | Promote user to System Manager | Luana Lima         | John Doe           | As a System Manager, I want promote a user to system manager, so that I can have people I trust helping me moderate the site. |
 
 Table 6: System Manager User Stories
 
