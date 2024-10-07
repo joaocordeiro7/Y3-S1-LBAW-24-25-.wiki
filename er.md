@@ -138,30 +138,28 @@
 #### 3.1. Business rules
 | Identifier | Name                          | Description                                                                                 |
 |------------|-------------------------------|---------------------------------------------------------------------------------------------|
-| BR.101     | Anonymization on Deletion      | Upon account deletion, shared user data (e.g., comments, votes) is retained but anonymized.  |
-| BR.102     | Reputation Influence           | User reputation is determined by the number of likes and dislikes on their posts or comments.|
-| BR.103     | Content Deletion Restriction   | Users cannot delete posts or comments if they have received votes or comments from others.   |
-| BR.201     | Voting Limitations             | Users can vote on a news item or comment once and cannot vote on their own content.          |
-| BR.202     | Following-based Filtering           | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
-| BR.203     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
-| BR.204     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
+| BR01     | Anonymization on Deletion      | Upon account deletion, shared user data (e.g., comments, votes) is retained but anonymized.  |
+| BR02     | Reputation Influence           | User reputation is determined by the number of likes and dislikes on their posts or comments.|
+| BR03     | Content Deletion Restriction   | Users cannot delete posts or comments if they have received votes or comments from others.   |
+| BR04     | Voting Limitations             | Users can vote on a news item or comment once and cannot vote on their own content.          |
+| BR05     | Following-based Filtering           | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
+| BR06     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
+| BR07     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
 #### 3.2. Technical requirements
 | Identifier | Name                | Description                                                                                           |
 |------------|---------------------|-------------------------------------------------------------------------------------------------------|
-| TR.01      | Performance          | The system should have response times shorter than 2 seconds to ensure the user's attention.           |
-| TR.02      | Robustness           | The system must be prepared to handle and continue operating when runtime errors occur.                |
-| TR.03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
-| TR.04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
+| TR01      | Performance          | The system should have response times shorter than 2 seconds to ensure the user's attention.           |
+| TR02      | Robustness           | The system must be prepared to handle and continue operating when runtime errors occur.                |
+| TR03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
+| TR04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
 #### 3.3. Restrictions
 | Identifier | Name                        | Description                                                                                                      |
 |------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
-| R.01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
-| R.02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |
-| R.03       | Deletion of Content          | Posts or comments with votes or responses cannot be deleted by their authors, which may limit a user's ability to retract or remove content they no longer wish to share. |
-| R.04       | Scalability Limits           | While the platform is designed for scalability, significant spikes in the number of active users or followers might temporarily degrade performance until additional resources are allocated. |
-| R.05       | OAuth/Third-Party Authentication | If integrating third-party services for authentication (like OAuth) is later considered, restrictions could arise from API rate limits, privacy policies, or dependency on external systems’ uptime. |
-| R.06       | Data Privacy Regulations     | All user data must comply with data protection laws (such as GDPR), which may limit the collection and use of personal data, and impose requirements on data deletion, consent, and access rights. |
-| R.07       | Voting Anonymity             | Voting on news and comments is anonymous, which could lead to potential abuse, such as "downvote brigades" targeting specific content or users. |
+| R01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
+| R02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |
+| R03       | Deletion of Content          | Posts or comments with votes or responses cannot be deleted by their authors, which may limit a user's ability to retract or remove content they no longer wish to share. |
+| R04       | Scalability Limits           | While the platform is designed for scalability, significant spikes in the number of active users or followers might temporarily degrade performance until additional resources are allocated. |
+| R05       | Voting Anonymity             | Voting on news and comments is anonymous, which could lead to potential abuse, such as "downvote brigades" targeting specific content or users. |
 
 ---
 
