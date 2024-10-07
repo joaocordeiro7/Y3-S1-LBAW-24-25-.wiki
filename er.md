@@ -19,12 +19,13 @@
 ## A2: Actors and User stories
 
 
-> This artifact outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
+> This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
 
 
 ### 1. Actors
 
-![Screenshot_from_2024-10-04_17-17-17](uploads/85384bfba56856c0c447c59e3432b8bc/Screenshot_from_2024-10-04_17-17-17.png)
+![Screenshot_from_2024-10-07_16-12-19](uploads/9aadeb81e713bd53e1e77f12015c968f/Screenshot_from_2024-10-07_16-12-19.png)
+Figure 1: The Bulletin Actors
 | Identifier     | Description                      |
 | -------------- | -------------------------------- |
 | User           | A general term for individuals who access the platform to browse public news content. Users may be either authenticated or unauthenticated. Unauthenticated users can only view content but have no interaction capabilities. |
