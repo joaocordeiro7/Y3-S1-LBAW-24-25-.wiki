@@ -29,11 +29,11 @@ Figure 1: The Bulletin Actors
 | Identifier     | Description                      |
 | -------------- | -------------------------------- |
 | User           | A general term for individuals who access the platform to browse public news content. Users may be either authenticated or unauthenticated. Unauthenticated users can only view content but have no interaction capabilities. |
-| System Manager | An authenticated user with extended privileges, responsible for overseeing user management, content moderation, and handling reports or appeals. System Managers have all the capabilities of regular users (Reader/Author) but also ensure the platform functions correctly through supervisory tasks. |
 | Visitor        | An unauthenticated user who can browse public news but cannot interact with content. Visitors have the option to register or sign in to unlock interaction features like commenting and voting. |
 | Reader         | An authenticated user who can fully interact with the platform by voting on, commenting on, and following news articles and other users. Readers primarily consume content but can engage with it through various interactions. They can potentially become authors by submitting news articles. |
 | Author         | A Reader who has published at least one news article. Authors can create, edit, and manage their own content in addition to all regular Reader functionalities (voting, commenting, following users). The distinction of Author only comes into play once a Reader contributes content to the platform. |
-
+| System Manager | An authenticated user with extended privileges, responsible for overseeing user management, content moderation, and handling reports or appeals. System Managers have all the capabilities of regular users (Reader/Author) but also ensure the platform functions correctly through supervisory tasks. |
+Table 1: The Bulletin actors description
 
 ### 2. User Stories
 
@@ -48,6 +48,7 @@ Figure 1: The Bulletin Actors
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
 |  US01        | Register | High        | John Doe           | As a visitor, I want to register, so that I can authenticate myself into the system. |
 |  US02        | Login | High        | John Doe           | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
+Table 2: Visitor User Stories
 
 
 #### 2.2. User
@@ -69,6 +70,7 @@ Figure 1: The Bulletin Actors
 |  US16        | Main Features | Medium      | John Doe           | As a user, I want to see a clear list or description of the platform’s main features, so that I can quickly understand the key functionalities and decide how to use the platform effectively. |
 |  US17        | Contacts | Medium      | John Doe           | As a user, I want to easily find contact information or a contact form, so that I can reach out to the support team or the platform administrators if I need help or have feedback. |
 |  US18        | Ordering of Results | Low         | John Doe           | As a user, I want to sort my search results by different criteria such as date, relevance, and popularity, so that I can view the results in the order that is most useful to me. |
+Table 3: User User Stories
 
 
 #### 2.3. Reader
@@ -106,6 +108,7 @@ Figure 1: The Bulletin Actors
 |  US48        | Remove from Favorites | Low         | John Doe           | As a reader, I want to be able to remove news items from my favorites, so that they don’t appear anymore after I lost my interest in them. |
 |  US49        | Report News Items and Comments | Low         | John Doe           | As a reader, I want to be able to report news items and comments, so that they get deleted in case they are offensive or inappropriate and the user who posted them is properly  punished. |
 |  US50        | Report User | Low         | John Doe           | As a reader, I want to be able to report other users, so that users I find toxic to the website might get banned from it. |
+Table 4: Reader User Stories
 
 
 #### 2.4. Author
@@ -117,6 +120,7 @@ Figure 1: The Bulletin Actors
 |  US54        | Add tags to my news | Medium      | John Doe           | As an author, I want to add tags to my news, so that they go to the correct categories. |
 |  US55        | Likes on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone likes my post, so that I can stay informed about how my contributions are being received. |
 |  US56        | Comments on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone comments on my posts, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
+Table 5: Author User Stories
 
 
 #### 2.5. System Manager
@@ -130,6 +134,7 @@ Figure 1: The Bulletin Actors
 |  US62        | Manage Topic Proposals | Medium      | John Doe           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
 |  US63        | Manage Reports | Low         | John Doe           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
 |  US64        | Delete News | Low         | John Doe           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
+Table 6: System Manager User Stories
 
 
 ### 3. Supplementary Requirements
@@ -147,6 +152,8 @@ Figure 1: The Bulletin Actors
 | BR05     | Following-based Filtering           | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
 | BR06     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
 | BR07     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
+Table 7: The Bulletin Business Rules
+
 #### 3.2. Technical requirements
 | Identifier | Name                | Description                                                                                           |
 |------------|---------------------|-------------------------------------------------------------------------------------------------------|
@@ -154,14 +161,14 @@ Figure 1: The Bulletin Actors
 | TR02      | Robustness           | The system must be prepared to handle and continue operating when runtime errors occur.                |
 | TR03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
 | TR04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
+Table 8: The Bulletin Technical Requirements
+
 #### 3.3. Restrictions
 | Identifier | Name                        | Description                                                                                                      |
 |------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
 | R01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
 | R02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |
-| R03       | Deletion of Content          | Posts or comments with votes or responses cannot be deleted by their authors, which may limit a user's ability to retract or remove content they no longer wish to share. |
-| R04       | Scalability Limits           | While the platform is designed for scalability, significant spikes in the number of active users or followers might temporarily degrade performance until additional resources are allocated. |
-| R05       | Voting Anonymity             | Voting on news and comments is anonymous, which could lead to potential abuse, such as "downvote brigades" targeting specific content or users. |
+Table 9: The Bulletin Restrictions
 
 ---
 
