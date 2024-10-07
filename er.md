@@ -2,7 +2,7 @@
 
 > Project vision.
 
-## A1: Project Name
+## A1: The Bulletin
 
 > The Bulletin is a web-based platform designed to enhance how users interact with and manage news. In an era where people want more control over the news they consume and share, this system allows readers and contributors to submit, vote on, and discuss news. The motivation behind The Bulletin is to foster a collaborative environment where users can shape the news narrative, creating a democratic platform driven by community engagement.
 
@@ -38,10 +38,7 @@ Table 1: The Bulletin actors description
 
 ### 2. User Stories
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
-> Below is a template for presenting the user stories.
-
+> The user stories for The Bulletin system are organized by actor as follow
 
 
 #### 2.1. Visitor
@@ -49,6 +46,7 @@ Table 1: The Bulletin actors description
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
 |  US01        | Register | High        | John Doe           | As a visitor, I want to register, so that I can authenticate myself into the system. |
 |  US02        | Login | High        | John Doe           | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
+
 Table 2: Visitor User Stories
 
 
@@ -71,6 +69,7 @@ Table 2: Visitor User Stories
 |  US16        | Main Features | Medium      | John Doe           | As a user, I want to see a clear list or description of the platform’s main features, so that I can quickly understand the key functionalities and decide how to use the platform effectively. |
 |  US17        | Contacts | Medium      | John Doe           | As a user, I want to easily find contact information or a contact form, so that I can reach out to the support team or the platform administrators if I need help or have feedback. |
 |  US18        | Ordering of Results | Low         | John Doe           | As a user, I want to sort my search results by different criteria such as date, relevance, and popularity, so that I can view the results in the order that is most useful to me. |
+
 Table 3: User User Stories
 
 
@@ -109,6 +108,7 @@ Table 3: User User Stories
 |  US48        | Remove from Favorites | Low         | John Doe           | As a reader, I want to be able to remove news items from my favorites, so that they don’t appear anymore after I lost my interest in them. |
 |  US49        | Report News Items and Comments | Low         | John Doe           | As a reader, I want to be able to report news items and comments, so that they get deleted in case they are offensive or inappropriate and the user who posted them is properly  punished. |
 |  US50        | Report User | Low         | John Doe           | As a reader, I want to be able to report other users, so that users I find toxic to the website might get banned from it. |
+
 Table 4: Reader User Stories
 
 
@@ -121,6 +121,7 @@ Table 4: Reader User Stories
 |  US54        | Add tags to my news | Medium      | John Doe           | As an author, I want to add tags to my news, so that they go to the correct categories. |
 |  US55        | Likes on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone likes my post, so that I can stay informed about how my contributions are being received. |
 |  US56        | Comments on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone comments on my posts, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
+
 Table 5: Author User Stories
 
 
@@ -135,6 +136,7 @@ Table 5: Author User Stories
 |  US62        | Manage Topic Proposals | Medium      | John Doe           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
 |  US63        | Manage Reports | Low         | John Doe           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
 |  US64        | Delete News | Low         | John Doe           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
+
 Table 6: System Manager User Stories
 
 
@@ -153,6 +155,7 @@ Table 6: System Manager User Stories
 | BR05     | Following-based Filtering           | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
 | BR06     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
 | BR07     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
+
 Table 7: The Bulletin Business Rules
 
 #### 3.2. Technical requirements
@@ -162,13 +165,15 @@ Table 7: The Bulletin Business Rules
 | TR02      | Robustness           | The system must be prepared to handle and continue operating when runtime errors occur.                |
 | TR03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
 | TR04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
+
 Table 8: The Bulletin Technical Requirements
 
 #### 3.3. Restrictions
 | Identifier | Name                        | Description                                                                                                      |
 |------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
 | R01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
-| R02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |
+| R02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |~
+
 Table 9: The Bulletin Restrictions
 
 ---
