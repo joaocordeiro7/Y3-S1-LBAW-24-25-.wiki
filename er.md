@@ -19,7 +19,7 @@
 ## A2: Actors and User stories
 
 
-> This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
+> This artifact outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
 
 
 ### 1. Actors
