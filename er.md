@@ -77,11 +77,11 @@ Table 3: User User Stories
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
 |  US19        | Logout | High        | Luana Lima           | As a reader, I want to logout, so that i can leave my account. |
-|  US20        | Profile Page | High        | John Doe           | As a reader, I want to have a profile page, so that my information can be displayed. |
-|  US21        | Edit Profile | High        | João Cordeiro           | As a reader, I want to be able to edit my profile, so that I can update my profile. |
-|  US22        | See Other Profiles | High        | John Doe           | As a reader, I want to see other users profile, so that I can know more about them. |
-|  US23        | News Item Details | High        | John Doe           | As a reader, I want to see a news item details, so that I can see its author, the publication date and the votes. |
-|  US24        | Other Users News Feeds | High        | John Doe           | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
+|  US20        | Profile Page | High        | Miguel Neri           | As a reader, I want to have a profile page, so that my information can be displayed. |
+|  US21        | Edit Profile | High        | Miguel Neri           | As a reader, I want to be able to edit my profile, so that I can update my profile. |
+|  US22        | See Other Profiles | High        | Miguel Neri           | As a reader, I want to see other users profile, so that I can know more about them. |
+|  US23        | News Item Details | High        | Rafael Campeão           | As a reader, I want to see a news item details, so that I can see its author, the publication date and the votes. |
+|  US24        | Other Users News Feeds | High        | Miguel Neri           | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
 |  US25        | Delete My Account | Medium      | John Doe           | As a reader, I want to be able to delete my account, so that the system doesn’t keep my information. |
 |  US26        | Password Recovery | Medium      | John Doe           | As a reader, I want to have a password recuperation system, so that I don’t lose my account if I lose my password. |
 |  US27        | Profile Picture | Medium      | John Doe           | As a reader, I want to have a profile picture, so that other users can easily recognize me and I can personalize my account, making my interactions on the platform more engaging. |
@@ -115,9 +115,9 @@ Table 4: Reader User Stories
 #### 2.4. Author
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US51        | Create News Item | High        | João Cordeiro           | As an author, I want to create a news item, so that I can share my news. |
-|  US52        | Edit my news | High        | John Doe           | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
-|  US53        | Delete my news | High        | John Doe           | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
+|  US51        | Create News Item | Rafael Campeão        | João Cordeiro           | As an author, I want to create a news item, so that I can share my news. |
+|  US52        | Edit my news | Rafael Campeão        | John Doe           | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
+|  US53        | Delete my news | Rafael Campeão        | John Doe           | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
 |  US54        | Add tags to my news | Medium      | John Doe           | As an author, I want to add tags to my news, so that they go to the correct categories. |
 |  US55        | Likes on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone likes my post, so that I can stay informed about how my contributions are being received. |
 |  US56        | Comments on Posts Notifications | Medium      | John Doe           | As an author, I want to receive notifications when someone comments on my posts, so that I can engage with the community as fast as possible and bring life to the topic I'm interested in. |
