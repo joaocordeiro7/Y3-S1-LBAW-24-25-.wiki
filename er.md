@@ -68,7 +68,7 @@ Table 2: Visitor User Stories
 |  US15        | About Us | Medium      | Miguel Neri           | As a user, I want to access an “About Us” section, so that I can learn more about the platform's mission, values, and the team behind it, helping me trust the platform. |
 |  US16        | Main Features | Medium      | João Cordeiro           | As a user, I want to see a clear list or description of the platform’s main features, so that I can quickly understand the key functionalities and decide how to use the platform effectively. |
 |  US17        | Contacts | Medium      | João Cordeiro           | As a user, I want to easily find contact information or a contact form, so that I can reach out to the support team or the platform administrators if I need help or have feedback. |
-|  US18        | Ordering of Results | Low         | John Doe           | As a user, I want to sort my search results by different criteria such as date, relevance, and popularity, so that I can view the results in the order that is most useful to me. |
+|  US18        | Ordering of Results | Low         | Luana Lima           | As a user, I want to sort my search results by different criteria such as date, relevance, and popularity, so that I can view the results in the order that is most useful to me. |
 
 Table 3: User User Stories
 
@@ -136,7 +136,7 @@ Table 5: Author User Stories
 |  US62        | Manage Topic Proposals | Medium      | João Cordeiro           | As a System Manager, I want to manage topic proposals, so that I can ensure only appropriate and relevant topics are approved for the platform. |
 |  US63        | Manage Reports | Low         | João Cordeiro           | As a System Manager, I want to manage content/user reports, so that I can investigate and take action on reports so the platform remains a safe and productive environment. |
 |  US64        | Delete News | Low         | João Cordeiro           | As a System Manager, I want to delete a news item, so that I can moderate the site. |
-|  US65        | Promote user to System Manager | Luana Lima         | John Doe           | As a System Manager, I want promote a user to system manager, so that I can have people I trust helping me moderate the site. |
+|  US65        | Promote user to System Manager | Low         | Luana Lima           | As a System Manager, I want promote a user to system manager, so that I can have people I trust helping me moderate the site. |
 
 Table 6: System Manager User Stories
 
