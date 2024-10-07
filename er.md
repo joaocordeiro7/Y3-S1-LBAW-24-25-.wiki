@@ -18,7 +18,8 @@
 
 ## A2: Actors and User stories
 
-> Brief presentation of the artifact goals.
+
+> This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
 
 
 ### 1. Actors
