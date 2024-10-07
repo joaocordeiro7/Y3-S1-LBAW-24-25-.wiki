@@ -44,8 +44,8 @@ Table 1: The Bulletin actors description
 #### 2.1. Visitor
 | Identifier   | Name      | Priority    | Responsible        | Description                                    |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US01        | Register | High        | John Doe           | As a visitor, I want to register, so that I can authenticate myself into the system. |
-|  US02        | Login | High        | John Doe           | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
+|  US01        | Register | High        | João Cordeiro           | As a visitor, I want to register, so that I can authenticate myself into the system. |
+|  US02        | Login | High        | João Cordeiro           | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
 
 Table 2: Visitor User Stories
 
@@ -53,10 +53,10 @@ Table 2: Visitor User Stories
 #### 2.2. User
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US03        | Top News Feed | High        | John Doe           | As a user, I want to see the top news feed, so that I can remain up to date with popular topics. |
-|  US04        | See News Item | High        | John Doe           | As a user, I want to see a news item, so that I can read the entire article. |
-|  US05        | Exact Match Search | High        | John Doe           | As a user, I want to search for news articles using an exact phrase, so that I can quickly find content that matches my specific query without unrelated results. |
-|  US06        | Full-Text Search | High        | John Doe           | As a user, I want to perform a full-text search across all articles, so that I can find content that contains the keywords or phrases I'm looking for within the body of the text. |
+|  US03        | Top News Feed | High        | Luana Lima           | As a user, I want to see the top news feed, so that I can remain up to date with popular topics. |
+|  US04        | See News Item | High        | Luana Lima           | As a user, I want to see a news item, so that I can read the entire article. |
+|  US05        | Exact Match Search | High        | João Cordeiro           | As a user, I want to search for news articles using an exact phrase, so that I can quickly find content that matches my specific query without unrelated results. |
+|  US06        | Full-Text Search | High        | João Cordeiro           | As a user, I want to perform a full-text search across all articles, so that I can find content that contains the keywords or phrases I'm looking for within the body of the text. |
 |  US07        | News Items Comments | Medium      | John Doe           | As a user, I want to view news item comments, so that I can see what other people think about that news article. |
 |  US08        | Recent News Feed | Medium      | John Doe           | As a user, I want to see the recent news feed, so that I can browse through the most recent topics. |
 |  US09        | Search News Items/Comments | Medium      | John Doe           | As a user, I want to be able to search for news items and comments, so that I can easily find what I’m looking for. |
@@ -76,9 +76,9 @@ Table 3: User User Stories
 #### 2.3. Reader
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US19        | Logout | High        | John Doe           | As a reader, I want to logout, so that i can leave my account. |
+|  US19        | Logout | High        | Luana Lima           | As a reader, I want to logout, so that i can leave my account. |
 |  US20        | Profile Page | High        | John Doe           | As a reader, I want to have a profile page, so that my information can be displayed. |
-|  US21        | Edit Profile | High        | John Doe           | As a reader, I want to be able to edit my profile, so that I can update my profile. |
+|  US21        | Edit Profile | High        | João Cordeiro           | As a reader, I want to be able to edit my profile, so that I can update my profile. |
 |  US22        | See Other Profiles | High        | John Doe           | As a reader, I want to see other users profile, so that I can know more about them. |
 |  US23        | News Item Details | High        | John Doe           | As a reader, I want to see a news item details, so that I can see its author, the publication date and the votes. |
 |  US24        | Other Users News Feeds | High        | John Doe           | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
@@ -115,7 +115,7 @@ Table 4: Reader User Stories
 #### 2.4. Author
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US51        | Create News Item | High        | John Doe           | As an author, I want to create a news item, so that I can share my news. |
+|  US51        | Create News Item | High        | João Cordeiro           | As an author, I want to create a news item, so that I can share my news. |
 |  US52        | Edit my news | High        | John Doe           | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
 |  US53        | Delete my news | High        | John Doe           | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
 |  US54        | Add tags to my news | Medium      | John Doe           | As an author, I want to add tags to my news, so that they go to the correct categories. |
@@ -128,7 +128,7 @@ Table 5: Author User Stories
 #### 2.5. System Manager
 | Identifier   | Name      | Priority    | Responsible        | Description                                           |
 | ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US57        | Administer Accounts | High        | John Doe           | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
+|  US57        | Administer Accounts | High        | Luana Lima           | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
 |  US58        | Delete Accounts | Medium      | John Doe           | As an System Manager, I want to be able to delete user accounts, so that I can ban accounts from the site. |
 |  US59        | Block Users | Medium      | John Doe           | As an System Manager, I want to block users, so that I can stop them from posting. |
 |  US60        | Unblock Users | Medium      | John Doe           | As a System Manager, I want to unblock users, so that they can post again. |
