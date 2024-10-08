@@ -5,6 +5,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -210,10 +211,22 @@ Figure 2: The Bulletin Sitemap
 > Wireframes for, at least, two main pages of the web application.
 > Do not include trivial use cases (e.g. about page, contacts).
 
+![Homepage](uploads/3bf4be420713a8da518c2a04b88e38e1/image.png){width=505 height=456}
+#### UI01: HomePage
+- 1: Menu that redirects to Homepage (UI01), Post Page (UI14), Help Page (UI02) and Contact Us & About Page (UI03) respectively
+- 2: Section with the different tags that redirects to each Tag Page(UI18)
+- 3: Direct access to the search feature
+- 4: Option to filter the results
+- 5: Small view of a news item with the option of *See More* that redirects to the Post Page (UI14)
 
-#### UIxx: Page Name
+![PostPage](uploads/e8832338fa62ab0501beecd013666bef/image.png){width=344 height=391}
+#### UI14: Post Page
+- 1: Tags of that news item
+- 2: Edit feature only available to the news item owner
+- 3: Option to vote the post
+- 4: Comments section with votes option and the possiblity to add a new comment
 
-#### UIxx: Page Name
+
 
 
 ---
