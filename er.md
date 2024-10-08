@@ -6,6 +6,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -208,16 +209,17 @@ Figure 2: The Bulletin Sitemap
 
 ### 2. Wireframes
 
-> Wireframes for, at least, two main pages of the web application.
-> Do not include trivial use cases (e.g. about page, contacts).
-
 ![Homepage](uploads/3bf4be420713a8da518c2a04b88e38e1/image.png){width=505 height=456}
-#### UI01: HomePage
+#### UI01: Homepage
 - 1: Menu that redirects to Homepage (UI01), Post Page (UI14), Help Page (UI02) and Contact Us & About Page (UI03) respectively
 - 2: Section with the different tags that redirects to each Tag Page(UI18)
 - 3: Direct access to the search feature
 - 4: Option to filter the results
 - 5: Small view of a news item with the option of *See More* that redirects to the Post Page (UI14)
+
+![image](uploads/6eb18834e2065e6d70ebfc2322b4148b/image.png){width=500 height=452}
+#### UI18: Tag Page
+- 1: Option to follow the tag of the page
 
 ![PostPage](uploads/e8832338fa62ab0501beecd013666bef/image.png){width=344 height=391}
 #### UI14: Post Page
@@ -226,7 +228,11 @@ Figure 2: The Bulletin Sitemap
 - 3: Option to vote the post
 - 4: Comments section with votes option and the possiblity to add a new comment
 
-
+![image](uploads/0b29fcfc70e699651d9ac111ea4a0a0f/image.png){width=501 height=452}
+#### UI05: Profile Page
+- 1: Edit feature only available to the profile owner
+- 2: Section that (1) redirects to My Posts Page (UI15), (2) shows the list of followed tags, (3) redirects to Followers Page (UI09) and (4) to Following Page (UI10)
+- 3: Simple graph that shows the user's reputation based on the total votes of his posts.
 
 
 ---
