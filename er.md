@@ -1,22 +1,23 @@
 ---
 title: er
 ---
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
 
 ## A1: The Bulletin
 
-###Context and Motivation: 
+### Context and Motivation: 
 > The Bulletin is a web-based platform designed to enhance how users interact with and manage news. In an era where people want more control over the news they consume and share, this system allows readers and contributors to submit, vote on, and discuss news. The motivation behind The Bulletin is to foster a collaborative environment where users can shape the news narrative, creating a democratic platform driven by community engagement.
 
-###Goals & Objectives:
+### Goals & Objectives:
 > The main goal of The Bulletin is to create a space where users can actively participate in news creation and discussion. It aims to allow users to filter news based on friendships and interests, vote on content to influence its visibility, and maintain a vibrant and respectful community through reputation systems and reporting mechanisms. System managers will ensure content moderation and platform integrity.
 
-###Features: 
+### Features: 
 > The platform enables users to submit news, vote on news items and comments, and engage with others through discussions. It offers personalized news feeds, the ability to follow specific tags or users and an advanced search functionality (allowing search through filters or tags and having different types of match search). The system includes voting mechanisms that affect user reputation and provides reporting tools for inappropriate content. Designed for all devices, it ensures a smooth user experience across desktop and mobile platforms.
 
-###Access Groups:
+### Access Groups:
 > There are three main user groups: readers (authenticated users), visitors (unauthenticated users) and system managers and each group has clear access to features, ensuring the platform functions smoothly for all types of users. 
 > While visitors can browse news but have limited interaction, readers can see news details like the author, vote, comment, and follow other users and tags. In order for visitors to become readers, they must authenticate by either login in to their account or signing up (create an account). Any reader can become an author by contributing to the website with a news item of its own. System managers handle moderation and content reports, and have the ability to promote any reader to another system manager.
 
