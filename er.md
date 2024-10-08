@@ -7,6 +7,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -169,8 +170,8 @@ Table 6: System Manager User Stories
 | BR04     | Voting Limitations             | Users can vote on a news item or comment once and cannot vote on their own content.          |
 | BR05     | Following-based Filtering           | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
 | BR06     | Content Moderation             | Users can report inappropriate news or comments, with System Managers required to review within 72 hours.|
-| BR07     | Reputation Impact              | Low reputation users may have restricted voting privileges until their score improves.       |
-
+| BR07     | Reputation Impact              | Low reputation users may have their posts not showned at the top until their score improves.       |
+| BR08     | Dates              | The date of each post or comment is always equal or lesser than the current date       |
 Table 7: The Bulletin Business Rules
 
 #### 3.2. Technical requirements
