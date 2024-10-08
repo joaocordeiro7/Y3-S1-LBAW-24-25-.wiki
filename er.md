@@ -9,6 +9,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -183,6 +184,12 @@ Table 7: The Bulletin Business Rules
 | TR02      | Robustness           | The system must be prepared to handle and continue operating when runtime errors occur.                |
 | TR03      | Scalability          | The system must be able to handle an increasing number of users and their actions, including followers and posts. |
 | TR04      | Accessibility        | The system must ensure that everyone can access the pages, regardless of handicap or browser choice.   |
+| TR05      | Database        | The PostgreSQL database must store information in a realiable and non-redundant way   |
+| **TR06**      | **Usability**        | **The system must be simple and easy to use. The Bulletin is design with people that do not have much technical experience in mind so this is a critical requirement.**   |
+| **TR07**      | **Ethics**        | **The system must be respectful of user preferences and privacy and stop the spread of misleading news or information.**   |
+| TR08      | Web application        | The system should be implemented using HTML, javascript, CSS and PHP.   |
+| **TR09**      | **Security**        | **The system must ensure that only the user and the system managers(when necessary) can acess private information and edit the account, since the failure of this requirement can have consequences for the user it is critical.**   |
+
 
 Table 8: The Bulletin Technical Requirements
 
@@ -190,7 +197,7 @@ Table 8: The Bulletin Technical Requirements
 | Identifier | Name                        | Description                                                                                                      |
 |------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
 | R01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
-| R02       | Reputation-Based Limitations | Low-reputation users may face restrictions on posting, voting, or commenting, which could lead to user dissatisfaction and reduced platform engagement. |~
+| R02       | Reputation-Based Limitations | Low-reputation users may face less priority when posting or commenting, which could lead to user dissatisfaction and reduced platform engagement. |~
 
 Table 9: The Bulletin Restrictions
 
@@ -199,7 +206,7 @@ Table 9: The Bulletin Restrictions
 
 ## A3: Information Architecture
 
-> Brief presentation of the artifact goals.
+> This artifact has the goal of describing the user requirements and testing the interface(how the content is organized, made available and presented) of the product to be developed
 
 
 ### 1. Sitemap
