@@ -1,3 +1,6 @@
+---
+title: er
+---
 # ER: Requirements Specification Component
 
 > Project vision.
