@@ -2,6 +2,7 @@
 title: er
 ---
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -196,9 +197,9 @@ Table 9: The Bulletin Restrictions
 
 ### 1. Sitemap
 
-> Sitemap presenting the overall structure of the web application.  
-> Each page must be identified in the sitemap.  
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
+A simple representation of how The Bulletin pages can be used for a better understanding of this platform.
+
+![Screenshot_from_2024-10-08_17-00-44](uploads/0d01a39c64a839c4ea3240d306dfa20b/Screenshot_from_2024-10-08_17-00-44.png)
 
 
 ### 2. Wireframes
