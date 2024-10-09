@@ -12,6 +12,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -38,7 +39,7 @@ title: er
 ## A2: Actors and User stories
 
 
-> This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
+This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
 
 
 ### 1. Actors
