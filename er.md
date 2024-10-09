@@ -2,17 +2,6 @@
 title: er
 ---
 
-
-
-
-
-
-
-
-
-
-
-
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -39,7 +28,7 @@ title: er
 ## A2: Actors and User stories
 
 
-This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
+> This document outlines the roles involved in the project and their corresponding user stories, acting as agile documentation for the project’s requirements.
 
 
 ### 1. Actors
@@ -200,7 +189,7 @@ Table 8: The Bulletin Technical Requirements
 | Identifier | Name                        | Description                                                                                                      |
 |------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
 | R01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
-| R02       | Reputation-Based Limitations | Low-reputation users may face less priority when posting or commenting, which could lead to user dissatisfaction and reduced platform engagement. |~
+| R02       | Reputation-Based Limitations | Low-reputation users may face less priority when posting or commenting, which could lead to user dissatisfaction and reduced platform engagement. |
 | R03       | Deadline  | The system should be usable by the end of the semester. |
 
 Table 9: The Bulletin Restrictions
@@ -210,7 +199,7 @@ Table 9: The Bulletin Restrictions
 
 ## A3: Information Architecture
 
-> This artifact has the goal of describing the user requirements and testing the interface(how the content is organized, made available and presented) of the product to be developed
+> This part presents a overview of the information architecture of The Bulletin system, including a sitemap showing how pages will be organized and some wireframes that represent the main ideas for the design.
 
 
 ### 1. Sitemap
@@ -222,6 +211,8 @@ Figure 2: The Bulletin Sitemap
 
 
 ### 2. Wireframes
+
+A representation of 4 of the most important pages of The Bulletin platform.
 
 ![Homepage](uploads/3bf4be420713a8da518c2a04b88e38e1/image.png){width=505 height=456}
 #### UI01: Homepage
@@ -254,14 +245,68 @@ Figure 2: The Bulletin Sitemap
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ...
+### Artifact - A1
+> Editor: João Cordeiro
+#### October 3:
+1. Added: Context and Motivation, Goals & Objectives, Features and Access Groups
+> By:
+- João Cordeiro
+- Rafael Campeão
+
+#### October 8:
+1. Updated and Organized: Context and Motivation, Goals & Objectives, Features and Access Groups
+2. Added: Relations between groups 
+> By:
+- Luana Lima
+- Miguel Neri
+
+### Artifact - A2
+> Editor: Miguel Neri
+#### October 4:
+1. Added: Actors Representation and Description
+> By:
+- João Cordeiro
+
+#### October 5:
+1. Added: User Stories organized by actor
+2. Added: Business Rules, Technical Requirements and Restrictions
+3. Updated: Actors Representation and Description
+> By:
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+- Rafael Campeão
+
+#### October 7:
+1. Updated: Actors Representation and Description
+2. Updated: User Stories
+3. Updated: Business Rules, Technical Requirements and Restrictions
+> By:
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+
+#### October 8:
+1. Updated: Business Rules, Technical Requirements and Restrictions
+> By:
+- Rafael Campeão
+
+### Artifact - A3
+> Editor: Luana Lima
+#### October 8:
+1. Added: Sitemap
+2. Added: Wireframes
+> By:
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+- Rafael Campeão
+
 
 ***
 GROUP104, 09/10/2024
 
-* João Cordeiro, 
-* Luana Lima, 
-* Miguel Neri,
-* Rafael Campeão, 
+* João Cordeiro, up202205682@up.pt
+* Luana Lima, up202205682@up.pt
+* Miguel Neri, up202006475@up.pt
+* Rafael Campeão, up202207553@up.pt (editor)
