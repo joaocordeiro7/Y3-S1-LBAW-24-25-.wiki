@@ -11,6 +11,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -199,6 +200,7 @@ Table 8: The Bulletin Technical Requirements
 |------------|-----------------------------|------------------------------------------------------------------------------------------------------------------|
 | R01       | Content Moderation Capacity  | The system relies on human intervention (System Managers) to handle reports of inappropriate content, which may lead to delays in review and action during high traffic or content reporting peaks. |
 | R02       | Reputation-Based Limitations | Low-reputation users may face less priority when posting or commenting, which could lead to user dissatisfaction and reduced platform engagement. |~
+| R03       | Deadline  | The system should be usable by the end of the semester. |
 
 Table 9: The Bulletin Restrictions
 
