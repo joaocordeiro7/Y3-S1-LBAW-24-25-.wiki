@@ -10,6 +10,7 @@ title: er
 
 
 
+
 # ER: Requirements Specification Component
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
@@ -213,7 +214,7 @@ Table 9: The Bulletin Restrictions
 
 A simple representation of how The Bulletin pages can be used for a better understanding of this platform.
 
-![Screenshot_from_2024-10-08_17-34-13](uploads/558d4eadc3f561df8d0af91a2b1fd640/Screenshot_from_2024-10-08_17-34-13.png)
+![sitemapFINAL](uploads/6e33e322aa5f17e8858d2cb1840fde01/sitemapFINAL.png)
 Figure 2: The Bulletin Sitemap
 
 
