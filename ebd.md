@@ -32,7 +32,7 @@
 | R02 | admin(<ins>id</ins> → users **PK**) |
 | R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, tag_id → tags, status **IN activity_status**) |
 | R04 | comments(<ins>id</ins>, post_id → post **NN**, user_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status**) |
-| R05 | post_vote(<ins>user_id</ins> → users, <ins>news_id</ins> → post, vote_type **IN vote_types**) |
+| R05 | post_vote(<ins>user_id</ins> → users, <ins>post_id</ins> → post, vote_type **IN vote_types**) |
 | R06 | comment_vote(<ins>user_id</ins> → users, <ins>comment_id</ins> → comments, vote_type **IN vote_types**) |
 | R07 | tags(<ins>tag_id</ins>, name **NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → users, <ins>followed_id</ins> → users) |
@@ -41,9 +41,9 @@
 | R11 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comments, notification_type **IN comment_notification_types**) |
 | R12 | post_notification(<ins>id</ins> → notification **PK**, post_id → post, notification_type **IN post_notification_types**) |
 | R13 | reports(<ins>id</ins>, reporter_id → users, reason (optional), content, date **NN CK date \<= today**, status **IN report_status**) |
-| R14 | report_user(<ins>id</ins> → reports, user_id → users) |
-| R15 | report_comment(<ins>id</ins> → reports, comment_id → comments) |
-| R16 | report_post(<ins>id</ins> → reports, post_id → post) |
+| R14 | report_user(<ins>id</ins> → reports, (<ins>user_id</ins>) → users) |
+| R15 | report_comment(<ins>id</ins> → reports, (<ins>comment_id</ins>) → comments) |
+| R16 | report_post(<ins>id</ins> → reports, (<ins>post_id</ins>) → post) |
 
 ### 2. Domains
 
