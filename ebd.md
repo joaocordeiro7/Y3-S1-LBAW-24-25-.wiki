@@ -49,10 +49,15 @@
 
 > The specification of additional domains can also be made in a compact form, using the notation:
 
-| Domain Name | Domain Specification |
-|-------------|----------------------|
-| Today | DATE DEFAULT CURRENT_DATE |
-| Priority | ENUM ('High', 'Medium', 'Low') |
+| Domain Name                 | Domain Specification                                    |
+|-----------------------------|--------------------------------------------------------|
+| today                       | DATE DEFAULT CURRENT_DATE                      |
+| activity_status             | ENUM('active', 'flagged', 'deleted')                   |
+| vote_types                  | ENUM('upvote', 'downvote')                             |
+| comment_notification_types  | ENUM('voted_comment', 'reply_comment')                 |
+| post_notification_types     | ENUM('voted_post', 'comment_post')                     |
+| report_status               | ENUM('resolved', 'pending', 'dismissed')               |
+
 
 ### 3. Schema validation
 
