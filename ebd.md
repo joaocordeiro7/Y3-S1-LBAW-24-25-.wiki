@@ -45,6 +45,8 @@
 | R15 | report_comment(<ins>id</ins> → reports, (<ins>comment_id</ins>) → comments) |
 | R16 | report_post(<ins>id</ins> → reports, (<ins>post_id</ins>) → post) |
 
+Table 11: The Bulletin Relational Schema
+
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:
@@ -58,6 +60,7 @@
 | post_notification_types     | ENUM('voted_post', 'comment_post')                     |
 | report_status               | ENUM('resolved', 'pending', 'dismissed')               |
 
+Table 12: The Bulletin domains
 
 ### 3. Schema validation
 
