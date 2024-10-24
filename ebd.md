@@ -28,22 +28,25 @@
 
 | Relation Reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | users(<ins>id</ins>, name **NN**, email **UK NN**, password_hash **NN**, is_blocked **DF false**) |
-| R02 | admin(<ins>id</ins> → users **PK**) |
+| R01 | user(<ins>id</ins>, name **NN**, email **UK NN**, password_hash **NN,** reputation) |
+| R02 | admin(<ins>id</ins> → users **PK**, report_id → report) |
 | R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, tag_id → tags, status **IN activity_status**) |
-| R04 | comments(<ins>id</ins>, post_id → post **NN**, user_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status**) |
-| R05 | post_vote(<ins>user_id</ins> → users, <ins>post_id</ins> → post, vote_type **IN vote_types**) |
-| R06 | comment_vote(<ins>user_id</ins> → users, <ins>comment_id</ins> → comments, vote_type **IN vote_types**) |
-| R07 | tags(<ins>tag_id</ins>, name **NN**) |
+| R04 | comment(<ins>id</ins>, post_id → post **NN**, user_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status**) |
+| R05 | upvote_on_post(<ins>user_id</ins> → users, <ins>post_id</ins> → post) |
+| R06 | upvote_on_comment(<ins>user_id</ins> → users, <ins>comment_id</ins> → comments) |
+| R07 | tag(<ins>tag_id</ins>, name **NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → users, <ins>followed_id</ins> → users) |
 | R09 | follow_tag(<ins>follower_id</ins> → users, <ins>tag_id</ins> → tags) |
-| R10 | notification(<ins>id</ins>, recipient_id → users **NN**, emmiter_id → users **NN**, reference_id (post/comment), is_read, date **NN CK date \<= today**) |
-| R11 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comments, notification_type **IN comment_notification_types**) |
-| R12 | post_notification(<ins>id</ins> → notification **PK**, post_id → post, notification_type **IN post_notification_types**) |
-| R13 | reports(<ins>id</ins>, reporter_id → users, content, date **NN CK date \<= today**, status **IN report_status**) |
-| R14 | report_user(<ins>id</ins> → reports, <ins>user_id</ins> → users) |
-| R15 | report_comment(<ins>id</ins> → reports, <ins>comment_id</ins> → comments) |
-| R16 | report_post(<ins>id</ins> → reports, <ins>post_id</ins> → post) |
+| R10 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comments, recipient_id → users **NN**, is_read, date **NN CK date \<= today**) |
+| R11 | post_notification(<ins>id</ins> → notification **PK**, post_id → post, recipient_id → users **NN**, is_read, date **NN CK date \<= today**) |
+| R12 | reply_notification(<ins>id</ins> → notification **PK**, comment_id → comment, recipient_id → users **NN**, is_read, date **NN CK date \<= today**) |
+| R12 | report(<ins>id</ins>, reporter_id → users, content, date **NN CK date \<= today**, status **IN report_status**) |
+| R13 | user_report(<ins>id</ins> → reports, <ins>user_id</ins> → users) |
+| R14 | comment_report(<ins>id</ins> → reports, <ins>comment_id</ins> → comments) |
+| R15 | post_report(<ins>id</ins> → reports, <ins>post_id</ins> → post) |
+| R16 | blocked(<ins>id</ins> → users **PK**) |
+| R17 | block_appeal(<ins>report_id</ins> → report, user_id → user, reason) |
+| R18 | image(<ins>image_id</ins>, user_id → user, path) |
 
 Table 11: The Bulletin Relational Schema
 
@@ -55,9 +58,6 @@ Table 11: The Bulletin Relational Schema
 |-------------|----------------------|
 | today | DATE DEFAULT CURRENT_DATE |
 | activity_status | ENUM('active', 'flagged', 'deleted') |
-| vote_types | ENUM('upvote', 'downvote') |
-| comment_notification_types | ENUM('voted_comment', 'reply_comment') |
-| post_notification_types | ENUM('voted_post', 'comment_post') |
 | report_status | ENUM('resolved', 'pending', 'dismissed') |
 
 Table 12: The Bulletin domains
