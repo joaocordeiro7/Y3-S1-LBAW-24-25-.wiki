@@ -163,7 +163,6 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 |---------------|-------------|
 | **Keys** | { id, post_id } |
 | **Functional Dependencies:** |  |
-| FD1501 | {id, post_id} → {report details} |
 | **Normal Form** | BCNF |
 
 | **TABLE R16** | blocked |
