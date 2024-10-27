@@ -97,14 +97,12 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 |---------------|----------------|
 | **Keys** | { user_id, post_id } |
 | **Functional Dependencies:** |  |
-| FD0501 | {user_id, post_id} → {upvote details} |
 | **Normal Form** | BCNF |
 
 | **TABLE R06** | upvote_on_comment |
 |---------------|-------------------|
 | **Keys** | { user_id, comment_id } |
 | **Functional Dependencies:** |  |
-| FD0601 | {user_id, comment_id} → {upvote details} |
 | **Normal Form** | BCNF |
 
 | **TABLE R07** | tag |
