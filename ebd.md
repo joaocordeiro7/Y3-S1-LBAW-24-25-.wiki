@@ -39,14 +39,13 @@
 | R09 | follow_tag(<ins>follower_id</ins> → users, <ins>tag_id</ins> → tags) |
 | R10 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comments, recipient_id → users **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
 | R11 | post_notification(<ins>id</ins> → notification **PK**, post_id → post, recipient_id → users **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
-|  |  |
-| R12 | report(<ins>id</ins>, reporter_id → users, content, date **NN CK date \<= today**, status **IN report_status**) |
+| R12 | report(<ins>id</ins>, reporter_id → users **NN**, content, date **NN CK date \<= today**, status **IN report_status**) |
 | R13 | user_report(<ins>id</ins> → reports, <ins>user_id</ins> → users) |
 | R14 | comment_report(<ins>id</ins> → reports, <ins>comment_id</ins> → comments) |
 | R15 | post_report(<ins>id</ins> → reports, <ins>post_id</ins> → post) |
 | R16 | blocked(<ins>id</ins> → users **PK**) |
-| R17 | block_appeal(<ins>report_id</ins> → report, user_id → user, reason **NN**) |
-| R18 | image(<ins>image_id</ins>, user_id → user, path **NN**) |
+| R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
+| R18 | image(<ins>id</ins>, user_id → user **NN**, path **NN**) |
 
 Table 11: The Bulletin Relational Schema
 
@@ -66,17 +65,18 @@ Table 12: The Bulletin domains
 
 To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| **TABLE R01** | users |
-|---------------|-------|
+| **TABLE R01** | user |
+|---------------|------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
-| FD0101 | id → {name, email, password_hash, is_blocked} |
+| FD0101 | id → {name, email, password_hash, reputation} |
 | **Normal Form** | BCNF |
 
 | **TABLE R02** | admin |
 |---------------|-------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
+| FD0201 | id → {report_id} |
 | **Normal Form** | BCNF |
 
 | **TABLE R03** | post |
@@ -86,29 +86,29 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 | FD0301 | id → {author_id, title, content, date, update_date, tag_id, status} |
 | **Normal Form** | BCNF |
 
-| **TABLE R04** | comments |
-|---------------|----------|
+| **TABLE R04** | comment |
+|---------------|---------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
 | FD0401 | id → {post_id, user_id, content, date, update_date, status} |
 | **Normal Form** | BCNF |
 
-| **TABLE R05** | post_vote |
-|---------------|-----------|
+| **TABLE R05** | upvote_on_post |
+|---------------|----------------|
 | **Keys** | { user_id, post_id } |
 | **Functional Dependencies:** |  |
-| FD0501 | {user_id, post_id} → {vote_type} |
+| FD0501 | {user_id, post_id} → {upvote details} |
 | **Normal Form** | BCNF |
 
-| **TABLE R06** | comment_vote |
-|---------------|--------------|
+| **TABLE R06** | upvote_on_comment |
+|---------------|-------------------|
 | **Keys** | { user_id, comment_id } |
 | **Functional Dependencies:** |  |
-| FD0601 | {user_id, comment_id} → {vote_type} |
+| FD0601 | {user_id, comment_id} → {upvote details} |
 | **Normal Form** | BCNF |
 
-| **TABLE R07** | tags |
-|---------------|------|
+| **TABLE R07** | tag |
+|---------------|-----|
 | **Keys** | { tag_id } |
 | **Functional Dependencies:** |  |
 | FD0701 | tag_id → {name} |
@@ -118,63 +118,74 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 |---------------|-------------|
 | **Keys** | { follower_id, followed_id } |
 | **Functional Dependencies:** |  |
-| FD0801 | {follower_id, followed_id} → {relationship details} |
 | **Normal Form** | BCNF |
 
 | **TABLE R09** | follow_tag |
 |---------------|------------|
 | **Keys** | { follower_id, tag_id } |
 | **Functional Dependencies:** |  |
-| FD0901 | {follower_id, tag_id} → {follow details} |
 | **Normal Form** | BCNF |
 
-| **TABLE R10** | notification |
-|---------------|--------------|
-| **Keys** | { id } |
-| **Functional Dependencies:** |  |
-| FD1001 | id → {recipient_id, emmiter_id, reference_id, is_read, date} |
-| **Normal Form** | BCNF |
-
-| **TABLE R11** | comment_notification |
+| **TABLE R10** | comment_notification |
 |---------------|----------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD1101 | id → {comment_id, notification_type} |
+| FD1001 | id → {comment_id, recipient_id, is_read, date} |
 | **Normal Form** | BCNF |
 
-| **TABLE R12** | post_notification |
+| **TABLE R11** | post_notification |
 |---------------|-------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD1201 | id → {post_id, notification_type} |
+| FD1101 | id → {post_id, recipient_id, is_read, date} |
 | **Normal Form** | BCNF |
 
-| **TABLE R13** | reports |
-|---------------|---------|
+| **TABLE R12** | report |
+|---------------|--------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD1301 | id → {reporter_id, reason, content, date, status} |
+| FD1201 | id → {reporter_id, content, date, status} |
 | **Normal Form** | BCNF |
 
-| **TABLE R14** | report_user |
+| **TABLE R13** | user_report |
 |---------------|-------------|
 | **Keys** | { id, user_id } |
 | **Functional Dependencies:** |  |
-| FD1401 | {id, user_id} → {details} |
+| FD1301 | {id, user_id} → {report details} |
 | **Normal Form** | BCNF |
 
-| **TABLE R15** | report_comment |
+| **TABLE R14** | comment_report |
 |---------------|----------------|
 | **Keys** | { id, comment_id } |
 | **Functional Dependencies:** |  |
-| FD1501 | {id, comment_id} → {details} |
+| FD1401 | {id, comment_id} → {report details} |
 | **Normal Form** | BCNF |
 
-| **TABLE R16** | report_post |
+| **TABLE R15** | post_report |
 |---------------|-------------|
 | **Keys** | { id, post_id } |
 | **Functional Dependencies:** |  |
-| FD1601 | {id, post_id} → {details} |
+| FD1501 | {id, post_id} → {report details} |
+| **Normal Form** | BCNF |
+
+| **TABLE R16** | blocked |
+|---------------|---------|
+| **Keys** | { id } |
+| **Functional Dependencies:** |  |
+| **Normal Form** | BCNF |
+
+| **TABLE R17** | block_appeal |
+|---------------|--------------|
+| **Keys** | { report_id, user_id } |
+| **Functional Dependencies:** |  |
+| FD1701 | {report_id, user_id} → {reason} |
+| **Normal Form** | BCNF |
+
+| **TABLE R18** | image |
+|---------------|-------|
+| **Keys** | { id } |
+| **Functional Dependencies:** |  |
+| FD1801 | id → {user_id, path} |
 | **Normal Form** | BCNF |
 
 ---
