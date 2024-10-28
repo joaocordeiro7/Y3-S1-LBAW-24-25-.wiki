@@ -45,7 +45,7 @@
 | R15 | post_report(<ins>id</ins> → reports, <ins>post_id</ins> → post) |
 | R16 | blocked(<ins>id</ins> → users **PK**) |
 | R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
-| R18 | image(<ins>id</ins>, user_id → user **NN**, path **NN**) |
+| R18 | image(<ins>id</ins> **PK**, user_id → user **NN**, path **NN**) |
 
 Table 11: The Bulletin Relational Schema
 
