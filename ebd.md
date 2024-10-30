@@ -67,7 +67,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 | **TABLE R01** | user |
 |---------------|------|
-| **Keys** | { id }, { email } |
+| **Keys** | { id } |
 | **Functional Dependencies:** |  |
 | FD0101 | id → {name, email, password_hash, reputation} |
 | **Normal Form** | BCNF |
