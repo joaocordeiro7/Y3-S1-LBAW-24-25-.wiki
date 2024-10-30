@@ -43,7 +43,7 @@
 | R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
 | R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
 | R15 | post_report(<ins>id</ins> → report, <ins>post_id</ins> → post) |
-| R16 | blocked(<ins>id</ins> → user **PK**) |
+| R16 | blocked(<ins>blocked_id</ins> → user **PK**) |
 | R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
 | R18 | image(<ins>id</ins> **PK**, user_id → user **NN**, path **NN**) |
 
