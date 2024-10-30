@@ -74,7 +74,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 | **TABLE R02** | admin |
 |---------------|-------|
-| **Keys** | { id } |
+| **Keys** | { admin_id } |
 | **Functional Dependencies:** |  |
 | FD0201 | id → {report_id} |
 | **Normal Form** | BCNF |
@@ -167,7 +167,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 | **TABLE R16** | blocked |
 |---------------|---------|
-| **Keys** | { id } |
+| **Keys** | { blocked_id } |
 | **Functional Dependencies:** |  |
 | **Normal Form** | BCNF |
 
