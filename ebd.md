@@ -31,7 +31,7 @@
 | R01 | user(<ins>id</ins>, name **NN**, email **UK NN**, password_hash **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>id</ins> → users **PK**, report_id → report) |
 | R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, tag_id → tags, status **IN activity_status NN**) |
-| R04 | comment(<ins>id</ins>, post_id → post **NN**, user_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status NN**) |
+| R04 | comment(<ins>id</ins>, post_id → post **NN**, owner_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status NN**) |
 | R05 | upvote_on_post(<ins>user_id</ins> → users, <ins>post_id</ins> → post) |
 | R06 | upvote_on_comment(<ins>user_id</ins> → users, <ins>comment_id</ins> → comments) |
 | R07 | tag(<ins>tag_id</ins>, name **NN**) |
