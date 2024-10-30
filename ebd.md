@@ -30,8 +30,8 @@
 |--------------------|---------------------------|
 | R01 | user(<ins>id</ins>, name **NN**, email **UK NN**, password_hash **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>id</ins> → users **PK**, report_id → report) |
-| R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, tag_id → tags, status **IN activity_status**) |
-| R04 | comment(<ins>id</ins>, post_id → post **NN**, user_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status**) |
+| R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, tag_id → tags, status **IN activity_status NN**) |
+| R04 | comment(<ins>id</ins>, post_id → post **NN**, user_id → users **NN**, content **NN**, date **NN CK date \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status NN**) |
 | R05 | upvote_on_post(<ins>user_id</ins> → users, <ins>post_id</ins> → post) |
 | R06 | upvote_on_comment(<ins>user_id</ins> → users, <ins>comment_id</ins> → comments) |
 | R07 | tag(<ins>tag_id</ins>, name **NN**) |
@@ -39,7 +39,7 @@
 | R09 | follow_tag(<ins>follower_id</ins> → users, <ins>tag_id</ins> → tags) |
 | R10 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comments, recipient_id → users **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
 | R11 | post_notification(<ins>id</ins> → notification **PK**, post_id → post, recipient_id → users **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
-| R12 | report(<ins>id</ins>, reporter_id → users **NN**, content, date **NN CK date \<= today**, status **IN report_status**) |
+| R12 | report(<ins>id</ins>, reporter_id → users **NN**, content, date **NN CK date \<= today**, status **IN report_status NN**) |
 | R13 | user_report(<ins>id</ins> → reports, <ins>user_id</ins> → users) |
 | R14 | comment_report(<ins>id</ins> → reports, <ins>comment_id</ins> → comments) |
 | R15 | post_report(<ins>id</ins> → reports, <ins>post_id</ins> → post) |
