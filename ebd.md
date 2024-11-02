@@ -30,8 +30,8 @@
 |--------------------|---------------------------|
 | R01 | user(<ins>id</ins>, name **NN**, email **UK NN**, password_hash **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>admin_id</ins> → user **PK**, report_id → report) |
-| R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, created_at **NN CK created_at \<= today**, update_date **NN CK update_date \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**) |
-| R04 | comment(<ins>id</ins>, post_id → post **NN**, owner_id → user **NN**, content **NN**, created_at **NN CK created_at \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status NN,** reply_to → comment) |
+| R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**) |
+| R04 | comment(<ins>id</ins>, post_id → post **NN**, owner_id → user **NN**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** reply_to → comment) |
 | R05 | upvote_on_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post) |
 | R06 | upvote_on_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment) |
 | R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
