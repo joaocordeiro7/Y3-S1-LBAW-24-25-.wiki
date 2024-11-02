@@ -34,7 +34,7 @@
 | R04 | comment(<ins>id</ins>, post_id → post **NN**, owner_id → user **NN**, content **NN**, created_at **NN CK created_at \<= today**, update_date **NN CK update_date \<= today**, status **IN activity_status NN,** reply_to → comment) |
 | R05 | upvote_on_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post) |
 | R06 | upvote_on_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment) |
-| R07 | tag(<ins>tag_id</ins>, name **NN**) |
+| R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
 | R10 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
