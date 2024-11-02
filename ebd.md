@@ -37,8 +37,8 @@
 | R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
-| R10 | comment_notification(<ins>id</ins> → notification **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
-| R11 | post_notification(<ins>id</ins> → notification **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
+| R10 | comment_notification(<ins>notification_id</ins> **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
+| R11 | post_notification(<ins>notification_id</ins> **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
 | R12 | report(<ins>id</ins>, reporter_id → user **NN**, content, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
 | R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
 | R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
@@ -127,14 +127,14 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 | **TABLE R10** | comment_notification |
 |---------------|----------------------|
-| **Keys** | { id } |
+| **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
 | FD1001 | id → {comment_id, recipient_id, is_read, date} |
 | **Normal Form** | BCNF |
 
 | **TABLE R11** | post_notification |
 |---------------|-------------------|
-| **Keys** | { id } |
+| **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
 | FD1101 | id → {post_id, recipient_id, is_read, date} |
 | **Normal Form** | BCNF |
