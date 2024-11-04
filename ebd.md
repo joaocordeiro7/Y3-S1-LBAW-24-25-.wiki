@@ -199,14 +199,29 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ### 1. Database Workload
 
-> A study of the predicted system load (database load). Estimate of tuples at each relation.
+> To design a well-structured database, it is essential to understand a table's growth and how frequently it will be accessed. The table below outlines these projections:
 
 | **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
 |------------------------|-------------------|------------------------|----------------------|
-| R01 | Table1 | units | dozens |
-| R02 | Table2 | units | dozens |
-| R03 | Table3 | units | dozens |
-| R04 | Table4 | units | dozens |
+| R01 | user | 10 k (tens of thousands) | 10 (tens) / day |
+| R02 | admin | 10 | 1 (units) / month |
+| R03 | post | 10 k | 10 / day | 
+| R04 | comment | 100 k (hundreds of thousands) | 100 (hundreds) / day |
+| R05 | upvote_on_post | 1 M (millions) | 1 k (thousands) / day |
+| R06 | upvote_on_comment | 1 M | 1 k / day |
+| R07 | tag | 10 | 1 / month |
+| R08 | follow_user | 100 k | 1 k / day |
+| R09 | follow_tag | 10 k | 100 / day |
+| R10 | comment_notification | 1 M | 1 k / day |
+| R11 | post_notification | 1 M | 1 k / day |
+| R12 | report | 1 k | 10 / day |
+| R13 | user_report | 1 k | 1 / day |
+| R14 | comment_report | 1 k | 1 / day |
+| R15 | post_report | 1 k | 1 / day |
+| R16 | blocked | 100 | 1 / day |
+| R17 | block_appeal | 100 | 10 / month |
+| R18 | image | 10 k | 10 / day |
+| R19 | favorite_post | 100 k | 100 / day |
 
 ### 2. Proposed Indices
 
@@ -283,8 +298,9 @@ Changes made to the first submission:
 
 ---
 
-GROUPYYgg, DD/MM/20YY
+GROUP104, 06/11/2024
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* João Cordeiro, up202205682@up.pt
+* Luana Lima, up202205682@up.pt
+* Miguel Neri, up202006475@up.pt
+* Rafael Campeão, up202207553@up.pt
