@@ -1,15 +1,14 @@
 # EBD: Database Specification Component
 
-> Project vision.
+> The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artifact goals.
+> This section contains the description of the entities and relationships that exist to The Bulletin project and its database specification.
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.\
-> For each class, the attributes, associations and constraints are included in the class diagram.
+> The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
 
 ### 2. Additional Business Rules
 
@@ -19,12 +18,9 @@
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artifact goals.
+> This section presents the relational schema derived from analyzing the conceptual data model. It includes each relational schema along with its attributes, domains, primary keys, foreign keys, and other essential integrity constraints, such as unique, default, not null, and check rules.
 
 ### 1. Relational Schema
-
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.\
-> Relation schemas are specified in the compact notation:
 
 | Relation Reference | Relation Compact Notation |
 |--------------------|---------------------------|
@@ -52,8 +48,6 @@ Table 11: The Bulletin Relational Schema
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:
-
 | Domain Name | Domain Specification |
 |-------------|----------------------|
 | today | DATE DEFAULT CURRENT_DATE |
@@ -63,8 +57,6 @@ Table 11: The Bulletin Relational Schema
 Table 12: The Bulletin domains
 
 ### 3. Schema Validation
-
-To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
 | **TABLE R01** | user |
 |---------------|------|
@@ -196,7 +188,8 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+> The A6 artifact includes the PostgreSQL code, representing the database's physical schema and its data population. It covers data integrity support through triggers, the identification and characterization of indexes, and the definition of user-defined database functions.\
+> Additionally, it outlines the transactions necessary to maintain data accuracy following any database access or modifications, along with an explanation of the required isolation level.
 
 ### 1. Database Workload
 
@@ -228,8 +221,6 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
-
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | Relation where the index is applied |
@@ -242,8 +233,6 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
-
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | Relation where the index is applied |
@@ -255,8 +244,6 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ### 3. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
-
 | **Trigger** | TRIGGER01 |
 |-------------|-----------|
 | **Description** | Trigger description, including reference to the business rules involved |
@@ -264,14 +251,14 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
-
 | Transaction | TRAN01 |
-|---------------|------------------|
+|-------------|--------|
 | Description | Vote on a News Post |
 | Justification | This transaction enables users to vote on a news post, either by adding a new vote or updating an existing one. It also updates the author's reputation based on the vote type. The READ COMMITTED isolation level is used here to allow concurrent read operations while ensuring that only the latest committed vote state is read and applied.This prevents issues like dirty reads, where an uncommitted vote could affect the author's reputation. |
-| Isolation level | READ COMMITTED |    
+| Isolation level | READ COMMITTED |
+
 ##### SQL code
+
 ```
   BEGIN TRANSACTION;    
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
@@ -290,13 +277,14 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
   COMMIT;
 ```
 
-
 | Transaction | TRAN02 |
-|---------------|------------------|
+|-------------|--------|
 | Description | Vote on a Comment |
 | Justification | This transaction enables users to vote on a comment, either by adding a new vote or updating an existing one. It also updates the author's reputation based on the vote type. The READ COMMITTED isolation level is used here to allow concurrent read operations while ensuring that only the latest committed vote state is read and applied.This prevents issues like dirty reads, where an uncommitted vote could affect the author's reputation. |
-| Isolation level | READ COMMITTED |    
+| Isolation level | READ COMMITTED |
+
 ##### SQL code
+
 ```
   BEGIN TRANSACTION;    
   SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
@@ -315,13 +303,14 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
   COMMIT;
 ```
 
-
-Transaction | TRAN03 |
-|---------------|------------------|
+| Transaction | TRAN03 |
+|-------------|--------|
 | Description | Delete a User |
 | Justification | This transaction completely removes a user from the system, including all associated records such as votes, posts, comments, and follower relationships. The SERIALIZABLE isolation level helps to prevent any concurrent access or modifications to the user’s data during the deletion process, ensuring data integrity and avoiding orphaned references or inconsistent states across related tables. |
-| Isolation level | SERIALIZABLE |    
+| Isolation level | SERIALIZABLE |
+
 ##### SQL code
+
 ```
   BEGIN TRANSACTION;
   SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
@@ -342,7 +331,6 @@ Transaction | TRAN03 |
 
   COMMIT;
 ```
-
 
 ## Annex A. SQL Code
 
