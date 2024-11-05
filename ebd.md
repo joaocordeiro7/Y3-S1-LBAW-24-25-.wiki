@@ -28,18 +28,18 @@
 
 | Relation Reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | user(<ins>id</ins>, name **NN**, email **UK NN**, password_hash **NN,** reputation **NN DF 0**) |
-| R02 | admin(<ins>admin_id</ins> → user **PK**, report_id → report) |
-| R03 | post(<ins>id</ins>, author_id → users **NN**, title **NN**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**) |
-| R04 | comment(<ins>id</ins>, post_id → post **NN**, owner_id → user **NN**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** reply_to → comment) |
-| R05 | upvote_on_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post) |
-| R06 | upvote_on_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment) |
+| R01 | user(<ins>user_id</ins> **PK**, username **NN**, email **UK NN**, hash_password **NN,** reputation **NN DF 0**) |
+| R02 | admin(<ins>admin_id</ins> → user **PK**) |
+| R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**, upvotes **NN DF 0,** downvotes **NN DF 0**, onwer_id → users **NN**) |
+| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**,) |
+| R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
+| R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
 | R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
 | R10 | comment_notification(<ins>notification_id</ins> **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
 | R11 | post_notification(<ins>notification_id</ins> **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
-| R12 | report(<ins>id</ins>, reporter_id → user **NN**, content, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
+| R12 | report(<ins>report_id</ins> **PK**, reporter_id → user **NN**, reason **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
 | R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
 | R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
 | R15 | post_report(<ins>id</ins> → report, <ins>post_id</ins> → post) |
@@ -187,10 +187,11 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 | **Normal Form** | BCNF |
 
 | **TABLE R19** | favorite_post |
-|---------------|-------|
+|---------------|---------------|
 | **Keys** | { user_id, post_id } |
 | **Functional Dependencies:** |  |
 | **Normal Form** | BCNF |
+
 ---
 
 ## A6: Indexes, triggers, transactions and database population
@@ -205,7 +206,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 |------------------------|-------------------|------------------------|----------------------|
 | R01 | user | 10 k (tens of thousands) | 10 (tens) / day |
 | R02 | admin | 10 | 1 (units) / month |
-| R03 | post | 10 k | 10 / day | 
+| R03 | post | 10 k | 10 / day |
 | R04 | comment | 100 k (hundreds of thousands) | 100 (hundreds) / day |
 | R05 | upvote_on_post | 1 M (millions) | 1 k (thousands) / day |
 | R06 | upvote_on_comment | 1 M | 1 k / day |
