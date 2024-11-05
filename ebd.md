@@ -34,18 +34,18 @@
 | R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**) |
 | R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
 | R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
-| R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
+| R07 | tag(<ins>tag_id</ins> **PK**, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
 | R10 | comment_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, recipient_id → user **NN**, comment_id → comment) |
 | R11 | upvote_on_post_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, receiver_id → user **NN**, post_id → post) |
 | R12 | upvote_on_comment_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, receiver_id → user **NN**, liked_comment → comment) |
 | R13 | report(<ins>report_id</ins> **PK**, reason **NN**, created_at **NN CK created_at \<= today**, status **IN report_status NN DF "pending",** reporter_id → user **NN**, reported_user → user **NN**, assigned_admin → admin) |
-| R14 | user_report(<ins>id</ins> → report) |
+| R14 | user_report(<ins>id</ins> → report **PK**) |
 | R15 | comment_report(<ins>id</ins> → report, <ins>reported_comment</ins> → comment) |
 | R16 | post_report(<ins>id</ins> → report, <ins>reported_post</ins> → post) |
 | R17 | blocked(<ins>blocked_id</ins> → user **PK**) |
-| R18 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
+| R18 | block_appeal(<ins>report_id</ins> → report **PK**, user_id → user **NN**, reason **NN**) |
 | R19 | image(<ins>image_id</ins> **PK**, user_id → user **NN**, path **NN**) |
 | R20 | favorite_post(<ins>user_id</ins> → user **NN**, <ins>post_id</ins> → post **NN**) |
 | R21 | post_tag(<ins>post_id</ins> → post **NN**, <ins>tag_id</ins> → tag **NN**) |
