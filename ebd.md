@@ -31,18 +31,18 @@
 | R01 | user(<ins>user_id</ins> **PK**, username **NN**, email **UK NN**, hash_password **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>admin_id</ins> → user **PK**) |
 | R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**, upvotes **NN DF 0,** downvotes **NN DF 0**, onwer_id → users **NN**) |
-| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**,) |
+| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**) |
 | R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
 | R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
-| R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
+| R07 | tag(<ins>tag_id</ins> **PK**, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
 | R10 | comment_notification(<ins>notification_id</ins> **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
 | R11 | post_notification(<ins>notification_id</ins> **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
 | R12 | report(<ins>report_id</ins> **PK**, reporter_id → user **NN**, reason **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
-| R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
-| R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
-| R15 | post_report(<ins>id</ins> → report, <ins>post_id</ins> → post) |
+| R13 | user_report(<ins>r_id</ins> → report, reported_user → user) |
+| R14 | comment_report(<ins>r_id</ins> → report, reported_comment → comment) |
+| R15 | post_report(<ins>r_id</ins> → report, reported_post → post) |
 | R16 | blocked(<ins>blocked_id</ins> → user **PK**) |
 | R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
 | R18 | image(<ins>id</ins> **PK**, user_id → user **NN**, path **NN**) |
