@@ -219,28 +219,75 @@ Table 12: The Bulletin domains
 
 ### 2. Proposed Indices
 
-#### 2.1. Performance Indices
+ Indices proposed to improve performance of the identified queries.
 
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| **Index** | IDX01: Comment Notification Date |
+|-----------|----------------------------------|
+| **Relation** | CommentNotification |
+| **Attribute** | created_at |
+| **Type** | b-tree |
+| **Cardinality** | high |
+| **Clustering** | yes |
+| **Justification** | Due to high cardinality and frequent insertion of new notifications, clustering enhances efficiency by keeping new entries grouped sequentially while also keeping everything ordered chronologically, optimizing the retrieval of recent notifications |
+| `SQL code` | CREATE INDEX comment_notification_date ON CommentNotification USING btree (created_at); |
+| CLUSTER CommentNotification USING idx_comment_notification_date; |  |
+
+| **Index** | IDX02:Tag-based Index for Post_tags |
+|-----------|-------------------------------------|
+| **Relation** | Post_Tags |
+| **Attribute** | tag_id |
+| **Type** | B-Tree |
+| **Cardinality** | medium |
+| **Clustering** | yes |
+| **Justification** | This index groups entries by tag_id, optimizing joins between Post_tags and Posts when filtering by tag. Clustering allows related tags to be stored contiguously, improving performance for tag-based queries by reducing the need to scan widely dispersed rows. |
+| `SQL code` | CREATE INDEX idx_post_tags_tag ON Post_tags USING btree (tag_id); |
+| CLUSTER Post_tags USING idx_post_tags_tag; |  |
 
 #### 2.2. Full-text Search Indices
 
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
+
+| **Index** | IDX04: Full-Text Search Index for Posts (Title and Body) |
+|-----------|----------------------------------------------------------|
+| **Relation** | Posts |
+| **Attribute** | title, body |
+| **Type** | GIN |
+| **Clustering** | no |
+| **Justification** | Full-text search on posts requires efficient retrieval of rows based on keywords in title and/or content, so we think the best option is a tsvector column with a GIN index to provide fast search performance. |
+
+##### SQL code
+
+```
+ALTER TABLE Posts
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION post_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+            setweight(to_tsvector('english', NEW.title), 'A') ||
+            setweight(to_tsvector('english', NEW.body), 'B')
+        );
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF (NEW.title <> OLD.title OR NEW.body <> OLD.body) THEN
+            NEW.tsvectors = (
+                setweight(to_tsvector('english', NEW.title), 'A') ||
+                setweight(to_tsvector('english', NEW.body), 'B')
+            );
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER post_search_update
+BEFORE INSERT OR UPDATE ON Posts
+FOR EACH ROW
+EXECUTE PROCEDURE post_search_update();
+
+CREATE INDEX post_content ON Posts USING GIN (tsvectors);
+
+```
 
 ### 3. Triggers
 
