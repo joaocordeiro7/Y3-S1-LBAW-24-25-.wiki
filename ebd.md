@@ -31,18 +31,18 @@
 | R01 | user(<ins>user_id</ins> **PK**, username **NN**, email **UK NN**, hash_password **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>admin_id</ins> → user **PK**) |
 | R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**, upvotes **NN DF 0,** downvotes **NN DF 0**, onwer_id → users **NN**) |
-| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**) |
+| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**,) |
 | R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
 | R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
-| R07 | tag(<ins>tag_id</ins> **PK**, name **UK NN**) |
+| R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
 | R10 | comment_notification(<ins>notification_id</ins> **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
 | R11 | post_notification(<ins>notification_id</ins> **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
 | R12 | report(<ins>report_id</ins> **PK**, reporter_id → user **NN**, reason **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
-| R13 | user_report(<ins>r_id</ins> → report, reported_user → user) |
-| R14 | comment_report(<ins>r_id</ins> → report, reported_comment → comment) |
-| R15 | post_report(<ins>r_id</ins> → report, reported_post → post) |
+| R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
+| R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
+| R15 | post_report(<ins>id</ins> → report, <ins>post_id</ins> → post) |
 | R16 | blocked(<ins>blocked_id</ins> → user **PK**) |
 | R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
 | R18 | image(<ins>id</ins> **PK**, user_id → user **NN**, path **NN**) |
@@ -266,11 +266,83 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 > Transactions needed to assure the integrity of the data.
 
-| SQL Reference | Transaction Name |
+| Transaction | TRAN01 |
 |---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+| Description | Vote on a News Post |
+| Justification | This transaction enables users to vote on a news post, either by adding a new vote or updating an existing one. It also updates the author's reputation based on the vote type. The READ COMMITTED isolation level is used here to allow concurrent read operations while ensuring that only the latest committed vote state is read and applied.This prevents issues like dirty reads, where an uncommitted vote could affect the author's reputation. |
+| Isolation level | READ COMMITTED |    
+##### SQL code
+```
+  BEGIN TRANSACTION;    
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
+ 
+  -- Add or update vote on post    
+  INSERT INTO InterationPosts (userId, postId, liked)    
+  VALUES (:userId, :postId, :userId)    
+  ON CONFLICT (userId, postId) DO UPDATE    
+  SET liked = :liked;    
+
+  -- Update the reputation of the author    
+  UPDATE User    
+  SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)    
+  WHERE id = (SELECT ownerId FROM Posts WHERE post_id = :post_id);    
+
+  COMMIT;
+```
+
+
+| Transaction | TRAN02 |
+|---------------|------------------|
+| Description | Vote on a Comment |
+| Justification | This transaction enables users to vote on a comment, either by adding a new vote or updating an existing one. It also updates the author's reputation based on the vote type. The READ COMMITTED isolation level is used here to allow concurrent read operations while ensuring that only the latest committed vote state is read and applied.This prevents issues like dirty reads, where an uncommitted vote could affect the author's reputation. |
+| Isolation level | READ COMMITTED |    
+##### SQL code
+```
+  BEGIN TRANSACTION;    
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
+ 
+  -- Add or update vote on comment    
+  INSERT INTO InterationComments (userId, comment_id, liked)    
+  VALUES (:userId, :comment_id, :userId)    
+  ON CONFLICT (userId, comment_id) DO UPDATE    
+  SET liked = :liked;    
+
+  -- Update the reputation of the author    
+  UPDATE User    
+  SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)    
+  WHERE id = (SELECT ownerId FROM Comments WHERE comment_id = :comment_id);    
+
+  COMMIT;
+```
+
+
+Transaction | TRAN03 |
+|---------------|------------------|
+| Description | Delete a User |
+| Justification | This transaction completely removes a user from the system, including all associated records such as votes, posts, comments, and follower relationships. The SERIALIZABLE isolation level helps to prevent any concurrent access or modifications to the user’s data during the deletion process, ensuring data integrity and avoiding orphaned references or inconsistent states across related tables. |
+| Isolation level | SERIALIZABLE |    
+##### SQL code
+```
+  BEGIN TRANSACTION;
+  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+  -- Delete votes by the user on posts and comments
+  DELETE FROM InterationPosts WHERE userId = :user_id;
+  DELETE FROM InterationComments WHERE userId = :user_id;
+
+  -- Update the user's posts and comments so that they now belong to the anonymous user
+  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
+  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
+
+  -- Remove follower relationships
+  DELETE FROM follwed_users WHERE userId1 = :user_id OR userId2 = :user_id;
+
+  -- Delete the user record
+  DELETE FROM User WHERE user_id = :user_id;
+
+  COMMIT;
+```
+
 
 ## Annex A. SQL Code
 
