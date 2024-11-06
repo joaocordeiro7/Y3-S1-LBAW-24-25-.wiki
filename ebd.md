@@ -205,6 +205,9 @@ Table 12: The Bulletin domains
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
+
+Because all relations are in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, the schema does not need to be further normalized.
+
 ---
 
 ## A6: Indexes, triggers, transactions and database population
@@ -948,11 +951,8 @@ CREATE TRIGGER give_admin_to_report
 
 ## Annex A. SQL Code
 
-> The database scripts are included in this annex to the EBD component.
->
-> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> The complete code of each script must be included in the group's git repository and links added here.
+> This annex contains the database scripts (creation and population), the complete code of each script can be accessed here `schema.sql` and `populate.sql`.
+
 
 ### A.1. Database schema
 
