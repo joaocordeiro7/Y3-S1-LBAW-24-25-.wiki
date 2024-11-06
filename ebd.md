@@ -407,8 +407,354 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 
 | **Trigger** | TRIGGER01 |
 |-------------|-----------|
-| **Description** | Trigger description, including reference to the business rules involved |
-| `SQL code` |  |
+| **Description** | Prevents users from submitting multiple pending reports for the same reported user, ensuring a clean review process (BR06) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS verify_report;
+CREATE FUNCTION verify_report() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF EXISTS (SELECT * FROM Report WHERE NEW.reporter_id = reporter_id AND NEW.reported_user = reported_user AND report_status='pending')
+        THEN RAISE EXCEPTION 'Report already done and waiting for resolotion';
+        END IF;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER verify_report
+    BEFORE INSERT ON Report
+    FOR EACH ROW
+    EXECUTE PROCEDURE verify_report();
+```
+
+
+| **Trigger** | TRIGGER02 |
+|-------------|-----------|
+| **Description** | Ensures that users cannot interact (e.g., like) with their own posts (BR04) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS no_likes_on_own_post;
+CREATE FUNCTION no_likes_on_own_post() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF (SELECT ownerId FROM Posts WHERE post_id = NEW.postId) = NEW.userId
+        THEN RAISE EXCEPTION 'Users can not interact with their own posts';
+        END IF;
+        
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER no_likes_on_own_post
+    BEFORE INSERT ON InterationPosts
+    FOR EACH ROW
+    EXECUTE PROCEDURE no_likes_on_own_post();
+```
+
+
+| **Trigger** | TRIGGER03 |
+|-------------|-----------|
+| **Description** | Ensures that users cannot interact (e.g., like) with their own comments (BR04) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS no_likes_on_own_comment;
+CREATE FUNCTION no_likes_on_own_comment() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF (SELECT ownerId FROM Comments WHERE comment_id = NEW.comment_id) = NEW.userId
+        THEN RAISE EXCEPTION 'Users can not interact with their own comments';
+        END IF;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER no_likes_on_own_comment
+    BEFORE INSERT ON InterationComments
+    FOR EACH ROW
+    EXECUTE PROCEDURE no_likes_on_own_comment();
+```
+
+
+| **Trigger** | TRIGGER04 |
+|-------------|-----------|
+| **Description** | Sends a notification to the post owner when someone interacts with their post, aligning with the interaction rules (BR11) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS post_like_notification;
+CREATE FUNCTION post_like_notification() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        INSERT INTO UpvoteOnPostNotification(emitter,receiver,post) VALUES (NEW.userId,(SELECT ownerId FROM Posts WHERE post_id=NEW.postId),NEW.postId);
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER post_like_notification
+    AFTER INSERT ON InterationPosts
+    FOR EACH ROW
+    EXECUTE PROCEDURE post_like_notification();
+```
+
+
+| **Trigger** | TRIGGER05 |
+|-------------|-----------|
+| **Description** | Sends a notification to the comment owner when someone interacts with their comment, following the interaction guidelines (BR11) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS comment_like_notification;
+CREATE FUNCTION comment_like_notification() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        INSERT INTO UpvoteOnCommentNotification(emitter,receiver,liked_comment) VALUES (NEW.userId,(SELECT ownerId FROM Comments WHERE comment_id=NEW.comment_id),NEW.comment_id);
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER comment_like_notification
+    AFTER INSERT ON InterationComments
+    FOR EACH ROW
+    EXECUTE PROCEDURE comment_like_notification();
+```
+
+
+| **Trigger** | TRIGGER06 |
+|-------------|-----------|
+| **Description** | Notifies the owner of a post or comment when they receive a reply, encouraging interaction between different users (BR11) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS comment_notification;
+CREATE FUNCTION comment_notification() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF NEW.reply_to IS NOT NULL
+        THEN INSERT INTO CommentNotification(emitter,receiver,comment) VALUES (NEW.ownerID,(SELECT ownerId FROM Comments WHERE comment_id=NEW.reply_to),NEW.comment_id);
+        ELSE INSERT INTO CommentNotification(emitter,receiver,comment) VALUES (NEW.ownerID,(SELECT ownerId FROM Posts WHERE post_id=NEW.post),NEW.comment_id);
+		END IF;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER comment_notification
+    AFTER INSERT ON Comments
+    FOR EACH ROW
+    EXECUTE PROCEDURE comment_notification();
+```
+
+
+| **Trigger** | TRIGGER07 |
+|-------------|-----------|
+| **Description** | Prevents deletion of posts that already have comments or interactions (BR03) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS delete_post_check;
+CREATE FUNCTION delete_post_check() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF EXISTS (SELECT * FROM InterationPosts WHERE postId=OLD.post_id) OR EXISTS (SELECT * FROM Comments WHERE post=OLD.post_id)
+        THEN RAISE EXCEPTION 'Posts that already has either comments or interations can not be deleted';
+        END IF;
+        RETURN OLD;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER delete_post_check
+    BEFORE DELETE ON Posts
+    FOR EACH ROW
+    EXECUTE PROCEDURE delete_post_check();
+```
+
+
+| **Trigger** | TRIGGER08 |
+|-------------|-----------|
+| **Description** | Prevents deletion of comments that already have replies or interactions (BR03) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS delete_comment_check;
+CREATE FUNCTION delete_comment_check() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF EXISTS (SELECT * FROM InterationComments WHERE comment_id=OLD.comment_id) OR EXISTS (SELECT * FROM Comments WHERE reply_to=OLD.comment_id)
+        THEN RAISE EXCEPTION 'Comments that already have either replys or interations can not be deleted';
+        END IF;
+        RETURN OLD;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER delete_comment_check
+    BEFORE DELETE ON Comments
+    FOR EACH ROW
+    EXECUTE PROCEDURE delete_comment_check();
+```
+
+
+| **Trigger** | TRIGGER09 |
+|-------------|-----------|
+| **Description** | Updates the reputation of the user who interacted with a post based on upvotes or downvotes (BR02) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS update_reputation_posts;
+CREATE FUNCTION update_reputation_posts() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF NEW.liked THEN UPDATE Posts SET upvotes = upvotes + 1 WHERE post_id = NEW.postId; UPDATE Users SET reputation = reputation+1 WHERE user_id=NEW.userId;
+        ELSE UPDATE Posts SET downvotes = downvotes + 1 WHERE post_id = NEW.postId; UPDATE Users SET reputation = reputation - 1 WHERE user_id=NEW.userId;
+        END IF;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER update_reputation_posts
+    AFTER INSERT ON InterationPosts
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_reputation_posts();
+```
+
+
+| **Trigger** | TRIGGER10 |
+|-------------|-----------|
+| **Description** | Updates the reputation of the user who interacted with a comment based on upvotes or downvotes (BR02) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS update_reputation_comments;
+CREATE FUNCTION update_reputation_comments() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF NEW.liked THEN UPDATE Comments SET upvotes = upvotes + 1 WHERE comment_id = NEW.comment_id; UPDATE Users SET reputation = reputation+1 WHERE user_id=NEW.userId;
+        ELSE UPDATE Comments SET downvotes = downvotes + 1 WHERE comment_id = NEW.comment_id; UPDATE Users SET reputation = reputation - 1 WHERE user_id=NEW.userId;
+        END IF;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER update_reputation_comments
+    AFTER INSERT ON InterationComments
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_reputation_comments();
+```
+
+
+| **Trigger** | TRIGGER11 |
+|-------------|-----------|
+| **Description** | Adjusts the user's reputation when a like or dislike is removed from a post (BR02) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS update_reputation_posts_removed_like;
+CREATE FUNCTION update_reputation_posts_removed_like() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF OLD.liked THEN UPDATE Posts SET upvotes = upvotes - 1 WHERE post_id = OLD.postId; UPDATE Users SET reputation = reputation-1 WHERE user_id=OLD.userId;
+        ELSE UPDATE Post SET downvotes = downvotes - 1 WHERE post_id = OLD.postId; UPDATE Users SET reputation = reputation + 1 WHERE user_id=OLD.userId;
+        END IF;
+        RETURN OLD;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER update_reputation_posts_removed_like
+    BEFORE DELETE ON InterationPosts
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_reputation_posts_removed_like();
+```
+
+
+| **Trigger** | TRIGGER12 |
+|-------------|-----------|
+| **Description** | Adjusts the user's reputation when a like or dislike is removed from a comment (BR02) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS update_reputation_comments_removed_like;
+CREATE FUNCTION update_reputation_comments_removed_like() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF OLD.liked THEN UPDATE Comments SET upvotes = upvotes - 1 WHERE comment_id = OLD.comment_id; UPDATE Users SET reputation = reputation-1 WHERE user_id=OLD.userId;
+        ELSE UPDATE Comments SET downvotes = downvotes - 1 WHERE comment_id = OLD.comment_id; UPDATE Users SET reputation = reputation + 1 WHERE user_id=OLD.userId;
+        END IF;
+        RETURN OLD;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER update_reputation_comments_removed_like
+    BEFORE DELETE ON InterationComments
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_reputation_comments_removed_like();
+```
+
+
+| **Trigger** | TRIGGER13 |
+|-------------|-----------|
+| **Description** | Checks that a report is no longer pending before allowing a block appeal to be created (BR06) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS block_appeal_verify;
+CREATE FUNCTION block_appeal_verify() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        IF EXISTS(SELECT * FROM Report WHERE report_id=NEW.report_id AND report_status='pending')
+        THEN RAISE EXCEPTION 'Report still pending wait until resulotion';
+        END IF;
+        IF EXISTS(SELECT * FROM Report WHERE report_id=NEW.report_id AND (report_status='resolved' OR report_status='dismissed'))
+        THEN UPDATE Report SET report_status='pending' WHERE report_id=NEW.report_id;
+        END IF;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql; 
+
+CREATE TRIGGER block_appeal_verify
+    BEFORE INSERT ON Block_appeal
+    FOR EACH ROW
+    EXECUTE PROCEDURE block_appeal_verify();
+```
+
+
+| **Trigger** | TRIGGER14 |
+|-------------|-----------|
+| **Description** | Assigns a report to an admin with the fewest assigned cases, balancing review workload (BR06) |
+
+##### SQL code
+```
+DROP FUNCTION IF EXISTS give_admin_to_report;
+CREATE FUNCTION give_admin_to_report() RETURNS TRIGGER AS
+$BODY$
+    BEGIN
+        
+		UPDATE Report SET assigned_admin = (SELECT admin_id FROM Admins WHERE admin_id = (SELECT assigned_admin FROM Report WHERE assigned_admin IN (SELECT admin_id FROM Admins) GROUP BY assigned_admin ORDER BY COUNT(*) ASC LIMIT 1)) WHERE report_id=NEW.report_id;
+        RETURN NEW;
+    END
+$BODY$
+language plpgsql;
+
+CREATE TRIGGER give_admin_to_report
+    AFTER INSERT ON Report
+    FOR EACH ROW
+    EXECUTE PROCEDURE give_admin_to_report();
+```
+
+
 
 ### 4. Transactions
 
