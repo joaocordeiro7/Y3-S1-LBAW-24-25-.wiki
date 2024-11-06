@@ -27,7 +27,7 @@ Figure 7: The Bulletin Class Diagram
 | BR07 | Low reputation users may have their posts not showned at the top until their score improves. |
 | BR08 | The date of each post or comment is always equal or lesser than the current date |
 
-## Table 11: The Bulletin Additional Business Rules
+Table 11: The Bulletin Additional Business Rules
 
 ## A5: Relational Schema, validation and schema refinement
 
