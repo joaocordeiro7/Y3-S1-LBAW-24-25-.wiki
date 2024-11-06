@@ -27,22 +27,28 @@
 | R01 | user(<ins>user_id</ins> **PK**, username **NN**, email **UK NN**, hash_password **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>admin_id</ins> → user **PK**) |
 | R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**, upvotes **NN DF 0,** downvotes **NN DF 0**, onwer_id → users **NN**) |
-| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**,) |
+```markdown
+| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**) |
 | R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
 | R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
 | R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
-| R10 | comment_notification(<ins>notification_id</ins> **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
-| R11 | post_notification(<ins>notification_id</ins> **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
-| R12 | report(<ins>report_id</ins> **PK**, reporter_id → user **NN**, reason **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
-| R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
-| R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
-| R15 | post_report(<ins>id</ins> → report, <ins>post_id</ins> → post) |
-| R16 | blocked(<ins>blocked_id</ins> → user **PK**) |
-| R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
-| R18 | image(<ins>id</ins> **PK**, user_id → user **NN**, path **NN**) |
-| R19 | favorite_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post) |
+| R10 | comment_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, recipient_id → user **NN**, comment_id → comment) |
+| R11 | upvote_on_post_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, receiver_id → user **NN**, post_id → post) |
+| R12 | upvote_on_comment_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, receiver_id → user **NN**, liked_comment → comment) |
+| R13 | report(<ins>report_id</ins> **PK**, reason **NN**, created_at **NN CK created_at \<= today**, status **IN report_status NN DF "pending",** reporter_id → user **NN**, reported_user → user **NN**, assigned_admin → admin) |
+| R14 | user_report(<ins>id</ins> → report) |
+| R14 | user_report(<ins>id</ins> → report **PK**) |
+| R15 | comment_report(<ins>id</ins> → report, <ins>reported_comment</ins> → comment) |
+| R16 | post_report(<ins>id</ins> → report, <ins>reported_post</ins> → post) |
+| R17 | blocked(<ins>blocked_id</ins> → user **PK**) |
+| R18 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
+| R18 | block_appeal(<ins>report_id</ins> → report **PK**, user_id → user **NN**, reason **NN**) |
+| R19 | image(<ins>image_id</ins> **PK**, user_id → user **NN**, path **NN**) |
+| R20 | favorite_post(<ins>user_id</ins> → user **NN**, <ins>post_id</ins> → post **NN**) |
+| R21 | post_tag(<ins>post_id</ins> → post **NN**, <ins>tag_id</ins> → tag **NN**) |
+```
 
 Table 11: The Bulletin Relational Schema
 
@@ -220,7 +226,8 @@ Table 12: The Bulletin domains
 ### 2. Proposed Indices
 
 #### 2.1. Preformance Indices
- Indices proposed to improve performance of the identified queries.
+
+Indices proposed to improve performance of the identified queries.
 
 | **Index** | IDX01: Comment Notification Date |
 |-----------|----------------------------------|
@@ -238,7 +245,6 @@ CREATE INDEX comment_notification_date ON CommentNotification USING btree (creat
 CLUSTER CommentNotification USING comment_notification_date;
 ```
 
-
 | **Index** | IDX02:Tag-based Index for Post_tags |
 |-----------|-------------------------------------|
 | **Relation** | Post_Tags |
@@ -247,7 +253,7 @@ CLUSTER CommentNotification USING comment_notification_date;
 | **Cardinality** | medium |
 | **Clustering** | yes |
 | **Justification** | This index groups entries by tag_id, optimizing joins between Post_tags and Posts when filtering by tag. Clustering allows related tags to be stored contiguously, improving performance for tag-based queries by reducing the need to scan widely dispersed rows. |
- 
+
 ##### SQL code
 
 ```
@@ -256,7 +262,7 @@ CLUSTER Post_tags USING post_tags_tag;
 ```
 
 | **Index** | IDX03:Index for Faster Comment Loading on Post Pages |
-|-----------|-------|
+|-----------|------------------------------------------------------|
 | **Relation** | Comments |
 | **Attribute** | post_id |
 | **Type** | B-tree |
@@ -268,7 +274,7 @@ CLUSTER Post_tags USING post_tags_tag;
 
 ```
 CREATE INDEX comments_post ON Comments(post_id);
- ```
+```
 
 #### 2.2. Full-text Search Indices
 
@@ -313,17 +319,17 @@ FOR EACH ROW
 EXECUTE PROCEDURE post_search_update();
 
 CREATE INDEX post_content ON Posts USING GIN (tsvectors);
-
 ```
+
 | **Index** | IDX05: Full-Text Search Index for Usernames |
-|-----------|-------|
+|-----------|---------------------------------------------|
 | **Relation** | User |
 | **Attribute** | username |
 | **Type** | GIN |
 | **Clustering** | no |
 | **Justification** | Users want to search for usernames with partial matches or similar names, which can be helpful in cases where users may not remember full or exact usernames, so we think a index on a tsvector column containing the username provides efficient full-text search capabilities for this field. |
 
-##### SQL code 
+##### SQL code
 
 ```
 ALTER TABLE User
@@ -345,9 +351,10 @@ FOR EACH ROW
 EXECUTE PROCEDURE user_search_update();
 
 CREATE INDEX user_username ON User USING GIN (tsvectors);
- ```
+```
+
 | **Index** | IDX06: Full-Text Search Index for Comments (body) |
-|-----------|-------|
+|-----------|---------------------------------------------------|
 | **Relation** | comment |
 | **Attribute** | body |
 | **Type** | GIN |
