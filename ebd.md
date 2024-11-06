@@ -12,10 +12,12 @@
 
 ### 2. Additional Business Rules
 
-| Identifier | Name | Description |
-| BR09 | Report Limitations | A user who already reported another user cannot do it again until the original report is resolved |
-| BR10 | Assigning Admin To Report | When a report is created the admin who is assigned is the one with the least amount of reports assigned |
-| BR11 | Notification Creation | When a post or a comment receive a like or a comment a notification is created | 
+| Identifier | Name                    | Description                                                                 |
+|------------|-------------------------|-----------------------------------------------------------------------------|
+| BR09       | Report Limitations      | A user who already reported another user cannot do it again until the original report is resolved |
+| BR10       | Assigning Admin To Report | When a report is created the admin who is assigned is the one with the least amount of reports assigned |
+| BR11       | Notification Creation   | When a post or a comment receives a like or a comment, a notification is created |
+
 
 ---
 
