@@ -7,17 +7,18 @@
 > This section contains the description of the entities and relationships that exist to The Bulletin project and its database specification.
 
 ### 1. Class diagram
+
 ![schema](uploads/b0f64d30c579e02f64b62032ae3067e8/schema.png)
+
 > The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
 
 ### 2. Additional Business Rules
 
-| Identifier | Name                    | Description                                                                 |
-|------------|-------------------------|-----------------------------------------------------------------------------|
-| BR09       | Report Limitations      | A user who already reported another user cannot do it again until the original report is resolved |
-| BR10       | Assigning Admin To Report | When a report is created the admin who is assigned is the one with the least amount of reports assigned |
-| BR11       | Notification Creation   | When a post or a comment receives a like or a comment, a notification is created |
-
+| Identifier | Name | Description |
+|------------|------|-------------|
+| BR09 | Report Limitations | A user who already reported another user cannot do it again until the original report is resolved |
+| BR10 | Assigning Admin To Report | When a report is created the admin who is assigned is the one with the least amount of reports assigned |
+| BR11 | Notification Creation | When a post or a comment receives a like or a comment, a notification is created |
 
 ---
 
@@ -204,7 +205,6 @@ Table 12: The Bulletin domains
 | **Keys** | { post_id, tag_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
-
 
 Because all relations are in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, the schema does not need to be further normalized.
 
@@ -413,6 +413,7 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 | **Description** | Prevents users from submitting multiple pending reports for the same reported user, ensuring a clean review process (BR09) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS verify_report;
 CREATE FUNCTION verify_report() RETURNS TRIGGER AS
@@ -432,12 +433,12 @@ CREATE TRIGGER verify_report
     EXECUTE PROCEDURE verify_report();
 ```
 
-
 | **Trigger** | TRIGGER02 |
 |-------------|-----------|
 | **Description** | Ensures that users cannot interact (e.g., like) with their own posts (BR04) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS no_likes_on_own_post;
 CREATE FUNCTION no_likes_on_own_post() RETURNS TRIGGER AS
@@ -458,12 +459,12 @@ CREATE TRIGGER no_likes_on_own_post
     EXECUTE PROCEDURE no_likes_on_own_post();
 ```
 
-
 | **Trigger** | TRIGGER03 |
 |-------------|-----------|
 | **Description** | Ensures that users cannot interact (e.g., like) with their own comments (BR04) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS no_likes_on_own_comment;
 CREATE FUNCTION no_likes_on_own_comment() RETURNS TRIGGER AS
@@ -483,12 +484,12 @@ CREATE TRIGGER no_likes_on_own_comment
     EXECUTE PROCEDURE no_likes_on_own_comment();
 ```
 
-
 | **Trigger** | TRIGGER04 |
 |-------------|-----------|
 | **Description** | Sends a notification to the post owner when someone interacts with their post, aligning with the interaction rules (BR11) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS post_like_notification;
 CREATE FUNCTION post_like_notification() RETURNS TRIGGER AS
@@ -506,12 +507,12 @@ CREATE TRIGGER post_like_notification
     EXECUTE PROCEDURE post_like_notification();
 ```
 
-
 | **Trigger** | TRIGGER05 |
 |-------------|-----------|
 | **Description** | Sends a notification to the comment owner when someone interacts with their comment, following the interaction guidelines (BR11) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS comment_like_notification;
 CREATE FUNCTION comment_like_notification() RETURNS TRIGGER AS
@@ -529,12 +530,12 @@ CREATE TRIGGER comment_like_notification
     EXECUTE PROCEDURE comment_like_notification();
 ```
 
-
 | **Trigger** | TRIGGER06 |
 |-------------|-----------|
 | **Description** | Notifies the owner of a post or comment when they receive a reply, encouraging interaction between different users (BR11) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS comment_notification;
 CREATE FUNCTION comment_notification() RETURNS TRIGGER AS
@@ -555,12 +556,12 @@ CREATE TRIGGER comment_notification
     EXECUTE PROCEDURE comment_notification();
 ```
 
-
 | **Trigger** | TRIGGER07 |
 |-------------|-----------|
 | **Description** | Prevents deletion of posts that already have comments or interactions (BR03) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS delete_post_check;
 CREATE FUNCTION delete_post_check() RETURNS TRIGGER AS
@@ -580,12 +581,12 @@ CREATE TRIGGER delete_post_check
     EXECUTE PROCEDURE delete_post_check();
 ```
 
-
 | **Trigger** | TRIGGER08 |
 |-------------|-----------|
 | **Description** | Prevents deletion of comments that already have replies or interactions (BR03) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS delete_comment_check;
 CREATE FUNCTION delete_comment_check() RETURNS TRIGGER AS
@@ -605,12 +606,12 @@ CREATE TRIGGER delete_comment_check
     EXECUTE PROCEDURE delete_comment_check();
 ```
 
-
 | **Trigger** | TRIGGER09 |
 |-------------|-----------|
 | **Description** | Updates the reputation of the user who interacted with a post based on upvotes or downvotes (BR02) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS update_reputation_posts;
 CREATE FUNCTION update_reputation_posts() RETURNS TRIGGER AS
@@ -630,12 +631,12 @@ CREATE TRIGGER update_reputation_posts
     EXECUTE PROCEDURE update_reputation_posts();
 ```
 
-
 | **Trigger** | TRIGGER10 |
 |-------------|-----------|
 | **Description** | Updates the reputation of the user who interacted with a comment based on upvotes or downvotes (BR02) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS update_reputation_comments;
 CREATE FUNCTION update_reputation_comments() RETURNS TRIGGER AS
@@ -655,12 +656,12 @@ CREATE TRIGGER update_reputation_comments
     EXECUTE PROCEDURE update_reputation_comments();
 ```
 
-
 | **Trigger** | TRIGGER11 |
 |-------------|-----------|
 | **Description** | Adjusts the user's reputation when a like or dislike is removed from a post (BR02) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS update_reputation_posts_removed_like;
 CREATE FUNCTION update_reputation_posts_removed_like() RETURNS TRIGGER AS
@@ -680,12 +681,12 @@ CREATE TRIGGER update_reputation_posts_removed_like
     EXECUTE PROCEDURE update_reputation_posts_removed_like();
 ```
 
-
 | **Trigger** | TRIGGER12 |
 |-------------|-----------|
 | **Description** | Adjusts the user's reputation when a like or dislike is removed from a comment (BR02) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS update_reputation_comments_removed_like;
 CREATE FUNCTION update_reputation_comments_removed_like() RETURNS TRIGGER AS
@@ -705,12 +706,12 @@ CREATE TRIGGER update_reputation_comments_removed_like
     EXECUTE PROCEDURE update_reputation_comments_removed_like();
 ```
 
-
 | **Trigger** | TRIGGER13 |
 |-------------|-----------|
 | **Description** | Checks that a report is no longer pending before allowing a block appeal to be created (BR06) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS block_appeal_verify;
 CREATE FUNCTION block_appeal_verify() RETURNS TRIGGER AS
@@ -733,12 +734,12 @@ CREATE TRIGGER block_appeal_verify
     EXECUTE PROCEDURE block_appeal_verify();
 ```
 
-
 | **Trigger** | TRIGGER14 |
 |-------------|-----------|
 | **Description** | Assigns a report to an admin with the fewest assigned cases, balancing review workload (BR10) |
 
 ##### SQL code
+
 ```
 DROP FUNCTION IF EXISTS give_admin_to_report;
 CREATE FUNCTION give_admin_to_report() RETURNS TRIGGER AS
@@ -756,8 +757,6 @@ CREATE TRIGGER give_admin_to_report
     FOR EACH ROW
     EXECUTE PROCEDURE give_admin_to_report();
 ```
-
-
 
 ### 4. Transactions
 
@@ -951,12 +950,9 @@ CREATE TRIGGER give_admin_to_report
 
 ## Annex A. SQL Code
 
-> This annex contains the database scripts (creation and population), the complete code of each script can be accessed here `schema.sql` and `populate.sql`.
-
+> This annex contains the database scripts (creation and population), the complete code of each script can be accessed here [schema.sql](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/schema.sql?ref_type=heads) and [populate.sql](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/populate.sql?ref_type=heads).
 
 ### A.1. Database schema
-
-> The complete database creation must be included here and also as a script in the repository.
 
 ```sql
 DROP SCHEMA IF EXISTS lbaw24104 ;
@@ -1499,6 +1495,7 @@ CREATE TRIGGER give_admin_to_report
     FOR EACH ROW
     EXECUTE PROCEDURE give_admin_to_report();
 ```
+
 ### A.2. Database population
 
 > ```sql
