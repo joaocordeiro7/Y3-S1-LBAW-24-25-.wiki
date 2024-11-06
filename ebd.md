@@ -7,7 +7,7 @@
 > This section contains the description of the entities and relationships that exist to The Bulletin project and its database specification.
 
 ### 1. Class diagram
-
+![schema](uploads/b0f64d30c579e02f64b62032ae3067e8/schema.png)
 > The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
 
 ### 2. Additional Business Rules
