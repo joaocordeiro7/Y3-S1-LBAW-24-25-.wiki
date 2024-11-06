@@ -27,7 +27,6 @@
 | R01 | user(<ins>user_id</ins> **PK**, username **NN**, email **UK NN**, hash_password **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>admin_id</ins> → user **PK**) |
 | R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**, upvotes **NN DF 0,** downvotes **NN DF 0**, onwer_id → users **NN**) |
-```markdown
 | R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**) |
 | R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
 | R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
@@ -48,6 +47,7 @@
 | R19 | image(<ins>image_id</ins> **PK**, user_id → user **NN**, path **NN**) |
 | R20 | favorite_post(<ins>user_id</ins> → user **NN**, <ins>post_id</ins> → post **NN**) |
 | R21 | post_tag(<ins>post_id</ins> → post **NN**, <ins>tag_id</ins> → tag **NN**) |
+
 ```
 
 Table 11: The Bulletin Relational Schema
@@ -239,10 +239,10 @@ Indices proposed to improve performance of the identified queries.
 | **Justification** | Due to high cardinality and frequent insertion of new notifications, clustering enhances efficiency by keeping new entries grouped sequentially while also keeping everything ordered chronologically, optimizing the retrieval of recent notifications |
 
 ##### SQL code
-
 ```
-CREATE INDEX comment_notification_date ON CommentNotification USING btree (created_at);
-CLUSTER CommentNotification USING comment_notification_date;
+
+CREATE INDEX comment_notification_date ON CommentNotification USING btree (created_at); CLUSTER CommentNotification USING comment_notification_date;
+
 ```
 
 | **Index** | IDX02:Tag-based Index for Post_tags |
@@ -255,10 +255,10 @@ CLUSTER CommentNotification USING comment_notification_date;
 | **Justification** | This index groups entries by tag_id, optimizing joins between Post_tags and Posts when filtering by tag. Clustering allows related tags to be stored contiguously, improving performance for tag-based queries by reducing the need to scan widely dispersed rows. |
 
 ##### SQL code
-
 ```
-CREATE INDEX post_tags_tag ON Post_tags USING btree (tag_id);
-CLUSTER Post_tags USING post_tags_tag;
+
+CREATE INDEX post_tags_tag ON Post_tags USING btree (tag_id); CLUSTER Post_tags USING post_tags_tag;
+
 ```
 
 | **Index** | IDX03:Index for Faster Comment Loading on Post Pages |
@@ -271,9 +271,10 @@ CLUSTER Post_tags USING post_tags_tag;
 | **Justification** | This index optimizes queries that retrieve comments for a specific post, which is critical for loading comments on post pages with high cardinality, the B-tree index enables efficient access to all comments for a given post_id without scanning the entire table. |
 
 ##### SQL code
-
 ```
+
 CREATE INDEX comments_post ON Comments(post_id);
+
 ```
 
 #### 2.2. Full-text Search Indices
@@ -289,36 +290,16 @@ CREATE INDEX comments_post ON Comments(post_id);
 | **Justification** | Full-text search on posts requires efficient retrieval of rows based on keywords in title and/or content, so we think the best option is a tsvector column with a GIN index to provide fast search performance. |
 
 ##### SQL code
-
 ```
-ALTER TABLE Posts
-ADD COLUMN tsvectors TSVECTOR;
 
-CREATE FUNCTION post_search_update() RETURNS TRIGGER AS $$
-BEGIN
-    IF TG_OP = 'INSERT' THEN
-        NEW.tsvectors = (
-            setweight(to_tsvector('english', NEW.title), 'A') ||
-            setweight(to_tsvector('english', NEW.body), 'B')
-        );
-    ELSIF TG_OP = 'UPDATE' THEN
-        IF (NEW.title <> OLD.title OR NEW.body <> OLD.body) THEN
-            NEW.tsvectors = (
-                setweight(to_tsvector('english', NEW.title), 'A') ||
-                setweight(to_tsvector('english', NEW.body), 'B')
-            );
-        END IF;
-    END IF;
-    RETURN NEW;
-END $$
-LANGUAGE plpgsql;
+ALTER TABLE Posts ADD COLUMN tsvectors TSVECTOR;
 
-CREATE TRIGGER post_search_update
-BEFORE INSERT OR UPDATE ON Posts
-FOR EACH ROW
-EXECUTE PROCEDURE post_search_update();
+CREATE FUNCTION post_search_update() RETURNS TRIGGER AS <span dir="">BEGIN IF TG_OP = 'INSERT' THEN NEW.tsvectors = ( setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', NEW.body), 'B') ); ELSIF TG_OP = 'UPDATE' THEN IF (NEW.title \<\> OLD.title OR NEW.body \<\> OLD.body) THEN NEW.tsvectors = ( setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', NEW.body), 'B') ); END IF; END IF; RETURN NEW; END </span>LANGUAGE plpgsql;
+
+CREATE TRIGGER post_search_update BEFORE INSERT OR UPDATE ON Posts FOR EACH ROW EXECUTE PROCEDURE post_search_update();
 
 CREATE INDEX post_content ON Posts USING GIN (tsvectors);
+
 ```
 
 | **Index** | IDX05: Full-Text Search Index for Usernames |
@@ -330,27 +311,16 @@ CREATE INDEX post_content ON Posts USING GIN (tsvectors);
 | **Justification** | Users want to search for usernames with partial matches or similar names, which can be helpful in cases where users may not remember full or exact usernames, so we think a index on a tsvector column containing the username provides efficient full-text search capabilities for this field. |
 
 ##### SQL code
-
 ```
-ALTER TABLE User
-ADD COLUMN tsvectors TSVECTOR;
 
+ALTER TABLE User ADD COLUMN tsvectors TSVECTOR;
 
-CREATE FUNCTION user_search_update() RETURNS TRIGGER AS $$
-BEGIN
-    IF TG_OP = 'INSERT' OR (TG_OP = 'UPDATE' AND NEW.username <> OLD.username) THEN
-        NEW.tsvectors = to_tsvector('english', NEW.username);
-    END IF;
-    RETURN NEW;
-END $$
-LANGUAGE plpgsql;
+CREATE FUNCTION user_search_update() RETURNS TRIGGER AS <span dir="">BEGIN IF TG_OP = 'INSERT' OR (TG_OP = 'UPDATE' AND NEW.username \<\> OLD.username) THEN NEW.tsvectors = to_tsvector('english', NEW.username); END IF; RETURN NEW; END </span>LANGUAGE plpgsql;
 
-CREATE TRIGGER user_search_update
-BEFORE INSERT OR UPDATE ON User
-FOR EACH ROW
-EXECUTE PROCEDURE user_search_update();
+CREATE TRIGGER user_search_update BEFORE INSERT OR UPDATE ON User FOR EACH ROW EXECUTE PROCEDURE user_search_update();
 
 CREATE INDEX user_username ON User USING GIN (tsvectors);
+
 ```
 
 | **Index** | IDX06: Full-Text Search Index for Comments (body) |
@@ -362,30 +332,16 @@ CREATE INDEX user_username ON User USING GIN (tsvectors);
 | **Justification** | For full-text search on comments, this index allows efficient retrieval of comments based on keywords and since comments are often shorter than posts, weighting is not necessary so a simple GIN index provides fast searching across large volumes of comments |
 
 ##### SQL code
-
 ```
-ALTER TABLE Comments
-ADD COLUMN tsvectors TSVECTOR;
 
-CREATE FUNCTION comment_search_update() RETURNS TRIGGER AS $$
-BEGIN
-    IF TG_OP = 'INSERT' THEN
-        NEW.tsvectors = to_tsvector('english', NEW.body);
-    ELSIF TG_OP = 'UPDATE' THEN
-        IF (NEW.body <> OLD.body) THEN
-            NEW.tsvectors = to_tsvector('english', NEW.body);
-        END IF;
-    END IF;
-    RETURN NEW;
-END $$
-LANGUAGE plpgsql;
+ALTER TABLE Comments ADD COLUMN tsvectors TSVECTOR;
 
-CREATE TRIGGER comment_search_update
-BEFORE INSERT OR UPDATE ON Comments
-FOR EACH ROW
-EXECUTE PROCEDURE comment_search_update();
+CREATE FUNCTION comment_search_update() RETURNS TRIGGER AS <span dir="">BEGIN IF TG_OP = 'INSERT' THEN NEW.tsvectors = to_tsvector('english', NEW.body); ELSIF TG_OP = 'UPDATE' THEN IF (NEW.body \<\> OLD.body) THEN NEW.tsvectors = to_tsvector('english', NEW.body); END IF; END IF; RETURN NEW; END </span>LANGUAGE plpgsql;
+
+CREATE TRIGGER comment_search_update BEFORE INSERT OR UPDATE ON Comments FOR EACH ROW EXECUTE PROCEDURE comment_search_update();
 
 CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
+
 ```
 
 ### 3. Triggers
@@ -404,28 +360,26 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 | Isolation level | READ COMMITTED |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;    
-  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
- 
-  -- Add or update vote on post    
-  INSERT INTO InterationPosts (userId, postId, liked)    
-  VALUES (:userId, :postId, :userId)    
-  ON CONFLICT (userId, postId) DO UPDATE    
-  SET liked = :liked;    
 
-  -- Update the reputation of the author    
-  UPDATE User    
-  SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)    
-  WHERE id = (SELECT ownerId FROM Posts WHERE post_id = :post_id);  
+BEGIN TRANSACTION;\
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-  -- Create a notification for the author of the post about the vote
-  INSERT INTO UpvoteOnPostNotification (notfId, is_read, created_at, emitter, receiver, post)
-  VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :userId, 
-          (SELECT ownerId FROM Posts WHERE post_id = :postId), :postId);  
+\-- Add or update vote on post\
+INSERT INTO InterationPosts (userId, postId, liked)\
+VALUES (:userId, :postId, :userId)\
+ON CONFLICT (userId, postId) DO UPDATE\
+SET liked = :liked;
 
-  COMMIT;
+\-- Update the reputation of the author\
+UPDATE User\
+SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)\
+WHERE id = (SELECT ownerId FROM Posts WHERE post_id = :post_id);
+
+\-- Create a notification for the author of the post about the vote INSERT INTO UpvoteOnPostNotification (notfId, is_read, created_at, emitter, receiver, post) VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :userId, (SELECT ownerId FROM Posts WHERE post_id = :postId), :postId);
+
+COMMIT;
+
 ```
 
 | Transaction | TRAN02 |
@@ -435,28 +389,26 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 | Isolation level | READ COMMITTED |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;    
-  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
- 
-  -- Add or update vote on comment    
-  INSERT INTO InterationComments (userId, comment_id, liked)    
-  VALUES (:userId, :comment_id, :userId)    
-  ON CONFLICT (userId, comment_id) DO UPDATE    
-  SET liked = :liked;    
 
-  -- Update the reputation of the author    
-  UPDATE User    
-  SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)    
-  WHERE id = (SELECT ownerId FROM Comments WHERE comment_id = :comment_id);    
+BEGIN TRANSACTION;\
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-  -- Create a notification for the author of the comment about the vote
-  INSERT INTO UpvoteOnCommentNotification (notfId, is_read, created_at, emitter, receiver, liked_comment)
-  VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :userId, 
-          (SELECT ownerId FROM Comments WHERE comment_id = :comment_id), :comment_id);
+\-- Add or update vote on comment\
+INSERT INTO InterationComments (userId, comment_id, liked)\
+VALUES (:userId, :comment_id, :userId)\
+ON CONFLICT (userId, comment_id) DO UPDATE\
+SET liked = :liked;
 
-  COMMIT;
+\-- Update the reputation of the author\
+UPDATE User\
+SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)\
+WHERE id = (SELECT ownerId FROM Comments WHERE comment_id = :comment_id);
+
+\-- Create a notification for the author of the comment about the vote INSERT INTO UpvoteOnCommentNotification (notfId, is_read, created_at, emitter, receiver, liked_comment) VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :userId, (SELECT ownerId FROM Comments WHERE comment_id = :comment_id), :comment_id);
+
+COMMIT;
+
 ```
 
 | Transaction | TRAN03 |
@@ -466,26 +418,20 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 | Isolation level | SERIALIZABLE |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;
-  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Delete votes by the user on posts and comments
-  DELETE FROM InterationPosts WHERE userId = :user_id;
-  DELETE FROM InterationComments WHERE userId = :user_id;
+BEGIN TRANSACTION; SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Update the user's posts and comments so that they now belong to the anonymous user
-  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
-  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
+\-- Delete votes by the user on posts and comments DELETE FROM InterationPosts WHERE userId = :user_id; DELETE FROM InterationComments WHERE userId = :user_id;
 
-  -- Remove follower relationships
-  DELETE FROM follwed_users WHERE userId1 = :user_id OR userId2 = :user_id;
+\-- Update the user's posts and comments so that they now belong to the anonymous user UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id; UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
 
-  -- Delete the user record
-  DELETE FROM User WHERE user_id = :user_id;
+\-- Remove follower relationships DELETE FROM follwed_users WHERE userId1 = :user_id OR userId2 = :user_id;
 
-  COMMIT;
+\-- Delete the user record DELETE FROM User WHERE user_id = :user_id;
+
+COMMIT;
+
 ```
 
 | Transaction | TRAN04 |
@@ -495,21 +441,16 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 | Isolation level | SERIALIZABLE |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;
-  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Insert a new report
-  INSERT INTO Report (reporter_id, reason, status, created_at)
-  VALUES (:reporter_id, :reason, 'pending', CURRENT_TIMESTAMP)
-  RETURNING report_id INTO :new_report_id;
+BEGIN TRANSACTION; SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Link the report to the comment
-  INSERT INTO CommentReport (rID, reported_comment)
-  VALUES (:new_report_id, :comment_id);
+\-- Insert a new report INSERT INTO Report (reporter_id, reason, status, created_at) VALUES (:reporter_id, :reason, 'pending', CURRENT_TIMESTAMP) RETURNING report_id INTO :new_report_id;
+
+\-- Link the report to the comment INSERT INTO CommentReport (rID, reported_comment) VALUES (:new_report_id, :comment_id);
 
 COMMIT;
+
 ```
 
 | Transaction | TRAN05 |
@@ -519,22 +460,16 @@ COMMIT;
 | Isolation level | READ COMMITTED |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;
-  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-  -- Insert the new comment
-  INSERT INTO Comments (comment_id, body, created_at, updated_at, upvotes, downvotes, post, reply_to, ownerId)
-  VALUES (:comment_id, :body, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 0, 0, :post_id, :reply_to_id, :owner_id)
-  RETURNING comment_id INTO :new_comment_id;
+BEGIN TRANSACTION; SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-  -- Notify the post author about the new comment
-  INSERT INTO CommentNotification (notfId, is_read, created_at, emitter, receiver, comment)
-  VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :owner_id, 
-          (SELECT ownerId FROM Posts WHERE post_id = :post_id), :new_comment_id);
+\-- Insert the new comment INSERT INTO Comments (comment_id, body, created_at, updated_at, upvotes, downvotes, post, reply_to, ownerId) VALUES (:comment_id, :body, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 0, 0, :post_id, :reply_to_id, :owner_id) RETURNING comment_id INTO :new_comment_id;
 
-  COMMIT;
+\-- Notify the post author about the new comment INSERT INTO CommentNotification (notfId, is_read, created_at, emitter, receiver, comment) VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :owner_id, (SELECT ownerId FROM Posts WHERE post_id = :post_id), :new_comment_id);
+
+COMMIT;
+
 ```
 
 | Transaction | TRAN06 |
@@ -544,22 +479,16 @@ COMMIT;
 | Isolation level | SERIALIZABLE |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;
-  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Insert a new report
-  INSERT INTO Report (report_id, reason, created_at, status, reporter_id, reported_user, assigned_admin)
-  VALUES (:report_id, :reason, CURRENT_TIMESTAMP, 'pending', :reporter_id, 
-          (SELECT ownerId FROM Posts WHERE post_id = :post_id), :assigned_admin_id)
-  RETURNING report_id INTO :new_report_id;
+BEGIN TRANSACTION; SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Link the report to the post
-  INSERT INTO PostReport (rID, reported_post)
-  VALUES (:new_report_id, :post_id);
+\-- Insert a new report INSERT INTO Report (report_id, reason, created_at, status, reporter_id, reported_user, assigned_admin) VALUES (:report_id, :reason, CURRENT_TIMESTAMP, 'pending', :reporter_id, (SELECT ownerId FROM Posts WHERE post_id = :post_id), :assigned_admin_id) RETURNING report_id INTO :new_report_id;
 
-  COMMIT;
+\-- Link the report to the post INSERT INTO PostReport (rID, reported_post) VALUES (:new_report_id, :post_id);
+
+COMMIT;
+
 ```
 
 | Transaction | TRAN07 |
@@ -569,20 +498,16 @@ COMMIT;
 | Isolation level | READ COMMITTED |
 
 ##### SQL code
-
 ```
-  BEGIN TRANSACTION;
-  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Insert a new report
-  INSERT INTO Report (report_id, reason, created_at, status, reporter_id, reported_user, assigned_admin)
-  VALUES (:report_id, :reason, CURRENT_TIMESTAMP, 'pending', :reporter_id, :reported_user_id, :assigned_admin_id);
+BEGIN TRANSACTION; SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
-  -- Link the report to the user
-  INSERT INTO UserReport (rID)
-  VALUES (:report_id);
+\-- Insert a new report INSERT INTO Report (report_id, reason, created_at, status, reporter_id, reported_user, assigned_admin) VALUES (:report_id, :reason, CURRENT_TIMESTAMP, 'pending', :reporter_id, :reported_user_id, :assigned_admin_id);
+
+\-- Link the report to the user INSERT INTO UserReport (rID) VALUES (:report_id);
 
 COMMIT;
+
 ```
 
 ## Annex A. SQL Code
@@ -709,3 +634,4 @@ GROUP104, 06/11/2024
 * Luana Lima, up202205682@up.pt (editor)
 * Miguel Neri, up202006475@up.pt
 * Rafael Campeão, up202207553@up.pt
+```
