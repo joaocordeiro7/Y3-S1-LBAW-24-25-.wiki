@@ -219,7 +219,8 @@ Table 12: The Bulletin domains
 
 ### 2. Proposed Indices
 
-Indices proposed to improve performance of the identified queries.
+#### 2.1. Preformance Indices
+ Indices proposed to improve performance of the identified queries.
 
 | **Index** | IDX01: Comment Notification Date |
 |-----------|----------------------------------|
@@ -229,8 +230,14 @@ Indices proposed to improve performance of the identified queries.
 | **Cardinality** | high |
 | **Clustering** | yes |
 | **Justification** | Due to high cardinality and frequent insertion of new notifications, clustering enhances efficiency by keeping new entries grouped sequentially while also keeping everything ordered chronologically, optimizing the retrieval of recent notifications |
-| `SQL code` | CREATE INDEX comment_notification_date ON CommentNotification USING btree (created_at); |
-| CLUSTER CommentNotification USING idx_comment_notification_date; |  |
+
+##### SQL code
+
+```
+CREATE INDEX comment_notification_date ON CommentNotification USING btree (created_at);
+CLUSTER CommentNotification USING comment_notification_date;
+```
+
 
 | **Index** | IDX02:Tag-based Index for Post_tags |
 |-----------|-------------------------------------|
@@ -240,8 +247,28 @@ Indices proposed to improve performance of the identified queries.
 | **Cardinality** | medium |
 | **Clustering** | yes |
 | **Justification** | This index groups entries by tag_id, optimizing joins between Post_tags and Posts when filtering by tag. Clustering allows related tags to be stored contiguously, improving performance for tag-based queries by reducing the need to scan widely dispersed rows. |
-| `SQL code` | CREATE INDEX idx_post_tags_tag ON Post_tags USING btree (tag_id); |
-| CLUSTER Post_tags USING idx_post_tags_tag; |  |
+ 
+##### SQL code
+
+```
+CREATE INDEX post_tags_tag ON Post_tags USING btree (tag_id);
+CLUSTER Post_tags USING post_tags_tag;
+```
+
+| **Index** | IDX03:Index for Faster Comment Loading on Post Pages |
+|-----------|-------|
+| **Relation** | Comments |
+| **Attribute** | post_id |
+| **Type** | B-tree |
+| **Cardinality** | High |
+| **Clustering** | no |
+| **Justification** | This index optimizes queries that retrieve comments for a specific post, which is critical for loading comments on post pages with high cardinality, the B-tree index enables efficient access to all comments for a given post_id without scanning the entire table. |
+
+##### SQL code
+
+```
+CREATE INDEX comments_post ON Comments(post_id);
+ ```
 
 #### 2.2. Full-text Search Indices
 
@@ -286,6 +313,72 @@ FOR EACH ROW
 EXECUTE PROCEDURE post_search_update();
 
 CREATE INDEX post_content ON Posts USING GIN (tsvectors);
+
+```
+| **Index** | IDX05: Full-Text Search Index for Usernames |
+|-----------|-------|
+| **Relation** | User |
+| **Attribute** | username |
+| **Type** | GIN |
+| **Clustering** | no |
+| **Justification** | Users want to search for usernames with partial matches or similar names, which can be helpful in cases where users may not remember full or exact usernames, so we think a index on a tsvector column containing the username provides efficient full-text search capabilities for this field. |
+
+##### SQL code 
+
+```
+ALTER TABLE User
+ADD COLUMN tsvectors TSVECTOR;
+
+
+CREATE FUNCTION user_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' OR (TG_OP = 'UPDATE' AND NEW.username <> OLD.username) THEN
+        NEW.tsvectors = to_tsvector('english', NEW.username);
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER user_search_update
+BEFORE INSERT OR UPDATE ON User
+FOR EACH ROW
+EXECUTE PROCEDURE user_search_update();
+
+CREATE INDEX user_username ON User USING GIN (tsvectors);
+ ```
+| **Index** | IDX06: Full-Text Search Index for Comments (body) |
+|-----------|-------|
+| **Relation** | comment |
+| **Attribute** | body |
+| **Type** | GIN |
+| **Clustering** | no |
+| **Justification** | For full-text search on comments, this index allows efficient retrieval of comments based on keywords and since comments are often shorter than posts, weighting is not necessary so a simple GIN index provides fast searching across large volumes of comments |
+
+##### SQL code
+
+```
+ALTER TABLE Comments
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION comment_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = to_tsvector('english', NEW.body);
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF (NEW.body <> OLD.body) THEN
+            NEW.tsvectors = to_tsvector('english', NEW.body);
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER comment_search_update
+BEFORE INSERT OR UPDATE ON Comments
+FOR EACH ROW
+EXECUTE PROCEDURE comment_search_update();
+
+CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 ```
 
 ### 3. Triggers
