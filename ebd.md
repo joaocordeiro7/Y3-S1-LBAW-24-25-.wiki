@@ -437,7 +437,6 @@ COMMIT;
   COMMIT;
 ```
 
-
 | Transaction | TRAN06 |
 |-------------|--------|
 | Description | Report a Post |
@@ -463,7 +462,6 @@ COMMIT;
   COMMIT;
 ```
 
-
 | Transaction | TRAN07 |
 |-------------|--------|
 | Description | Report a User |
@@ -487,7 +485,6 @@ COMMIT;
 COMMIT;
 ```
 
-
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
@@ -508,16 +505,107 @@ COMMIT;
 
 ## Revision history
 
-Changes made to the first submission:
+### Artifact - A4
 
-1. Item 1
-2. ..
+> Editor: Rafael Campeão
+
+#### October 23:
+
+1. Added: First UML diagram
+
+> By:
+
+* João Cordeiro
+* Luana Lima
+* Miguel Neri
+* Rafael Campeão
+
+#### November 6:
+
+1. Added: Final UML diagram
+
+> By:
+
+- Rafael Campeão
+
+### Artifact - A5
+
+> Editor: João Cordeiro
+
+#### October 16:
+
+1. Added: Relational Schema
+
+> By:
+
+- João Cordeiro
+
+#### October 23:
+
+1. Added: Domains and Schema Validation
+2. Updated: Relational Schema
+
+> By:
+
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+- Rafael Campeão
+
+#### November 5:
+
+1. Updated: Relational Schema, Domains and Schema Validation
+
+> By:
+
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+- Rafael Campeão
+
+### Artifact - A6
+
+> Editor: Miguel Neri
+
+#### November 4:
+
+1. Added: Database Workload
+
+> By:
+
+- Luana Lima
+- Miguel Neri
+
+#### November 5:
+
+1. Added: Proposed Indices
+2. Added: Transactions
+3. Added: Sql file with the schema for the database
+
+> By:
+
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+- Rafael Campeão
+
+#### November 6:
+
+1. Added: Triggers
+2. Added: Sql file with the population of the database
+
+> By:
+
+- João Cordeiro
+- Luana Lima
+- Miguel Neri
+- Rafael Campeão
 
 ---
 
 GROUP104, 06/11/2024
 
 * João Cordeiro, up202205682@up.pt
-* Luana Lima, up202205682@up.pt
+* Luana Lima, up202205682@up.pt (editor)
 * Miguel Neri, up202006475@up.pt
 * Rafael Campeão, up202207553@up.pt
