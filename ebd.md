@@ -8,9 +8,11 @@
 
 ### 1. Class diagram
 
+> The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
+
 ![uml](uploads/d02a1b2e8420d7ecece954183b160455/uml.png)
 
-> The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
+Figure 7: The Bulletin Class Diagram
 
 ### 2. Additional Business Rules
 
@@ -25,7 +27,7 @@
 | BR07 | Low reputation users may have their posts not showned at the top until their score improves. |
 | BR08 | The date of each post or comment is always equal or lesser than the current date |
 
----
+## Table 11: The Bulletin Additional Business Rules
 
 ## A5: Relational Schema, validation and schema refinement
 
@@ -57,7 +59,7 @@
 | R20 | favorite_post(<ins>user_id</ins> → user **NN**, <ins>post_id</ins> → post **NN**) |
 | R21 | post_tag(<ins>post_id</ins> → post **NN**, <ins>tag_id</ins> → tag **NN**) |
 
-Table 11: The Bulletin Relational Schema
+Table 12: The Bulletin Relational Schema
 
 ### 2. Domains
 
@@ -67,7 +69,7 @@ Table 11: The Bulletin Relational Schema
 | activity_status | ENUM('active', 'flagged', 'deleted') |
 | report_status | ENUM('resolved', 'pending', 'dismissed') |
 
-Table 12: The Bulletin domains
+Table 13: The Bulletin domains
 
 ### 3. Schema Validation
 
@@ -79,12 +81,16 @@ Table 12: The Bulletin domains
 | FD0102 | email → { user_id, username, hash_password, reputation } |
 | **Normal Form** | BCNF |
 
+Table 14: user schema validation
+
 | **TABLE R02** | admin |
 |---------------|-------|
 | **Keys** | { admin_id } |
 | **Functional Dependencies:** |  |
 | FD0201 | admin_id → { user_id } |
 | **Normal Form** | BCNF |
+
+Table 15: admin schema validation
 
 | **TABLE R03** | post |
 |---------------|------|
@@ -93,12 +99,16 @@ Table 12: The Bulletin domains
 | FD0301 | post_id → { title, body, created_at, updated_at, upvotes, downvotes, owner_id } |
 | **Normal Form** | BCNF |
 
+Table 16: post schema validation
+
 | **TABLE R04** | comment |
 |---------------|---------|
 | **Keys** | { comment_id } |
 | **Functional Dependencies:** |  |
 | FD0401 | comment_id → { content, created_at, updated_at, upvotes, downvotes, post_id, reply_to, owner_id } |
 | **Normal Form** | BCNF |
+
+Table 17: comment schema validation
 
 | **TABLE R05** | interaction_post |
 |---------------|------------------|
@@ -107,12 +117,16 @@ Table 12: The Bulletin domains
 | FD0501 | { user_id, post_id } → { liked } |
 | **Normal Form** | BCNF |
 
+Table 18: interaction_post schema validation
+
 | **TABLE R06** | interaction_comment |
 |---------------|---------------------|
 | **Keys** | { user_id, comment_id } |
 | **Functional Dependencies:** |  |
 | FD0601 | { user_id, comment_id } → { liked } |
 | **Normal Form** | BCNF |
+
+Table 19: interaction_comment schema validation
 
 | **TABLE R07** | tag |
 |---------------|-----|
@@ -121,17 +135,23 @@ Table 12: The Bulletin domains
 | FD0701 | tag_id → { name } |
 | **Normal Form** | BCNF |
 
+Table 20: tag schema validation
+
 | **TABLE R08** | follow_user |
 |---------------|-------------|
 | **Keys** | { follower_id, followed_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
+Table 21: follow_user schema validation
+
 | **TABLE R09** | follow_tag |
 |---------------|------------|
 | **Keys** | { follower_id, tag_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
+
+Table 22: follow_tag schema validation
 
 | **TABLE R10** | comment_notification |
 |---------------|----------------------|
@@ -140,12 +160,16 @@ Table 12: The Bulletin domains
 | FD1001 | notification_id → { is_read, created_at, emmiter_id, recipient_id, comment_id } |
 | **Normal Form** | BCNF |
 
+Table 23: comment_notification schema validation
+
 | **TABLE R11** | upvote_on_post_notification |
 |---------------|-----------------------------|
 | **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
 | FD1101 | notification_id → { is_read, created_at, emmiter_id, receiver_id, post_id } |
 | **Normal Form** | BCNF |
+
+Table 23: upvote_on_post_notification schema validation
 
 | **TABLE R12** | upvote_on_comment_notification |
 |---------------|--------------------------------|
@@ -154,6 +178,8 @@ Table 12: The Bulletin domains
 | FD1201 | notification_id → { is_read, created_at, emmiter_id, receiver_id, liked_comment } |
 | **Normal Form** | BCNF |
 
+Table 24: upvote_on_comment_notification schema validation
+
 | **TABLE R13** | report |
 |---------------|--------|
 | **Keys** | { report_id } |
@@ -161,11 +187,15 @@ Table 12: The Bulletin domains
 | FD1301 | report_id → { reason, created_at, status, reporter_id, reported_user, assigned_admin } |
 | **Normal Form** | BCNF |
 
+Table 25: report schema validation
+
 | **TABLE R14** | user_report |
 |---------------|-------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
+
+Table 26: user_report schema validation
 
 | **TABLE R15** | comment_report |
 |---------------|----------------|
@@ -173,17 +203,23 @@ Table 12: The Bulletin domains
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
+Table 27: comment_report schema validation
+
 | **TABLE R16** | post_report |
 |---------------|-------------|
 | **Keys** | { id, reported_post } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
+Table 28: post_report schema validation
+
 | **TABLE R17** | blocked |
 |---------------|---------|
 | **Keys** | { blocked_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
+
+Table 29: blocked schema validation
 
 | **TABLE R18** | block_appeal |
 |---------------|--------------|
@@ -192,6 +228,8 @@ Table 12: The Bulletin domains
 | FD1801 | report_id → { user_id, reason } |
 | **Normal Form** | BCNF |
 
+Table 30: block_appeal schema validation
+
 | **TABLE R19** | image |
 |---------------|-------|
 | **Keys** | { image_id } |
@@ -199,17 +237,23 @@ Table 12: The Bulletin domains
 | FD1901 | image_id → { user_id, path } |
 | **Normal Form** | BCNF |
 
+Table 31: image schema validation
+
 | **TABLE R20** | favorite_post |
 |---------------|---------------|
 | **Keys** | { user_id, post_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
+Table 32: favorite_post schema validation
+
 | **TABLE R21** | post_tag |
 |---------------|----------|
 | **Keys** | { post_id, tag_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
+
+Table 33: post_tag schema validation
 
 ---
 
@@ -243,6 +287,8 @@ Table 12: The Bulletin domains
 | R17 | block_appeal | 100 | 10 / month |
 | R18 | image | 10 k | 10 / day |
 | R19 | favorite_post | 100 k | 100 / day |
+
+Table 34: The Bulletin Workload
 
 ### 2. Proposed Indices
 
