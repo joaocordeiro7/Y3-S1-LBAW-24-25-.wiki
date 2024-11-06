@@ -1,15 +1,14 @@
 # EBD: Database Specification Component
 
-> Project vision.
+> The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artifact goals.
+> This section contains the description of the entities and relationships that exist to The Bulletin project and its database specification.
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.\
-> For each class, the attributes, associations and constraints are included in the class diagram.
+> The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
 
 ### 2. Additional Business Rules
 
@@ -19,42 +18,35 @@
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artifact goals.
+> This section presents the relational schema derived from analyzing the conceptual data model. It includes each relational schema along with its attributes, domains, primary keys, foreign keys, and other essential integrity constraints, such as unique, default, not null, and check rules.
 
 ### 1. Relational Schema
-
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.\
-> Relation schemas are specified in the compact notation:
 
 | Relation Reference | Relation Compact Notation |
 |--------------------|---------------------------|
 | R01 | user(<ins>user_id</ins> **PK**, username **NN**, email **UK NN**, hash_password **NN,** reputation **NN DF 0**) |
 | R02 | admin(<ins>admin_id</ins> → user **PK**) |
-| R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, upvotes **NN DF 0,** downvotes **NN DF 0**, owner_id → users **NN**) |
-| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**) |
+| R03 | post(<ins>post_id</ins> **PK**, title **NN**, body **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, tag_id → tag, status **IN activity_status NN DF "active"**, upvotes **NN DF 0,** downvotes **NN DF 0**, onwer_id → users **NN**) |
+| R04 | comment(<ins>comment_id</ins> **PK**, content **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN activity_status NN,** upvotes **NN DF 0,** downvotes **NN DF 0**, post_id → post **NN**, reply_to → comment, owner_id → user **NN**,) |
 | R05 | interaction_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post, liked **NN**) |
 | R06 | interaction_comment(<ins>user_id</ins> → user, <ins>comment_id</ins> → comment, liked **NN**) |
-| R07 | tag(<ins>tag_id</ins> **PK**, name **UK NN**) |
+| R07 | tag(<ins>tag_id</ins>, name **UK NN**) |
 | R08 | follow_user(<ins>follower_id</ins> → user, <ins>followed_id</ins> → user) |
 | R09 | follow_tag(<ins>follower_id</ins> → user, <ins>tag_id</ins> → tag) |
-| R10 | comment_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, recipient_id → user **NN**, comment_id → comment) |
-| R11 | upvote_on_post_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, receiver_id → user **NN**, post_id → post) |
-| R12 | upvote_on_comment_notification(<ins>notification_id</ins> **PK**, is_read **DF FALSE**, created_at **NN CK created_at \<= today,** emmiter_id → user, receiver_id → user **NN**, liked_comment → comment) |
-| R13 | report(<ins>report_id</ins> **PK**, reason **NN**, created_at **NN CK created_at \<= today**, status **IN report_status NN DF "pending",** reporter_id → user **NN**, reported_user → user **NN**, assigned_admin → admin) |
-| R14 | user_report(<ins>id</ins> → report **PK**) |
-| R15 | comment_report(<ins>id</ins> → report, <ins>reported_comment</ins> → comment) |
-| R16 | post_report(<ins>id</ins> → report, <ins>reported_post</ins> → post) |
-| R17 | blocked(<ins>blocked_id</ins> → user **PK**) |
-| R18 | block_appeal(<ins>report_id</ins> → report **PK**, user_id → user **NN**, reason **NN**) |
-| R19 | image(<ins>image_id</ins> **PK**, user_id → user **NN**, path **NN**) |
-| R20 | favorite_post(<ins>user_id</ins> → user **NN**, <ins>post_id</ins> → post **NN**) |
-| R21 | post_tag(<ins>post_id</ins> → post **NN**, <ins>tag_id</ins> → tag **NN**) |
+| R10 | comment_notification(<ins>notification_id</ins> **PK**, comment_id → comment, recipient_id → user **NN**, is_read **DF FALSE**, date **NN CK date \<= today**) |
+| R11 | post_notification(<ins>notification_id</ins> **PK**, post_id → post, recipient_id → user **NN**, is_read **DF FALSE,** date **NN CK date \<= today**) |
+| R12 | report(<ins>report_id</ins> **PK**, reporter_id → user **NN**, reason **NN**, created_at **NN CK created_at \<= today**, updated_at **NN CK updated_at \<= today**, status **IN report_status NN DF "pending"**) |
+| R13 | user_report(<ins>id</ins> → report, <ins>user_id</ins> → user) |
+| R14 | comment_report(<ins>id</ins> → report, <ins>comment_id</ins> → comment) |
+| R15 | post_report(<ins>id</ins> → report, <ins>post_id</ins> → post) |
+| R16 | blocked(<ins>blocked_id</ins> → user **PK**) |
+| R17 | block_appeal(<ins>report_id</ins> → report, user_id → user **NN**, reason **NN**) |
+| R18 | image(<ins>id</ins> **PK**, user_id → user **NN**, path **NN**) |
+| R19 | favorite_post(<ins>user_id</ins> → user, <ins>post_id</ins> → post) |
 
 Table 11: The Bulletin Relational Schema
 
 ### 2. Domains
-
-> The specification of additional domains can also be made in a compact form, using the notation:
 
 | Domain Name | Domain Specification |
 |-------------|----------------------|
@@ -65,8 +57,6 @@ Table 11: The Bulletin Relational Schema
 Table 12: The Bulletin domains
 
 ### 3. Schema Validation
-
-To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
 | **TABLE R01** | user |
 |---------------|------|
@@ -198,7 +188,8 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+> The A6 artifact includes the PostgreSQL code, representing the database's physical schema and its data population. It covers data integrity support through triggers, the identification and characterization of indexes, and the definition of user-defined database functions.\
+> Additionally, it outlines the transactions necessary to maintain data accuracy following any database access or modifications, along with an explanation of the required isolation level.
 
 ### 1. Database Workload
 
@@ -228,36 +219,76 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ### 2. Proposed Indices
 
-#### 2.1. Performance Indices
+Indices proposed to improve performance of the identified queries.
 
-> Indices proposed to improve performance of the identified queries.
+| **Index** | IDX01: Comment Notification Date |
+|-----------|----------------------------------|
+| **Relation** | CommentNotification |
+| **Attribute** | created_at |
+| **Type** | b-tree |
+| **Cardinality** | high |
+| **Clustering** | yes |
+| **Justification** | Due to high cardinality and frequent insertion of new notifications, clustering enhances efficiency by keeping new entries grouped sequentially while also keeping everything ordered chronologically, optimizing the retrieval of recent notifications |
+| `SQL code` | CREATE INDEX comment_notification_date ON CommentNotification USING btree (created_at); |
+| CLUSTER CommentNotification USING idx_comment_notification_date; |  |
 
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| **Index** | IDX02:Tag-based Index for Post_tags |
+|-----------|-------------------------------------|
+| **Relation** | Post_Tags |
+| **Attribute** | tag_id |
+| **Type** | B-Tree |
+| **Cardinality** | medium |
+| **Clustering** | yes |
+| **Justification** | This index groups entries by tag_id, optimizing joins between Post_tags and Posts when filtering by tag. Clustering allows related tags to be stored contiguously, improving performance for tag-based queries by reducing the need to scan widely dispersed rows. |
+| `SQL code` | CREATE INDEX idx_post_tags_tag ON Post_tags USING btree (tag_id); |
+| CLUSTER Post_tags USING idx_post_tags_tag; |  |
 
 #### 2.2. Full-text Search Indices
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| **Index** | IDX04: Full-Text Search Index for Posts (Title and Body) |
+|-----------|----------------------------------------------------------|
+| **Relation** | Posts |
+| **Attribute** | title, body |
+| **Type** | GIN |
+| **Clustering** | no |
+| **Justification** | Full-text search on posts requires efficient retrieval of rows based on keywords in title and/or content, so we think the best option is a tsvector column with a GIN index to provide fast search performance. |
+
+##### SQL code
+
+```
+ALTER TABLE Posts
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION post_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+            setweight(to_tsvector('english', NEW.title), 'A') ||
+            setweight(to_tsvector('english', NEW.body), 'B')
+        );
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF (NEW.title <> OLD.title OR NEW.body <> OLD.body) THEN
+            NEW.tsvectors = (
+                setweight(to_tsvector('english', NEW.title), 'A') ||
+                setweight(to_tsvector('english', NEW.body), 'B')
+            );
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER post_search_update
+BEFORE INSERT OR UPDATE ON Posts
+FOR EACH ROW
+EXECUTE PROCEDURE post_search_update();
+
+CREATE INDEX post_content ON Posts USING GIN (tsvectors);
+```
 
 ### 3. Triggers
-
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
 | **Trigger** | TRIGGER01 |
 |-------------|-----------|
@@ -266,13 +297,196 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
+| Transaction | TRAN01 |
+|-------------|--------|
+| Description | Vote on a News Post |
+| Justification | This transaction enables users to vote on a news post, either by adding a new vote or updating an existing one. It also updates the author's reputation based on the vote type and sends a notification to the author. The READ COMMITTED isolation level is used to allow concurrent read operations while ensuring only the latest committed vote state is read and applied. This prevents issues like dirty reads, where an uncommitted vote could affect the author's reputation. |
+| Isolation level | READ COMMITTED |
 
-| SQL Reference | Transaction Name |
-|---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+##### SQL code
+
+```
+  BEGIN TRANSACTION;    
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
+ 
+  -- Add or update vote on post    
+  INSERT INTO InterationPosts (userId, postId, liked)    
+  VALUES (:userId, :postId, :userId)    
+  ON CONFLICT (userId, postId) DO UPDATE    
+  SET liked = :liked;    
+
+  -- Update the reputation of the author    
+  UPDATE User    
+  SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)    
+  WHERE id = (SELECT ownerId FROM Posts WHERE post_id = :post_id);  
+
+  -- Create a notification for the author of the post about the vote
+  INSERT INTO UpvoteOnPostNotification (notfId, is_read, created_at, emitter, receiver, post)
+  VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :userId, 
+          (SELECT ownerId FROM Posts WHERE post_id = :postId), :postId);  
+
+  COMMIT;
+```
+
+| Transaction | TRAN02 |
+|-------------|--------|
+| Description | Vote on a Comment |
+| Justification | This transaction allows users to vote on a comment by adding a new vote or updating an existing one. It updates the author's reputation based on the vote type and notifies the author. The READ COMMITTED isolation level is applied to allow concurrent reads while ensuring only committed vote data is used, avoiding dirty reads that could impact the reputation calculation. |
+| Isolation level | READ COMMITTED |
+
+##### SQL code
+
+```
+  BEGIN TRANSACTION;    
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;   
+ 
+  -- Add or update vote on comment    
+  INSERT INTO InterationComments (userId, comment_id, liked)    
+  VALUES (:userId, :comment_id, :userId)    
+  ON CONFLICT (userId, comment_id) DO UPDATE    
+  SET liked = :liked;    
+
+  -- Update the reputation of the author    
+  UPDATE User    
+  SET reputation = reputation + (CASE WHEN :liked = 'up' THEN 1 ELSE -1 END)    
+  WHERE id = (SELECT ownerId FROM Comments WHERE comment_id = :comment_id);    
+
+  -- Create a notification for the author of the comment about the vote
+  INSERT INTO UpvoteOnCommentNotification (notfId, is_read, created_at, emitter, receiver, liked_comment)
+  VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :userId, 
+          (SELECT ownerId FROM Comments WHERE comment_id = :comment_id), :comment_id);
+
+  COMMIT;
+```
+
+| Transaction | TRAN03 |
+|-------------|--------|
+| Description | Delete a User |
+| Justification | This transaction completely removes a user from the system, including all associated records such as votes, posts, comments, and follower relationships. The SERIALIZABLE isolation level helps to prevent any concurrent access or modifications to the user’s data during the deletion process, ensuring data integrity and avoiding orphaned references or inconsistent states across related tables. |
+| Isolation level | SERIALIZABLE |
+
+##### SQL code
+
+```
+  BEGIN TRANSACTION;
+  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+  -- Delete votes by the user on posts and comments
+  DELETE FROM InterationPosts WHERE userId = :user_id;
+  DELETE FROM InterationComments WHERE userId = :user_id;
+
+  -- Update the user's posts and comments so that they now belong to the anonymous user
+  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
+  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
+
+  -- Remove follower relationships
+  DELETE FROM follwed_users WHERE userId1 = :user_id OR userId2 = :user_id;
+
+  -- Delete the user record
+  DELETE FROM User WHERE user_id = :user_id;
+
+  COMMIT;
+```
+
+| Transaction | TRAN04 |
+|-------------|--------|
+| Description | Report a Comment |
+| Justification | This transaction allows a user to report a comment, initiating a process for moderation. It includes inserting the report details and creating a reference to the specific comment. SERIALIZABLE isolation ensures that the report is unique and prevents duplicate reports on the same comment. Additionally, it prevents other users from reporting the same comment simultaneously with an identical status. |
+| Isolation level | SERIALIZABLE |
+
+##### SQL code
+
+```
+  BEGIN TRANSACTION;
+  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+  -- Insert a new report
+  INSERT INTO Report (reporter_id, reason, status, created_at)
+  VALUES (:reporter_id, :reason, 'pending', CURRENT_TIMESTAMP)
+  RETURNING report_id INTO :new_report_id;
+
+  -- Link the report to the comment
+  INSERT INTO CommentReport (rID, reported_comment)
+  VALUES (:new_report_id, :comment_id);
+
+COMMIT;
+```
+
+| Transaction | TRAN05 |
+|-------------|--------|
+| Description | Create a Comment |
+| Justification | This transaction handles the insertion of a new comment on a post and, if applicable, notifies the post’s author about the new comment. The READ COMMITTED isolation level ensures that only committed data is used when fetching the author's ID, which prevents dirty reads while allowing concurrent comment insertions across different posts. |
+| Isolation level | READ COMMITTED |
+
+##### SQL code
+
+```
+  BEGIN TRANSACTION;
+  SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+  -- Insert the new comment
+  INSERT INTO Comments (comment_id, body, created_at, updated_at, upvotes, downvotes, post, reply_to, ownerId)
+  VALUES (:comment_id, :body, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 0, 0, :post_id, :reply_to_id, :owner_id)
+  RETURNING comment_id INTO :new_comment_id;
+
+  -- Notify the post author about the new comment
+  INSERT INTO CommentNotification (notfId, is_read, created_at, emitter, receiver, comment)
+  VALUES (:notification_id, FALSE, CURRENT_TIMESTAMP, :owner_id, 
+          (SELECT ownerId FROM Posts WHERE post_id = :post_id), :new_comment_id);
+
+  COMMIT;
+```
+
+
+| Transaction | TRAN06 |
+|-------------|--------|
+| Description | Report a Post |
+| Justification | his transaction handles the reporting of a post by inserting a new report and linking it to the reported post. The SERIALIZABLE isolation level ensures the uniqueness of reports and prevents duplicate reports on the same post during concurrent operations. |
+| Isolation level | SERIALIZABLE |
+
+##### SQL code
+
+```
+  BEGIN TRANSACTION;
+  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+  -- Insert a new report
+  INSERT INTO Report (report_id, reason, created_at, status, reporter_id, reported_user, assigned_admin)
+  VALUES (:report_id, :reason, CURRENT_TIMESTAMP, 'pending', :reporter_id, 
+          (SELECT ownerId FROM Posts WHERE post_id = :post_id), :assigned_admin_id)
+  RETURNING report_id INTO :new_report_id;
+
+  -- Link the report to the post
+  INSERT INTO PostReport (rID, reported_post)
+  VALUES (:new_report_id, :post_id);
+
+  COMMIT;
+```
+
+
+| Transaction | TRAN07 |
+|-------------|--------|
+| Description | Report a User |
+| Justification | This transaction allows users to report another user, creating a record in the Report table and linking it to the reported user. The SERIALIZABLE isolation level prevents duplicate reports on the same user with identical statuses. |
+| Isolation level | READ COMMITTED |
+
+##### SQL code
+
+```
+  BEGIN TRANSACTION;
+  SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+  -- Insert a new report
+  INSERT INTO Report (report_id, reason, created_at, status, reporter_id, reported_user, assigned_admin)
+  VALUES (:report_id, :reason, CURRENT_TIMESTAMP, 'pending', :reporter_id, :reported_user_id, :assigned_admin_id);
+
+  -- Link the report to the user
+  INSERT INTO UserReport (rID)
+  VALUES (:report_id);
+
+COMMIT;
+```
+
 
 ## Annex A. SQL Code
 
