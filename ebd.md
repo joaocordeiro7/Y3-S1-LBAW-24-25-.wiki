@@ -62,129 +62,144 @@ Table 12: The Bulletin domains
 
 | **TABLE R01** | user |
 |---------------|------|
-| **Keys** | { id } |
+| **Keys** | { user_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | id → {name, email, password_hash, reputation} |
+| FD0101 | user_id → { username, email, hash_password, reputation } |
+| FD0102 | email → { user_id, username, hash_password, reputation } |
 | **Normal Form** | BCNF |
 
 | **TABLE R02** | admin |
 |---------------|-------|
 | **Keys** | { admin_id } |
 | **Functional Dependencies:** |  |
-| FD0201 | id → {report_id} |
+| FD0201 | admin_id → { user_id } |
 | **Normal Form** | BCNF |
 
 | **TABLE R03** | post |
 |---------------|------|
-| **Keys** | { id } |
+| **Keys** | { post_id } |
 | **Functional Dependencies:** |  |
-| FD0301 | id → {author_id, title, content, date, update_date, tag_id, status} |
+| FD0301 | post_id → { title, body, created_at, updated_at, upvotes, downvotes, owner_id } |
 | **Normal Form** | BCNF |
 
 | **TABLE R04** | comment |
 |---------------|---------|
-| **Keys** | { id } |
+| **Keys** | { comment_id } |
 | **Functional Dependencies:** |  |
-| FD0401 | id → {post_id, user_id, content, date, update_date, status} |
+| FD0401 | comment_id → { content, created_at, updated_at, upvotes, downvotes, post_id, reply_to, owner_id } |
 | **Normal Form** | BCNF |
 
-| **TABLE R05** | upvote_on_post |
-|---------------|----------------|
+| **TABLE R05** | interaction_post |
+|---------------|-----------------|
 | **Keys** | { user_id, post_id } |
 | **Functional Dependencies:** |  |
+| FD0501 | { user_id, post_id } → { liked } |
 | **Normal Form** | BCNF |
 
-| **TABLE R06** | upvote_on_comment |
-|---------------|-------------------|
+| **TABLE R06** | interaction_comment |
+|---------------|---------------------|
 | **Keys** | { user_id, comment_id } |
 | **Functional Dependencies:** |  |
+| FD0601 | { user_id, comment_id } → { liked } |
 | **Normal Form** | BCNF |
 
 | **TABLE R07** | tag |
 |---------------|-----|
 | **Keys** | { tag_id } |
 | **Functional Dependencies:** |  |
-| FD0701 | tag_id → {name} |
+| FD0701 | tag_id → { name } |
 | **Normal Form** | BCNF |
 
 | **TABLE R08** | follow_user |
 |---------------|-------------|
 | **Keys** | { follower_id, followed_id } |
-| **Functional Dependencies:** |  |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
 | **TABLE R09** | follow_tag |
 |---------------|------------|
 | **Keys** | { follower_id, tag_id } |
-| **Functional Dependencies:** |  |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
 | **TABLE R10** | comment_notification |
 |---------------|----------------------|
 | **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
-| FD1001 | id → {comment_id, recipient_id, is_read, date} |
+| FD1001 | notification_id → { is_read, created_at, emmiter_id, recipient_id, comment_id } |
 | **Normal Form** | BCNF |
 
-| **TABLE R11** | post_notification |
-|---------------|-------------------|
+| **TABLE R11** | upvote_on_post_notification |
+|---------------|----------------------------|
 | **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
-| FD1101 | id → {post_id, recipient_id, is_read, date} |
+| FD1101 | notification_id → { is_read, created_at, emmiter_id, receiver_id, post_id } |
 | **Normal Form** | BCNF |
 
-| **TABLE R12** | report |
+| **TABLE R12** | upvote_on_comment_notification |
+|---------------|-------------------------------|
+| **Keys** | { notification_id } |
+| **Functional Dependencies:** |  |
+| FD1201 | notification_id → { is_read, created_at, emmiter_id, receiver_id, liked_comment } |
+| **Normal Form** | BCNF |
+
+| **TABLE R13** | report |
 |---------------|--------|
+| **Keys** | { report_id } |
+| **Functional Dependencies:** |  |
+| FD1301 | report_id → { reason, created_at, status, reporter_id, reported_user, assigned_admin } |
+| **Normal Form** | BCNF |
+
+| **TABLE R14** | user_report |
+|---------------|-------------|
 | **Keys** | { id } |
-| **Functional Dependencies:** |  |
-| FD1201 | id → {reporter_id, content, date, status} |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-| **TABLE R13** | user_report |
-|---------------|-------------|
-| **Keys** | { id, user_id } |
-| **Functional Dependencies:** |  |
-| FD1301 | {id, user_id} → {report details} |
-| **Normal Form** | BCNF |
-
-| **TABLE R14** | comment_report |
+| **TABLE R15** | comment_report |
 |---------------|----------------|
-| **Keys** | { id, comment_id } |
-| **Functional Dependencies:** |  |
-| FD1401 | {id, comment_id} → {report details} |
+| **Keys** | { id, reported_comment } |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-| **TABLE R15** | post_report |
+| **TABLE R16** | post_report |
 |---------------|-------------|
-| **Keys** | { id, post_id } |
-| **Functional Dependencies:** |  |
+| **Keys** | { id, reported_post } |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-| **TABLE R16** | blocked |
+| **TABLE R17** | blocked |
 |---------------|---------|
 | **Keys** | { blocked_id } |
-| **Functional Dependencies:** |  |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-| **TABLE R17** | block_appeal |
+| **TABLE R18** | block_appeal |
 |---------------|--------------|
-| **Keys** | { report_id, user_id } |
+| **Keys** | { report_id } |
 | **Functional Dependencies:** |  |
-| FD1701 | {report_id, user_id} → {reason} |
+| FD1801 | report_id → { user_id, reason } |
 | **Normal Form** | BCNF |
 
-| **TABLE R18** | image |
+| **TABLE R19** | image |
 |---------------|-------|
-| **Keys** | { id } |
+| **Keys** | { image_id } |
 | **Functional Dependencies:** |  |
-| FD1801 | id → {user_id, path} |
+| FD1901 | image_id → { user_id, path } |
 | **Normal Form** | BCNF |
 
-| **TABLE R19** | favorite_post |
+| **TABLE R20** | favorite_post |
 |---------------|---------------|
 | **Keys** | { user_id, post_id } |
-| **Functional Dependencies:** |  |
+| **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
+
+| **TABLE R21** | post_tag |
+|---------------|----------|
+| **Keys** | { post_id, tag_id } |
+| **Functional Dependencies:** | none |
+| **Normal Form** | BCNF |
+
 
 ---
 
@@ -244,7 +259,7 @@ CLUSTER CommentNotification USING comment_notification_date;
 | **Index** | IDX02:Tag-based Index for Post_tags |
 |-----------|-------------------------------------|
 | **Relation** | Post_Tags |
-| **Attribute** | tag |
+| **Attribute** | tag_id |
 | **Type** | B-Tree |
 | **Cardinality** | medium |
 | **Clustering** | yes |
@@ -253,14 +268,14 @@ CLUSTER CommentNotification USING comment_notification_date;
 ##### SQL code
 
 ```
-CREATE INDEX post_tags_tag ON Post_tags USING btree (tag);
+CREATE INDEX post_tags_tag ON Post_tags USING btree (tag_id);
 CLUSTER Post_tags USING post_tags_tag;
 ```
 
 | **Index** | IDX03:Index for Faster Comment Loading on Post Pages |
 |-----------|------------------------------------------------------|
 | **Relation** | Comments |
-| **Attribute** | post |
+| **Attribute** | post_id |
 | **Type** | B-tree |
 | **Cardinality** | High |
 | **Clustering** | no |
@@ -269,7 +284,7 @@ CLUSTER Post_tags USING post_tags_tag;
 ##### SQL code
 
 ```
-CREATE INDEX comments_post ON Comments(post);
+CREATE INDEX comments_post ON Comments(post_id);
 ```
 
 #### 2.2. Full-text Search Indices
@@ -319,7 +334,7 @@ CREATE INDEX post_content ON Posts USING GIN (tsvectors);
 
 | **Index** | IDX05: Full-Text Search Index for Usernames |
 |-----------|---------------------------------------------|
-| **Relation** | Users |
+| **Relation** | User |
 | **Attribute** | username |
 | **Type** | GIN |
 | **Clustering** | no |
@@ -328,7 +343,7 @@ CREATE INDEX post_content ON Posts USING GIN (tsvectors);
 ##### SQL code
 
 ```
-ALTER TABLE Users
+ALTER TABLE User
 ADD COLUMN tsvectors TSVECTOR;
 
 
@@ -342,7 +357,7 @@ END $$
 LANGUAGE plpgsql;
 
 CREATE TRIGGER user_search_update
-BEFORE INSERT OR UPDATE ON Users
+BEFORE INSERT OR UPDATE ON User
 FOR EACH ROW
 EXECUTE PROCEDURE user_search_update();
 
@@ -351,7 +366,7 @@ CREATE INDEX user_username ON User USING GIN (tsvectors);
 
 | **Index** | IDX06: Full-Text Search Index for Comments (body) |
 |-----------|---------------------------------------------------|
-| **Relation** | Comments |
+| **Relation** | comment |
 | **Attribute** | body |
 | **Type** | GIN |
 | **Clustering** | no |
@@ -472,8 +487,8 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
   DELETE FROM InterationComments WHERE userId = :user_id;
 
   -- Update the user's posts and comments so that they now belong to the anonymous user
-  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
-  UPDATE Post SET ownerId = 1 WHERE ownerId = :user_id;
+  UPDATE Posts SET ownerId = 1 WHERE ownerId = :user_id;
+  UPDATE Comments SET ownerId = 1 WHERE ownerId = :user_id;
 
   -- Remove follower relationships
   DELETE FROM follwed_users WHERE userId1 = :user_id OR userId2 = :user_id;
@@ -505,7 +520,7 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
   INSERT INTO CommentReport (rID, reported_comment)
   VALUES (:new_report_id, :comment_id);
 
-COMMIT;
+  COMMIT;
 ```
 
 | Transaction | TRAN05 |
@@ -578,7 +593,7 @@ COMMIT;
   INSERT INTO UserReport (rID)
   VALUES (:report_id);
 
-COMMIT;
+  COMMIT;
 ```
 
 ## Annex A. SQL Code
