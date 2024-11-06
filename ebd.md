@@ -244,7 +244,7 @@ CLUSTER CommentNotification USING comment_notification_date;
 | **Index** | IDX02:Tag-based Index for Post_tags |
 |-----------|-------------------------------------|
 | **Relation** | Post_Tags |
-| **Attribute** | tag_id |
+| **Attribute** | tag |
 | **Type** | B-Tree |
 | **Cardinality** | medium |
 | **Clustering** | yes |
@@ -253,14 +253,14 @@ CLUSTER CommentNotification USING comment_notification_date;
 ##### SQL code
 
 ```
-CREATE INDEX post_tags_tag ON Post_tags USING btree (tag_id);
+CREATE INDEX post_tags_tag ON Post_tags USING btree (tag);
 CLUSTER Post_tags USING post_tags_tag;
 ```
 
 | **Index** | IDX03:Index for Faster Comment Loading on Post Pages |
 |-----------|------------------------------------------------------|
 | **Relation** | Comments |
-| **Attribute** | post_id |
+| **Attribute** | post |
 | **Type** | B-tree |
 | **Cardinality** | High |
 | **Clustering** | no |
@@ -269,7 +269,7 @@ CLUSTER Post_tags USING post_tags_tag;
 ##### SQL code
 
 ```
-CREATE INDEX comments_post ON Comments(post_id);
+CREATE INDEX comments_post ON Comments(post);
 ```
 
 #### 2.2. Full-text Search Indices
@@ -319,7 +319,7 @@ CREATE INDEX post_content ON Posts USING GIN (tsvectors);
 
 | **Index** | IDX05: Full-Text Search Index for Usernames |
 |-----------|---------------------------------------------|
-| **Relation** | User |
+| **Relation** | Users |
 | **Attribute** | username |
 | **Type** | GIN |
 | **Clustering** | no |
@@ -328,7 +328,7 @@ CREATE INDEX post_content ON Posts USING GIN (tsvectors);
 ##### SQL code
 
 ```
-ALTER TABLE User
+ALTER TABLE Users
 ADD COLUMN tsvectors TSVECTOR;
 
 
@@ -342,7 +342,7 @@ END $$
 LANGUAGE plpgsql;
 
 CREATE TRIGGER user_search_update
-BEFORE INSERT OR UPDATE ON User
+BEFORE INSERT OR UPDATE ON Users
 FOR EACH ROW
 EXECUTE PROCEDURE user_search_update();
 
@@ -351,7 +351,7 @@ CREATE INDEX user_username ON User USING GIN (tsvectors);
 
 | **Index** | IDX06: Full-Text Search Index for Comments (body) |
 |-----------|---------------------------------------------------|
-| **Relation** | comment |
+| **Relation** | Comments |
 | **Attribute** | body |
 | **Type** | GIN |
 | **Clustering** | no |
