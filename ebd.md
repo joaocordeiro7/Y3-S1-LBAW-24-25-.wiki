@@ -10,9 +10,21 @@
 
 > The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
 
+![uml](uploads/d02a1b2e8420d7ecece954183b160455/uml.png)
+
 ### 2. Additional Business Rules
 
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+| Identifier | Description |
+|------------|-------------|
+| BR01 | Upon account deletion, shared user data (e.g., comments, votes) is retained but anonymized. |
+| BR02 | User reputation is determined by the number of likes and dislikes on their posts or comments. |
+| BR03 | Users cannot delete posts or comments if they have received votes or comments from others. |
+| BR04 | Users can vote on a news item or comment once and cannot vote on their own content. |
+| BR05 | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
+| BR06 | Users can report inappropriate news or comments, with System Managers required to review within 72 hours. |
+| BR07 | Low reputation users may have their posts not showned at the top until their score improves. |
+| BR08 | The date of each post or comment is always equal or lesser than the current date |
+
 
 ---
 
