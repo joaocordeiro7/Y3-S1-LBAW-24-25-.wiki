@@ -407,7 +407,7 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 
 | **Trigger** | TRIGGER01 |
 |-------------|-----------|
-| **Description** | Prevents users from submitting multiple pending reports for the same reported user, ensuring a clean review process (BR06) |
+| **Description** | Prevents users from submitting multiple pending reports for the same reported user, ensuring a clean review process (BR09) |
 
 ##### SQL code
 ```
@@ -733,7 +733,7 @@ CREATE TRIGGER block_appeal_verify
 
 | **Trigger** | TRIGGER14 |
 |-------------|-----------|
-| **Description** | Assigns a report to an admin with the fewest assigned cases, balancing review workload (BR06) |
+| **Description** | Assigns a report to an admin with the fewest assigned cases, balancing review workload (BR10) |
 
 ##### SQL code
 ```
