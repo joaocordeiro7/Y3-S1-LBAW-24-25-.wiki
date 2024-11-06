@@ -7,27 +7,17 @@
 > This section contains the description of the entities and relationships that exist to The Bulletin project and its database specification.
 
 ### 1. Class diagram
-
+![schema](uploads/b0f64d30c579e02f64b62032ae3067e8/schema.png)
 > The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
-
-![uml](uploads/d02a1b2e8420d7ecece954183b160455/uml.png)
-
-Figure 7: The Bulletin Class Diagram
 
 ### 2. Additional Business Rules
 
-| Identifier | Description |
-|------------|-------------|
-| BR01 | Upon account deletion, shared user data (e.g., comments, votes) is retained but anonymized. |
-| BR02 | User reputation is determined by the number of likes and dislikes on their posts or comments. |
-| BR03 | Users cannot delete posts or comments if they have received votes or comments from others. |
-| BR04 | Users can vote on a news item or comment once and cannot vote on their own content. |
-| BR05 | Users can filter news based on posts and votes of those they follow, available only with established follower connections. |
-| BR06 | Users can report inappropriate news or comments, with System Managers required to review within 72 hours. |
-| BR07 | Low reputation users may have their posts not showned at the top until their score improves. |
-| BR08 | The date of each post or comment is always equal or lesser than the current date |
+| Identifier | Name | Description |
+| BR09 | Report Limitations | A user who already reported another user cannot do it again until the original report is resolved |
+| BR10 | Assigning Admin To Report | When a report is created the admin who is assigned is the one with the least amount of reports assigned |
+| BR11 | Notification Creation | When a post or a comment receive a like or a comment a notification is created | 
 
-Table 11: The Bulletin Additional Business Rules
+---
 
 ## A5: Relational Schema, validation and schema refinement
 
@@ -59,7 +49,7 @@ Table 11: The Bulletin Additional Business Rules
 | R20 | favorite_post(<ins>user_id</ins> → user **NN**, <ins>post_id</ins> → post **NN**) |
 | R21 | post_tag(<ins>post_id</ins> → post **NN**, <ins>tag_id</ins> → tag **NN**) |
 
-Table 12: The Bulletin Relational Schema
+Table 11: The Bulletin Relational Schema
 
 ### 2. Domains
 
@@ -69,7 +59,7 @@ Table 12: The Bulletin Relational Schema
 | activity_status | ENUM('active', 'flagged', 'deleted') |
 | report_status | ENUM('resolved', 'pending', 'dismissed') |
 
-Table 13: The Bulletin domains
+Table 12: The Bulletin domains
 
 ### 3. Schema Validation
 
@@ -81,16 +71,12 @@ Table 13: The Bulletin domains
 | FD0102 | email → { user_id, username, hash_password, reputation } |
 | **Normal Form** | BCNF |
 
-Table 14: user schema validation
-
 | **TABLE R02** | admin |
 |---------------|-------|
 | **Keys** | { admin_id } |
 | **Functional Dependencies:** |  |
 | FD0201 | admin_id → { user_id } |
 | **Normal Form** | BCNF |
-
-Table 15: admin schema validation
 
 | **TABLE R03** | post |
 |---------------|------|
@@ -99,16 +85,12 @@ Table 15: admin schema validation
 | FD0301 | post_id → { title, body, created_at, updated_at, upvotes, downvotes, owner_id } |
 | **Normal Form** | BCNF |
 
-Table 16: post schema validation
-
 | **TABLE R04** | comment |
 |---------------|---------|
 | **Keys** | { comment_id } |
 | **Functional Dependencies:** |  |
 | FD0401 | comment_id → { content, created_at, updated_at, upvotes, downvotes, post_id, reply_to, owner_id } |
 | **Normal Form** | BCNF |
-
-Table 17: comment schema validation
 
 | **TABLE R05** | interaction_post |
 |---------------|------------------|
@@ -117,16 +99,12 @@ Table 17: comment schema validation
 | FD0501 | { user_id, post_id } → { liked } |
 | **Normal Form** | BCNF |
 
-Table 18: interaction_post schema validation
-
 | **TABLE R06** | interaction_comment |
 |---------------|---------------------|
 | **Keys** | { user_id, comment_id } |
 | **Functional Dependencies:** |  |
 | FD0601 | { user_id, comment_id } → { liked } |
 | **Normal Form** | BCNF |
-
-Table 19: interaction_comment schema validation
 
 | **TABLE R07** | tag |
 |---------------|-----|
@@ -135,23 +113,17 @@ Table 19: interaction_comment schema validation
 | FD0701 | tag_id → { name } |
 | **Normal Form** | BCNF |
 
-Table 20: tag schema validation
-
 | **TABLE R08** | follow_user |
 |---------------|-------------|
 | **Keys** | { follower_id, followed_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-Table 21: follow_user schema validation
-
 | **TABLE R09** | follow_tag |
 |---------------|------------|
 | **Keys** | { follower_id, tag_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
-
-Table 22: follow_tag schema validation
 
 | **TABLE R10** | comment_notification |
 |---------------|----------------------|
@@ -160,16 +132,12 @@ Table 22: follow_tag schema validation
 | FD1001 | notification_id → { is_read, created_at, emmiter_id, recipient_id, comment_id } |
 | **Normal Form** | BCNF |
 
-Table 23: comment_notification schema validation
-
 | **TABLE R11** | upvote_on_post_notification |
 |---------------|-----------------------------|
 | **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
 | FD1101 | notification_id → { is_read, created_at, emmiter_id, receiver_id, post_id } |
 | **Normal Form** | BCNF |
-
-Table 23: upvote_on_post_notification schema validation
 
 | **TABLE R12** | upvote_on_comment_notification |
 |---------------|--------------------------------|
@@ -178,8 +146,6 @@ Table 23: upvote_on_post_notification schema validation
 | FD1201 | notification_id → { is_read, created_at, emmiter_id, receiver_id, liked_comment } |
 | **Normal Form** | BCNF |
 
-Table 24: upvote_on_comment_notification schema validation
-
 | **TABLE R13** | report |
 |---------------|--------|
 | **Keys** | { report_id } |
@@ -187,15 +153,11 @@ Table 24: upvote_on_comment_notification schema validation
 | FD1301 | report_id → { reason, created_at, status, reporter_id, reported_user, assigned_admin } |
 | **Normal Form** | BCNF |
 
-Table 25: report schema validation
-
 | **TABLE R14** | user_report |
 |---------------|-------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
-
-Table 26: user_report schema validation
 
 | **TABLE R15** | comment_report |
 |---------------|----------------|
@@ -203,23 +165,17 @@ Table 26: user_report schema validation
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-Table 27: comment_report schema validation
-
 | **TABLE R16** | post_report |
 |---------------|-------------|
 | **Keys** | { id, reported_post } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-Table 28: post_report schema validation
-
 | **TABLE R17** | blocked |
 |---------------|---------|
 | **Keys** | { blocked_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
-
-Table 29: blocked schema validation
 
 | **TABLE R18** | block_appeal |
 |---------------|--------------|
@@ -228,8 +184,6 @@ Table 29: blocked schema validation
 | FD1801 | report_id → { user_id, reason } |
 | **Normal Form** | BCNF |
 
-Table 30: block_appeal schema validation
-
 | **TABLE R19** | image |
 |---------------|-------|
 | **Keys** | { image_id } |
@@ -237,23 +191,17 @@ Table 30: block_appeal schema validation
 | FD1901 | image_id → { user_id, path } |
 | **Normal Form** | BCNF |
 
-Table 31: image schema validation
-
 | **TABLE R20** | favorite_post |
 |---------------|---------------|
 | **Keys** | { user_id, post_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
 
-Table 32: favorite_post schema validation
-
 | **TABLE R21** | post_tag |
 |---------------|----------|
 | **Keys** | { post_id, tag_id } |
 | **Functional Dependencies:** | none |
 | **Normal Form** | BCNF |
-
-Table 33: post_tag schema validation
 
 ---
 
@@ -287,8 +235,6 @@ Table 33: post_tag schema validation
 | R17 | block_appeal | 100 | 10 / month |
 | R18 | image | 10 k | 10 / day |
 | R19 | favorite_post | 100 k | 100 / day |
-
-Table 34: The Bulletin Workload
 
 ### 2. Proposed Indices
 
@@ -688,12 +634,16 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > ('Travel'),
 > ('Food');
 > 
+> 
+> 
 > INSERT INTO Posts (title, body, upvotes, downvotes, ownerId, created_at, updated_at) VALUES
 > ('The Future of AI', 'Exploring how artificial intelligence will change our world...', 120, 10, 1, '2024-01-15 08:00:00', NULL),
 > ('Top 10 Healthy Foods', 'A guide to the best foods for a healthy lifestyle...', 85, 2, 2, '2024-01-18 09:15:00', NULL),
 > ('Travel Tips for 2024', 'Get ready for new destinations and experiences...', 60, 5, 3, '2024-01-20 10:30:00', '2024-02-01 12:45:00'),
 > ('Finance Hacks', 'Simple ways to manage your finances...', 90, 7, 4, '2024-01-22 11:00:00', NULL),
 > ('Digital Learning Trends', 'What you need to know about digital education...', 110, 3, 5, '2024-01-25 14:10:00', NULL);
+> 
+> 
 > 
 > INSERT INTO Comments (body, upvotes, downvotes, post, reply_to, ownerId, created_at, updated_at) VALUES
 > ('Interesting perspective!', 15, 2, 1, NULL, 6, '2024-01-15 09:00:00', NULL),
@@ -702,12 +652,14 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > ('Great read!', 12, 0, 4, NULL, 9, '2024-01-22 11:00:00', NULL),
 > ('Could you elaborate on this?', 10, 0, 5, NULL, 10, '2024-01-25 13:10:00', NULL);
 > 
+> 
 > INSERT INTO InterationPosts (userId, postId, liked) VALUES
 > (22, 1, true),
 > (2, 1, false),
 > (3, 2, true),
 > (4, 3, true),
 > (5, 4, false);
+> 
 > 
 > INSERT INTO InterationComments (userId, comment_id, liked) VALUES
 > (22, 1, true),
@@ -726,6 +678,7 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (5, 6),
 > (6, 8);
 >  
+>  
 > INSERT INTO follwed_users (userId1, userId2) VALUES
 > (22, 2),
 > (2, 3),
@@ -734,6 +687,7 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (5, 6),
 > (6, 7);
 >  
+> 
 > INSERT INTO favorite_posts (userId, postId) VALUES
 > (55, 1),
 > (22, 3),
@@ -742,6 +696,8 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (15, 9),
 > (26, 2);
 > 
+>  
+> 
 > INSERT INTO Post_tags (post, tag) VALUES
 > (1, 1),
 > (1, 3),
@@ -749,6 +705,9 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (2, 4),
 > (3, 5),
 > (4, 1);
+> 
+>  
+> 
 > ```
 
 ---
