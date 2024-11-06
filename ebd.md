@@ -7,7 +7,9 @@
 > This section contains the description of the entities and relationships that exist to The Bulletin project and its database specification.
 
 ### 1. Class diagram
+
 ![schema](uploads/b0f64d30c579e02f64b62032ae3067e8/schema.png)
+
 > The following UML diagram presents the main organizational entities, the relationships between them, attributes and their domains and the multiplicity of relationships for The Bulletin platform.
 
 ### 2. Additional Business Rules
@@ -631,16 +633,12 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > ('Travel'),
 > ('Food');
 > 
-> 
-> 
 > INSERT INTO Posts (title, body, upvotes, downvotes, ownerId, created_at, updated_at) VALUES
 > ('The Future of AI', 'Exploring how artificial intelligence will change our world...', 120, 10, 1, '2024-01-15 08:00:00', NULL),
 > ('Top 10 Healthy Foods', 'A guide to the best foods for a healthy lifestyle...', 85, 2, 2, '2024-01-18 09:15:00', NULL),
 > ('Travel Tips for 2024', 'Get ready for new destinations and experiences...', 60, 5, 3, '2024-01-20 10:30:00', '2024-02-01 12:45:00'),
 > ('Finance Hacks', 'Simple ways to manage your finances...', 90, 7, 4, '2024-01-22 11:00:00', NULL),
 > ('Digital Learning Trends', 'What you need to know about digital education...', 110, 3, 5, '2024-01-25 14:10:00', NULL);
-> 
-> 
 > 
 > INSERT INTO Comments (body, upvotes, downvotes, post, reply_to, ownerId, created_at, updated_at) VALUES
 > ('Interesting perspective!', 15, 2, 1, NULL, 6, '2024-01-15 09:00:00', NULL),
@@ -649,14 +647,12 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > ('Great read!', 12, 0, 4, NULL, 9, '2024-01-22 11:00:00', NULL),
 > ('Could you elaborate on this?', 10, 0, 5, NULL, 10, '2024-01-25 13:10:00', NULL);
 > 
-> 
 > INSERT INTO InterationPosts (userId, postId, liked) VALUES
 > (22, 1, true),
 > (2, 1, false),
 > (3, 2, true),
 > (4, 3, true),
 > (5, 4, false);
-> 
 > 
 > INSERT INTO InterationComments (userId, comment_id, liked) VALUES
 > (22, 1, true),
@@ -675,7 +671,6 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (5, 6),
 > (6, 8);
 >  
->  
 > INSERT INTO follwed_users (userId1, userId2) VALUES
 > (22, 2),
 > (2, 3),
@@ -684,7 +679,6 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (5, 6),
 > (6, 7);
 >  
-> 
 > INSERT INTO favorite_posts (userId, postId) VALUES
 > (55, 1),
 > (22, 3),
@@ -693,8 +687,6 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (15, 9),
 > (26, 2);
 > 
->  
-> 
 > INSERT INTO Post_tags (post, tag) VALUES
 > (1, 1),
 > (1, 3),
@@ -702,9 +694,6 @@ CREATE INDEX comment_content ON Comments USING GIN (tsvectors);
 > (2, 4),
 > (3, 5),
 > (4, 1);
-> 
->  
-> 
 > ```
 
 ---
