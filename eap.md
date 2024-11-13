@@ -10,7 +10,18 @@
 
 > Identify and overview the modules that will be part of the application.  
 
+
 ### 2. Permissions
+| **Code** |**Name** |**Description**           |
+|----------|--------|---------------------------|
+| **PUB**  | Public |Unauth user               |
+| **USR**  | User |Auth User                 |
+| **BLK**  | Blocked |Blocked User              |
+| **OWN**  | Owner |Owner of a post/comment   |
+| **ADN**  | Administrator |Admin of the system       |
+
+
+
 
 > Define the permissions used by each module, necessary to access its data and features.  
 
