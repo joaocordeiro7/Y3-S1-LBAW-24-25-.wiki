@@ -4,33 +4,29 @@
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artifact's goals.
+> This artifact describes the web API to be developed for The Bulletin, detailing the required resources, their properties, and JSON responses. This API includes create, read, update, and delete operations (where applicable) for each resource.
 
 ### 1. Overview
 
-> Identify and overview the modules that will be part of the application.  
-
+| Modules | Description |
+|---------|-------------|
+| M01: Authentication | Web resources associated with user authentication and registration, with features such as login/logout and registration. |
 
 ### 2. Permissions
-| **Code** |**Name** |**Description**           |
-|----------|--------|---------------------------|
-| **PUB**  | Public |Unauth user               |
-| **USR**  | User |Auth User                 |
-| **BLK**  | Blocked |Blocked User              |
-| **OWN**  | Owner |Owner of a post/comment   |
-| **ADN**  | Administrator |Admin of the system       |
 
-
-
-
-> Define the permissions used by each module, necessary to access its data and features.  
+| **Code** | **Name** | **Description** |
+|----------|----------|-----------------|
+| **PUB** | Public | Unauth user |
+| **USR** | User | Auth User |
+| **BLK** | Blocked | Blocked User |
+| **OWN** | Owner | Owner of a post/comment |
+| **ADN** | Administrator | Admin of the system |
 
 ### 3. OpenAPI Specification
 
 > OpenAPI specification in YAML format to describe the vertical prototype's web resources.
 
 > Link to the `a7_openapi.yaml` file in the group's repository.
-
 
 ```yaml
 openapi: 3.0.0
@@ -40,7 +36,6 @@ openapi: 3.0.0
 
 ---
 
-
 ## A8: Vertical prototype
 
 > Brief presentation of the artifact goals.
@@ -49,49 +44,62 @@ openapi: 3.0.0
 
 #### 1.1. Implemented User Stories
 
-> Identify the user stories that were implemented in the prototype.  
+> Identify the user stories that were implemented in the prototype.
 
-| User Story reference | Name      | Priority    | Responsible        | Description                                           |
-| -------------------- | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-| US01                 | Name of the user story | Priority of the user story | Main responsible by the implementation | Description of the user story |
+| User Story reference | Name | Priority | Responsible | Description |
+|----------------------|------|----------|-------------|-------------|
+| US01 | Register | High | João Cordeiro | As a visitor, I want to register, so that I can authenticate myself into the system. |
+| US02 | Login | High | João Cordeiro | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
+| US03 | Top News Feed | High | Luana Lima | As a user, I want to see the top news feed, so that I can remain up to date with popular topics. |
+| US04 | See News Item | High | Luana Lima | As a user, I want to see a news item, so that I can read the entire article. |
+| US05 | Exact Match Search | High | João Cordeiro | As a user, I want to search for news articles using an exact phrase, so that I can quickly find content that matches my specific query without unrelated results. |
+| US06 | Full-Text Search | High | João Cordeiro | As a user, I want to perform a full-text search across all articles, so that I can find content that contains the keywords or phrases I'm looking for within the body of the text. |
+| US19 | Logout | High | Luana Lima | As a reader, I want to logout, so that i can leave my account. |
+| US20 | Profile Page | High | Miguel Neri | As a reader, I want to have a profile page, so that my information can be displayed. |
+| US21 | Edit Profile | High | Miguel Neri | As a reader, I want to be able to edit my profile, so that I can update my profile. |
+| US22 | See Other Profiles | High | Miguel Neri | As a reader, I want to see other users profile, so that I can know more about them. |
+| US23 | News Item Details | High | Rafael Campeão | As a reader, I want to see a news item details, so that I can see its author, the publication date and the votes. |
+| US24 | Other Users News Feeds | High | Miguel Neri | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
+| US51 | Create News Item | High | Rafael Campeão | As an author, I want to create a news item, so that I can share my news. |
+| US52 | Edit my news | High | Rafael Campeão | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
+| US53 | Delete my news | High | Rafael Campeão | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
+| US57 | Administer Accounts | High | Luana Lima | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
 
 ...
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.  
+> Identify the web resources that were implemented in the prototype.
 
-> Module M01: Module Name  
+> Module M01: Module Name
 
-| Web Resource Reference | URL                            |
-| ---------------------- | ------------------------------ |
+| Web Resource Reference | URL |
+|------------------------|-----|
 | R01: Web resource name | URL to access the web resource |
 
 ...
 
-> Module M02: Module Name  
+> Module M02: Module Name
 
 ...
 
 ### 2. Prototype
 
-> Command to start the Docker image from the group's Container Registry.
-> User credentials necessary to test all features.
-> Link to the source code in the group's Git repository.
-
+> Command to start the Docker image from the group's Container Registry. User credentials necessary to test all features. Link to the source code in the group's Git repository.
 
 ---
-
 
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
 
-***
+1. Item 1
+2. ..
+
+---
+
 GROUP104, 27/11/2024
- 
+
 * João Cordeiro, up202205682@up.pt
 * Luana Lima, up202205682@up.pt
 * Miguel Neri, up202006475@up.pt
