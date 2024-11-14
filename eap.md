@@ -11,6 +11,9 @@
 | Modules | Description |
 |---------|-------------|
 | M01: Authentication | Web resources associated with user authentication and registration, with features such as login/logout and registration. |
+| M02: User | Web resources associated with user information such as view own and others profile and edit own profile|
+| M03: Posts | Web resources assosiated with posts and comments such as create edit and delete news, a detailed page for news items, top news feed and exact match search|
+| M04: Adinistrator | Web resources associated with features required by admins |
 
 ### 2. Permissions
 
