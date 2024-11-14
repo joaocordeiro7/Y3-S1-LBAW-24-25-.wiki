@@ -14,6 +14,7 @@
 | M02: User | Web resources associated with user information such as view own and others profile and edit own profile|
 | M03: Posts | Web resources assosiated with posts and comments such as create edit and delete news, a detailed page for news items, top news feed and exact match search|
 | M04: Adinistrator | Web resources associated with features required by admins |
+| M05: Comments | Web resources associated with comments such as make comments on posts, respond to comments, edit comments, delete comments, upvote and downvote, seeing comments on posts |
 
 ### 2. Permissions
 
