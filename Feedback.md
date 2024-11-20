@@ -15,3 +15,31 @@ A2:
 A3:
 - Only Search page, not Search Results
 - No view post page
+
+EBD:
+- Group Self-Evaluation not complete
+
+A4:
+- Roles are not entirely defined, no directionality is presented on associations
+- Not all business rules are represented (e.g., user voting on own content, BR04?)
+- Classes do not support all user stories (e.g., Other Users News Feeds, US24?)
+- No directionality is presented on 1-1 associations
+- Associations do not support all user stories (e.g., Other Users News Feeds, US24?)
+- No restriction related to numerical attributes
+- Automatic primary keys are presented
+
+A5:
+- Code executed with errors (missing ; in schema creation line)
+- Remaining code executed without errors
+- No justification for normal form is presented
+- Some naming conventions for classes and relations not equal (e.g., upvote_on_post_notification and UpvoteOnPost)
+- Primary keys should just be underlined, PK not required in compact notation
+- Not all associations and their FKs represented (e.g., Notification class is not represented in compact notation)
+- Generalizations are not correctly defined (e.g., Notification and subsequent classes)
+
+A6:
+- Code executed with errors (missing ; in schema creation line)
+- Population script runs with errors (violation of foreign key constraint comments_ownerid_fkey)
+- In FTS, field weighting is provided in the code, but not mentioned in the index text
+- Indexes are proposed to PKs (e.g., tag_id, post_id)
+- Justification for Triggers included in description, unusual format
