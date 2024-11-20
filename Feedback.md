@@ -1,25 +1,25 @@
-ER:
+**ER:**
 - Actors diagram small and not centered
 
-A1:
+**A1:**
 - Not all core features are described
 - Not all topic features are described
 - Advanced features very loosely mentioned
 - Goals and Objectives requires more details
 
-A2:
+**A2:**
 - Generalization wrongly presented, arrow should only have the contour (not a black arrow)
 - Vertical presentation of actoes wrongly addressed
 - An authenticated user is not clearly defined (Contributor does not fit that role)
 
-A3:
+**A3:**
 - Only Search page, not Search Results
 - No view post page
 
-EBD:
+**EBD:**
 - Group Self-Evaluation not complete
 
-A4:
+**A4:**
 - Roles are not entirely defined, no directionality is presented on associations
 - Not all business rules are represented (e.g., user voting on own content, BR04?)
 - Classes do not support all user stories (e.g., Other Users News Feeds, US24?)
@@ -28,7 +28,7 @@ A4:
 - No restriction related to numerical attributes
 - Automatic primary keys are presented
 
-A5:
+**A5:**
 - Code executed with errors (missing ; in schema creation line)
 - Remaining code executed without errors
 - No justification for normal form is presented
@@ -37,7 +37,7 @@ A5:
 - Not all associations and their FKs represented (e.g., Notification class is not represented in compact notation)
 - Generalizations are not correctly defined (e.g., Notification and subsequent classes)
 
-A6:
+**A6:**
 - Code executed with errors (missing ; in schema creation line)
 - Population script runs with errors (violation of foreign key constraint comments_ownerid_fkey)
 - In FTS, field weighting is provided in the code, but not mentioned in the index text
