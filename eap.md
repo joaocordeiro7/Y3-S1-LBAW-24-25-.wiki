@@ -75,17 +75,43 @@ openapi: 3.0.0
 
 > Identify the web resources that were implemented in the prototype.
 
-> Module M01: Module Name
+> Module M01: Module Authentification
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-| R01: Web resource name | URL to access the web resource |
+| R101: Login Form | GET /login |
+| R102: Login action | POST /login |
+| R103: Register Form | GET /register |
+| R104: Register action | POST /register |
+| R105: Register Form | GET /register |
+| R106: Logout action | GET /logout |
 
-...
+> Module M02: Module User
 
-> Module M02: Module Name
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R201: Show user profile | GET /users/{id} |
+| R102: Show edit profile form | GET /users/{id}/edit |
+| R203: Edit profile action | POST /api/users/{id}/edit |
 
-...
+> Module M03: Module Posts
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R301: Post creation Form | GET /createPosts |
+| R302: Post creation action | POST /api/createPosts |
+| R303: Show post | GET /post/{id} |
+| R304: Edit post action | POST /post/edit/{id} |
+| R305: Delete post action | POST /deletePost{id} |
+
+> Module M03: Module Posts
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R401: Show admin dashboard | GET /admin |
+| R402: Create new user action | POST /admin/create |
+| R403: Edit user profile action | POST /admin/edit/{id} |
+
 
 ### 2. Prototype
 
