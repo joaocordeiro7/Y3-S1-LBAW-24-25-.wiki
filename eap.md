@@ -52,22 +52,22 @@ openapi: 3.0.0
 
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
-| US01 | Register | High | João Cordeiro | As a visitor, I want to register, so that I can authenticate myself into the system. |
-| US02 | Login | High | João Cordeiro | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
+| US01 | Register | High | Rafael Campeão | As a visitor, I want to register, so that I can authenticate myself into the system. |
+| US02 | Login | High | Rafael Campeão | As a visitor, I want to be able to login, so that I can enter my account and have access privileged information. |
 | US03 | Top News Feed | High | Luana Lima | As a user, I want to see the top news feed, so that I can remain up to date with popular topics. |
-| US04 | See News Item | High | Luana Lima | As a user, I want to see a news item, so that I can read the entire article. |
-| US05 | Exact Match Search | High | João Cordeiro | As a user, I want to search for news articles using an exact phrase, so that I can quickly find content that matches my specific query without unrelated results. |
-| US06 | Full-Text Search | High | João Cordeiro | As a user, I want to perform a full-text search across all articles, so that I can find content that contains the keywords or phrases I'm looking for within the body of the text. |
+| US04 | See News Item | High | Rafael Campeão | As a user, I want to see a news item, so that I can read the entire article. |
+| US05 | Exact Match Search | High | Miguel Neri | As a user, I want to search for news articles using an exact phrase, so that I can quickly find content that matches my specific query without unrelated results. |
+| US06 | Full-Text Search | High | Miguel Neri | As a user, I want to perform a full-text search across all articles, so that I can find content that contains the keywords or phrases I'm looking for within the body of the text. |
 | US19 | Logout | High | Luana Lima | As a reader, I want to logout, so that i can leave my account. |
-| US20 | Profile Page | High | Miguel Neri | As a reader, I want to have a profile page, so that my information can be displayed. |
-| US21 | Edit Profile | High | Miguel Neri | As a reader, I want to be able to edit my profile, so that I can update my profile. |
-| US22 | See Other Profiles | High | Miguel Neri | As a reader, I want to see other users profile, so that I can know more about them. |
+| US20 | Profile Page | High | João Cordeiro | As a reader, I want to have a profile page, so that my information can be displayed. |
+| US21 | Edit Profile | High | João Cordeiro | As a reader, I want to be able to edit my profile, so that I can update my profile. |
+| US22 | See Other Profiles | High | João Cordeiro | As a reader, I want to see other users profile, so that I can know more about them. |
 | US23 | News Item Details | High | Rafael Campeão | As a reader, I want to see a news item details, so that I can see its author, the publication date and the votes. |
-| US24 | Other Users News Feeds | High | Miguel Neri | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
+| US24 | Other Users News Feeds | High | Luana Lima | As a reader, I want to view other users news feeds, so I can check what they have been writing about. |
 | US51 | Create News Item | High | Rafael Campeão | As an author, I want to create a news item, so that I can share my news. |
 | US52 | Edit my news | High | Rafael Campeão | As an author, I want to edit the news I post, so that I can correct errors and keep the news up to date. |
 | US53 | Delete my news | High | Rafael Campeão | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
-| US57 | Administer Accounts | High | Luana Lima | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
+| US57 | Administer Accounts | High | João Cordeiro | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
 
 ...
 
