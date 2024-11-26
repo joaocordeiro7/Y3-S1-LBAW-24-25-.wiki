@@ -28,9 +28,7 @@
 
 ### 3. OpenAPI Specification
 
-> OpenAPI specification in YAML format to describe the vertical prototype's web resources.
-
-> Link to the `a7_openapi.yaml` file in the group's repository.
+> Section for [The Bulletin OpenAPI specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/a7_openapi.yaml)
 
 ```yaml
 openapi: 3.0.0
@@ -104,7 +102,7 @@ openapi: 3.0.0
 | R305: Delete post action | DELETE /deletePost{id} |
 | R306: Search.. |  |
 
-> Module M03: Module Posts
+> Module M04: Module Admin
 
 | Web Resource Reference | URL |
 |------------------------|-----|
