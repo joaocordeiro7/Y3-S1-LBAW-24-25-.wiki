@@ -11,8 +11,8 @@
 | Modules | Description |
 |---------|-------------|
 | M01: Authentication | Web resources associated with user authentication and registration, with features such as login/logout and registration. |
-| M02: User | Web resources associated with user information such as view own and others profile and edit own profile|
-| M03: Posts | Web resources assosiated with posts and comments such as create edit and delete news, a detailed page for news items, top news feed and exact match search|
+| M02: User | Web resources associated with user information such as view own and others profile and edit own profile |
+| M03: Posts | Web resources assosiated with posts and comments such as create edit and delete news, a detailed page for news items, top news feed and exact match search |
 | M04: Administrator | Web resources associated with features required by admins |
 | M05: Comments | Web resources associated with comments such as make comments on posts, respond to comments, edit comments, delete comments, upvote and downvote, seeing comments on posts |
 
@@ -80,11 +80,10 @@ openapi: 3.0.0
 | Web Resource Reference | URL |
 |------------------------|-----|
 | R101: Login Form | GET /login |
-| R102: Login action | POST /login |
-| R103: Register Form | GET /register |
-| R104: Register action | POST /register |
-| R105: Register Form | GET /register |
-| R106: Logout action | GET /logout |
+| R102: Login Action | POST /login |
+| R103: Logout Action | POST /logout |
+| R104: Register Form | GET /register |
+| R105: Register Form | POST /register |
 
 > Module M02: Module User
 
@@ -102,7 +101,8 @@ openapi: 3.0.0
 | R302: Post creation action | POST /api/createPosts |
 | R303: Show post | GET /post/{id} |
 | R304: Edit post action | POST /post/edit/{id} |
-| R305: Delete post action | POST /deletePost{id} |
+| R305: Delete post action | DELETE /deletePost{id} |
+| R306: Search.. |  |
 
 > Module M03: Module Posts
 
@@ -110,8 +110,7 @@ openapi: 3.0.0
 |------------------------|-----|
 | R401: Show admin dashboard | GET /admin |
 | R402: Create new user action | POST /admin/create |
-| R403: Edit user profile action | POST /admin/edit/{id} |
-
+| R403: Edit user profile action | POST /api/admin/edit/{id} |
 
 ### 2. Prototype
 
