@@ -14,7 +14,6 @@
 | M02: User | Web resources associated with user information such as view own and others profile and edit own profile |
 | M03: Posts | Web resources assosiated with posts and comments such as create edit and delete news, a detailed page for news items, top news feed and exact match search |
 | M04: Administrator | Web resources associated with features required by admins |
-| M05: Comments | Web resources associated with comments such as make comments on posts, respond to comments, edit comments, delete comments, upvote and downvote, seeing comments on posts |
 
 ### 2. Permissions
 
@@ -46,8 +45,6 @@ openapi: 3.0.0
 
 #### 1.1. Implemented User Stories
 
-
-
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
 | US01 | Register | High | Rafael Campeão | As a visitor, I want to register, so that I can authenticate myself into the system. |
@@ -67,10 +64,7 @@ openapi: 3.0.0
 | US53 | Delete my news | High | Rafael Campeão | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
 | US57 | Administer Accounts | High | João Cordeiro | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
 
-
-
 #### 1.2. Implemented Web Resources
-
 
 > Module M01: Module Authentification
 
@@ -114,9 +108,18 @@ openapi: 3.0.0
 
 ### 2. Prototype
 
-> Command to start the Docker image from the group's Container Registry. User credentials necessary to test all features. Link to the source code in the group's Git repository.
-
 ---
+
+In this prototype, our primary focus was on implementing the core functionalities of the project. While we didn’t prioritize the visual design, the interface is structured enough to provide a clear sense of the overall layout and ensure easy navigation throughout the website.
+
+Start the docker image: `docker run -d --name lbaw24104 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24104`
+
+Credentials:
+
+* admin user: admin@test.com | password
+* regular user: t4@test.com | password
+
+The code is available at https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104
 
 ## Revision history
 
