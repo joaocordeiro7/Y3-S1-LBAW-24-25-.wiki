@@ -108,6 +108,8 @@ openapi: 3.0.0
 
 In this prototype, our primary focus was on implementing the core functionalities of the project. While we didn’t prioritize the visual design, the interface is structured enough to provide a clear sense of the overall layout and ensure easy navigation throughout the website.
 
+Start the docker image: `docker run -d --name lbaw24104 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24104`
+
 Credentials:
 
 * admin user: admin@test.com | password
