@@ -46,8 +46,6 @@ openapi: 3.0.0
 
 #### 1.1. Implemented User Stories
 
-
-
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
 | US01 | Register | High | Rafael Campeão | As a visitor, I want to register, so that I can authenticate myself into the system. |
@@ -67,11 +65,7 @@ openapi: 3.0.0
 | US53 | Delete my news | High | Rafael Campeão | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
 | US57 | Administer Accounts | High | João Cordeiro | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
 
-
-
 #### 1.2. Implemented Web Resources
-
-
 
 > Module M01: Module Authentification
 
@@ -112,7 +106,14 @@ openapi: 3.0.0
 
 ### 2. Prototype
 
-> Command to start the Docker image from the group's Container Registry. User credentials necessary to test all features. Link to the source code in the group's Git repository.
+In this prototype, our primary focus was on implementing the core functionalities of the project. While we didn’t prioritize the visual design, the interface is structured enough to provide a clear sense of the overall layout and ensure easy navigation throughout the website.
+
+Credentials:
+
+* admin user: admin@test.com | password
+* regular user: t4@test.com | password
+
+The code is available at https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104
 
 ---
 
