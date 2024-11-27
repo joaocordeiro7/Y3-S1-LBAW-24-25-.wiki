@@ -36,7 +36,7 @@ info:
   title: 'The Bulletin API'
   description: 'The Bulletin Web Resources Specification (A7)'
 servers:
-  - url: https://lbaw24104.lbaw.fe.up.pt
+  - url: http://localhost:8001/
 externalDocs:
   description: Find more info here
   url: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/wikis/eap
