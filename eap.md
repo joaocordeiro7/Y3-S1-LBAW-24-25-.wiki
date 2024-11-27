@@ -46,7 +46,7 @@ openapi: 3.0.0
 
 #### 1.1. Implemented User Stories
 
-> Identify the user stories that were implemented in the prototype.
+
 
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
@@ -67,11 +67,11 @@ openapi: 3.0.0
 | US53 | Delete my news | High | Rafael Campeão | As an author, I want to be able to delete the news I post, so that in case I notice on time that I made a mistake. |
 | US57 | Administer Accounts | High | João Cordeiro | As a System Manager, I want to administer user accounts, so that I can create, view and edit them. |
 
-...
+
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.
+
 
 > Module M01: Module Authentification
 
