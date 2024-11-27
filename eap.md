@@ -775,8 +775,7 @@ The code is available at https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104
 
 Changes made to the first submission:
 
-1. Item 1
-2. ..
+
 
 ---
 
