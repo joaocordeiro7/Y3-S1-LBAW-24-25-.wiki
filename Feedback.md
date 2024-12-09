@@ -43,3 +43,17 @@
 - In FTS, field weighting is provided in the code, but not mentioned in the index text
 - Indexes are proposed to PKs (e.g., tag_id, post_id)
 - Justification for Triggers included in description, unusual format
+
+**EAP:**
+- Revision History not present or without meaningful data
+
+**A7:**
+- US03, US06, US22 not specified in YAML
+- Granularity of modules could be further improved (e.g., Search Module, Static Pages Module, Individual Profile, etc.)
+- Description of permissions per role could be further improved
+
+**A8:**
+- Only exact-match search implemented (searches look for keywords, unlike full-text)
+- No AJAX or API features are implemented
+- Only one custom policy is implemented
+- No delete features are implemented
