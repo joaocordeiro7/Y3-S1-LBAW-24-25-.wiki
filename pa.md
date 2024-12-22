@@ -21,22 +21,22 @@
 
 > Administration URL: URL
 
-| Email | Password |
-|-------|----------|
-| admin@bulletin.com | password |
+| Username | Password |
+|----------|----------|
+| admin | password |
 
 #### 2.2. User Credentials
 
-| Type | Email | Password |
-|------|-------|----------|
-| basic account | flavio2718@gmail.com | password |
-| news editor | tuganews@gmail.com | password |
+| Type | Username | Password |
+|------|----------|----------|
+| basic account | user 1 | password |
+| news editor | user 1 | password |
 
 ### 3. Application Help
 
 > Help has been implemented on alert messages and on some static pages, like “Contacts”, “About us” and “Features”.
 >
-> You can access these pages by pressing the buttons in the main menu.
+> You can access these pagesby pressing the buttons in the main menu.
 
 Prints
 
@@ -147,7 +147,7 @@ New low priority user stories were added:
 | US30 | Downvote News Items/Comments | M03: Posts | Medium | **Luana Lima** | 100% |
 | US31 | Change Vote on News Item/Comment | M03: Posts | Medium | **Luana Lima** | 100% |
 | US32 | Remove Vote on News Item/Comment | M03: Posts | Medium | **Luana Lima** | 100% |
-| US33 | Comment on News Item | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US33 | Comment on News Item | M03: Posts | Medium | **Miguel Neri** | 100% |
 | US34 | See Users Reputation | M02: User | Medium | **Luana Lima** | 100% |
 | US35 | See Post Tags | M03: Posts | Medium | **Luana Lima** | 100% |
 | US36 | Follow Users | M03: Posts | Medium | **Rafael Campeão** | 100% |
@@ -167,7 +167,19 @@ New low priority user stories were added:
 | US60 | Unblock Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US61 | Administrator Account | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US62 | Manage Topic Proposals | M04: Administrator | Medium | **João Cordeiro** | 100% |
-| US45 | Propose News Topics | M02: Users | Medium | **João Cordeiro** | 100% |
+| US45 | Propose News Topics | M02: Users | Low(Medium) | **João Cordeiro** | 100% |
+| US18 | Ordering of Results | M03: Posts | Low | **Miguel Neri** | 100% |
+| US46 | Appeal for Unblock | M02: Users | Low |  | 0% |
+| US47 | Add to Favorites | M02: Users | Low |  | 0% |
+| US48 | Remove from Favorites | M02: Users | Low |  | 0% |
+| US49 | Report News Items and Comments | M02: Users | Low |  | 0% |
+| US50 | Report User | M02: Users | Low |  | 0% |
+| US63 | Manage Reports | M04: Administrator | Low |  | 0% |
+| US64 | Delete News | M04: Administrator | Low | **Rafael Campeão** | 100% |
+| US65 | Promote user to System Manager | M04: Administrator | Low | **Luana Lima** | 100% |
+| US66 | See list of followers and following | M02: Users | Low | **Luana Lima** | 100% |
+| US67 | Tag page | M03: Posts | Low | **Luana Lima** | 100% |
+| US68 | Reply to a comment | M03: Posts | Low | **Miguel Neri** | 100% |
 
 ---
 
@@ -206,4 +218,4 @@ GROUP104, 18/12/2024
 * João Cordeiro, up202205682@up.pt
 * Luana Lima, up202205682@up.pt
 * Miguel Neri, up202006475@up.pt
-* Rafael Campeão, up202207553@up.pt (editor)
+* Rafael Campeão, up202207553@up.pt
