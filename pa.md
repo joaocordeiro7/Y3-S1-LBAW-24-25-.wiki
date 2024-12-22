@@ -34,19 +34,37 @@
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.
+**Client-Side Validation**
+
+Client-side validation was used to grant users immediate feedback on their input, improving the user experience by reducing errors before submission. We implemented client-side validation using HTML attributes and JavaScript functions, ensuring that most common input errors were caught early.
+
+Example of trying to edit profile leaving a blank username:
+
+![fe_val.png](uploads/e5c671145f0be8f0a19b73f775635f60/fe_val.png)
+
+**Server-Side Validation**
+
+Server-side validation was used to grant reliable validation of all input data, even if client-side mechanisms failed or were bypassed. We used Laravel's built-in tools and custom rules to validate and sanitize data before processing it further.
+
+Example of a back-end input-validation:
+
+![be-laravel.png](uploads/963f8f67800474dc13c4c7079f6a814b/be-laravel.png)
+
+Example of a custom back-end input validation:
+
+![be-custom.png](uploads/1bf47660d3065d410bd37f9222353e8c/be-custom.png)
 
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> HTML: https://validator.w3.org/nu/\\ CSS: https://jigsaw.w3.org/css-validator/
+> HTML: https://validator.w3.org/nu/\\\\ CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
@@ -54,7 +72,7 @@
 
 **Database Schema**
 
-* New table for banned users: 'blacklist'; 
+* New table for banned users: 'blacklist';
 * New table for topic proposals: 'topic_proposals';
 
 ### 8. Implementation Details
