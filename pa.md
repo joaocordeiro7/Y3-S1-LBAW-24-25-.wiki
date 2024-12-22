@@ -1,15 +1,22 @@
 # PA: Product and Presentation
 
-The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
+> The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
+
 
 ## A9: Product
 
-> Brief presentation of the product developed.
+> The Bulletin final product represents the implementation of the information system conceptualized in the earlier stages (A1 to A7), utilizing PHP and the Laravel Framework to create dynamic web pages, AJAX for enhanced user experience, and PostgreSQL as the database solution. 
+The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.\
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.
+> The release with the final version of the source code in the group's Git repository is available[ here](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2255/-/tags), in PA tag.
+
+> Full Docker command to launch the image available in the group's GitLab Container Registry using the production database:
+
+```
+
+```
 
 ### 2. Usage
 
