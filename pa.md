@@ -2,11 +2,9 @@
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
 
-
 ## A9: Product
 
-> The Bulletin final product represents the implementation of the information system conceptualized in the earlier stages (A1 to A7), utilizing PHP and the Laravel Framework to create dynamic web pages, AJAX for enhanced user experience, and PostgreSQL as the database solution. 
-The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting.
+> The Bulletin final product represents the implementation of the information system conceptualized in the earlier stages (A1 to A7), utilizing PHP and the Laravel Framework to create dynamic web pages, AJAX for enhanced user experience, and PostgreSQL as the database solution. The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting.
 
 ### 1. Installation
 
@@ -15,7 +13,6 @@ The Bulletin is a community-driven news platform that empowers users to submit, 
 > Full Docker command to launch the image available in the group's GitLab Container Registry using the production database:
 
 ```
-
 ```
 
 ### 2. Usage
@@ -37,7 +34,11 @@ The Bulletin is a community-driven news platform that empowers users to submit, 
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.
+> Help has been implemented in on alert messages and on some static pages, like “Contacts”, “About us” and “Features”.
+>
+> You can access these pagesby pressing the buttons in the main menu.
+
+Prints
 
 ### 4. Input Validation
 
@@ -65,13 +66,13 @@ Example of a custom back-end input validation:
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> HTML: https://validator.w3.org/nu/\\\\\\\\\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
+> HTML: https://validator.w3.org/nu/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
@@ -81,6 +82,16 @@ Example of a custom back-end input validation:
 
 * New table for banned users: 'blacklist';
 * New table for topic proposals: 'topic_proposals';
+
+
+**Triggers**
+
+* Update trigger 09 'update_reputation_posts': Updates the reputation of the user who interacted with a post based on upvotes or downvotes (BR02);
+* Update trigger 10 ‘update_reputation_comments’: Updates the reputation of the user who interacted with a comment based on upvotes or downvotes (BR02);
+* Update trigger 11 'update_reputation_posts_removed_like': Adjusts the user's reputation when a like or dislike is removed from a post (BR02);
+* Update trigger 12 ‘update_reputation_comments_removed_like’: Adjusts the user's reputation when a like or dislike is removed from a comment (BR02);
+* New trigger 15 'update_reputation_posts_changed_like': Adjusts the user's reputation when a like or dislike is changed from a post (BR02);
+* New trigger 16 ‘update_reputation_comments_changed_like’: Adjusts the user's reputation when a like or dislike is cheanged from a comment (BR02);
 
 ### 8. Implementation Details
 
