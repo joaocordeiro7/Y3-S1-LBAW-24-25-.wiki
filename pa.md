@@ -97,18 +97,11 @@ Example of a custom back-end input validation:
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.\
-> Include library name and reference, description of the use, and link to the example where it's used in the product.
-
 * [Mailtrap](https://mailtrap.io/) - for Password Recovery (US26) and Contacts (US17)
 * [FontAwesome](https://fontawesome.com/) - for icons and buttons (e.g Profile Page (US20)
 * [Bootstrap](https://getbootstrap.com/) - for frontend intuitiveness and responsiveness
 
 #### 8.2 User Stories
-
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below.
->
-> If there are new user stories, also include them in this table. The owner of the user story should have the name in **bold**. This table should be updated when a user story is completed and another one started.
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 |---------------|------|--------|----------|--------------|-------|
@@ -159,7 +152,6 @@ Example of a custom back-end input validation:
 | US42 | Notification on Voted Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US43 | Notification on Commented Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US44 | See Comment Details | M03: Posts | Medium | **Miguel Neri** | 100% |
-| US45 | Propose News Topics | M02: Users | Low(Medium) | **João Cordeiro** | 100% |
 | US54 | Add Tags to My News | M03: Posts | Medium | **Luana Lima** | 100% |
 | US55 | Likes on Posts Notifications | M03: Posts | Medium | **Luana Lima** | 100% |
 | US56 | Comments on Posts Notifications | M03: Posts | Medium | **Luana Lima** | 100% |
@@ -168,6 +160,18 @@ Example of a custom back-end input validation:
 | US60 | Unblock Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US61 | Administrator Account | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US62 | Manage Topic Proposals | M04: Administrator | Medium | **João Cordeiro** | 100% |
+| US45 | Propose News Topics | M02: Users | Low(Medium) | **João Cordeiro** | 100% |
+| US18 | Ordering of Results | M03: Posts | Low | **Miguel Neri** | 100% |
+| US46 | Appeal for Unblock | M02: Users | Low |  | 0% |
+| US47 | Add to Favorites | M02: Users | Low |  | 0% |
+| US48 | Remove from Favorites | M02: Users | Low |  | 0% |
+| US49 | Report News Items and Comments | M02: Users | Low |  | 0% |
+| US50 | Report User | M02: Users | Low |  | 0% |
+| US63 | Manage Reports | M04: Administrator | Low |  | 0% |
+| US64 | Delete News | M04: Administrator | Low | **Rafael Campeão** | 100% |
+| US65 | Promote user to System Manager | M04: Administrator | Low | **Luana Lima** | 100% |
+
+
 
 ---
 
