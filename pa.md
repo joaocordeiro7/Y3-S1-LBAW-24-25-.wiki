@@ -34,7 +34,7 @@
 
 ### 3. Application Help
 
-> Help has been implemented in on alert messages and on some static pages, like “Contacts”, “About us” and “Features”.
+> Help has been implemented on alert messages and on some static pages, like “Contacts”, “About us” and “Features”.
 >
 > You can access these pagesby pressing the buttons in the main menu.
 
@@ -93,6 +93,17 @@ Example of a custom back-end input validation:
 * New trigger 15 'update_reputation_posts_changed_like': Adjusts the user's reputation when a like or dislike is changed from a post (BR02);
 * New trigger 16 ‘update_reputation_comments_changed_like’: Adjusts the user's reputation when a like or dislike is cheanged from a comment (BR02);
 
+
+**User Stories**
+
+New low priority user stories were added:
+* US66 - See list of followers;
+* US67 - See list of following;
+* US68 - Tag page;
+* US68 - Reply to a comment;
+
+
+
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
@@ -147,14 +158,14 @@ Example of a custom back-end input validation:
 | US37 | Unfollow Users | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US38 | Follow Tags | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US39 | Unfollow Tags | M03: Posts | Medium | **Rafael Campeão** | 100% |
-| US40 | Edit Own Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
-| US41 | Delete Own Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US40 | Edit Own Comments | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US41 | Delete Own Comments | M03: Posts | Medium | **Miguel Neri** | 100% |
 | US42 | Notification on Voted Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US43 | Notification on Commented Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US44 | See Comment Details | M03: Posts | Medium | **Miguel Neri** | 100% |
 | US54 | Add Tags to My News | M03: Posts | Medium | **Luana Lima** | 100% |
-| US55 | Likes on Posts Notifications | M03: Posts | Medium | **Luana Lima** | 100% |
-| US56 | Comments on Posts Notifications | M03: Posts | Medium | **Luana Lima** | 100% |
+| US55 | Likes on Posts Notifications | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US56 | Comments on Posts Notifications | M03: Posts | Medium | **Rafael Campeão** | 100% |
 | US58 | Delete Accounts | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US59 | Block Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US60 | Unblock Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
@@ -170,6 +181,10 @@ Example of a custom back-end input validation:
 | US63 | Manage Reports | M04: Administrator | Low |  | 0% |
 | US64 | Delete News | M04: Administrator | Low | **Rafael Campeão** | 100% |
 | US65 | Promote user to System Manager | M04: Administrator | Low | **Luana Lima** | 100% |
+| US66 | See list of followers | M02: Users | Low | **Luana Lima** | 100% |
+| US67 | See list of following | M02: Users | Low | **Luana Lima** | 100% |
+| US68 | Tag page | M03: Posts | Low | **Luana Lima** | 100% |
+| US68 | Reply to a comment | M03: Posts | Low | **Miguel Neri** | 100% |
 
 
 
