@@ -2,96 +2,141 @@
 
 > The Bulletin is a community-driven news platform that empowers users to submit, vote on, and discuss news stories. It offers personalized feeds based on user interests, enabling people to engage with relevant content while shaping its visibility through voting. With a reputation system that rewards quality contributions and moderation tools to maintain platform integrity, The Bulletin fosters a respectful and collaborative environment. Accessible on all devices, it aims to create a democratic space where users actively participate in curating and discussing the news.
 
-
 ## A9: Product
 
-> Brief presentation of the product developed.  
+> Brief presentation of the product developed.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.  
+> Link to the release with the final version of the source code in the group's Git repository.\
+> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.
 
 ### 2. Usage
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+> Administration URL: URL
 
 | Username | Password |
-| -------- | -------- |
-| admin    | password |
+|----------|----------|
+| admin | password |
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Password |
-| ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+| Type | Username | Password |
+|------|----------|----------|
+| basic account | user 1 | password |
+| news editor | user 1 | password |
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
+> Describe where help has been implemented, pointing to working examples.
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.
 
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/  
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\
+> Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->   
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+>
+> HTML: https://validator.w3.org/nu/\
+> CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
-
+> Describe the revisions made to the project since the requirements specification stage.
 
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
+> Include reference to all the libraries and frameworks used in the product.\
+> Include library name and reference, description of the use, and link to the example where it's used in the product.
 
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
+> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below.
 >
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
+> If there are new user stories, also include them in this table. The owner of the user story should have the name in **bold**. This table should be updated when a user story is completed and another one started.
 
-| US Identifier | Name    | Module | Priority                       | Team Members               | State  |
-| ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | High | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Medium | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Low | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Low | -                 |   0%  | 
-
+| US Identifier | Name | Module | Priority | Team Members | State |
+|---------------|------|--------|----------|--------------|-------|
+| US01 | Register | M01: Authentication | High | **Rafael Campeão** | 100% |
+| US02 | Login | M01: Authentication | High | **Rafael Campeão** | 100% |
+| US03 | Top News Feed | M03: Posts | High | **Luana Lima** | 100% |
+| US04 | See News Item | M03: Posts | High | **Rafael Campeão** | 100% |
+| US05 | Exact Match Search | M03: Posts | High | **Miguel Neri** | 100% |
+| US06 | Full-Text Search | M03: Posts | High | **Miguel Neri** | 100% |
+| US19 | Logout | M01: Authentication | High | **Luana Lima** | 100% |
+| US20 | Profile Page | M02: User | High | **João Cordeiro** | 100% |
+| US21 | Edit Profile | M02: User | High | **João Cordeiro** | 100% |
+| US22 | See Other Profiles | M02: User | High | **João Cordeiro** | 100% |
+| US23 | News Item Details | M03: Posts | High | **Rafael Campeão** | 100% |
+| US24 | Other Users News Feeds | M03: Posts | High | **Luana Lima** | 100% |
+| US51 | Create News Item | M03: Posts | High | **Rafael Campeão** | 100% |
+| US52 | Edit my News | M03: Posts | High | **Rafael Campeão** | 100% |
+| US53 | Delete my News | M03: Posts | High | **Rafael Campeão** | 100% |
+| US57 | Administer Accounts | M04: Administrator | High | **João Cordeiro** | 100% |
+| US07 | View News Items Comments | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US08 | Recent News Feed | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US09 | Search News Items/Comments | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US10 | Search over Multiple Attributes | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US11 | Search Filters | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US12 | Placeholders in Form Input Fields | M02: User | Medium | **Miguel Neri,** João Cordeiro, Rafael Campeão, Luana Lima | 100% |
+| US13 | Contextual Error Messages | M02: User | Medium | **Miguel Neri,** João Cordeiro, Rafael Campeão, Luana Lima | 100% |
+| US14 | Contextual Help | M02: User | Medium | **Miguel Neri** | 100% |
+| US15 | About Us | M02: User | Medium | **Miguel Neri** | 100% |
+| US16 | Main Features | M02: User | Medium | **João Cordeiro** | 100% |
+| US17 | Contacts | M02: User | Medium | **João Cordeiro** | 100% |
+| US25 | Delete My Account | M02: User | Medium | **João Cordeiro** | 100% |
+| US26 | Password Recovery | M01: Authentication | Medium | **João Cordeiro** | 100% |
+| US27 | Profile Picture | M02: User | Medium | **João Cordeiro** | 100% |
+| US28 | Personalised Notifications | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US29 | Upvote News Items/Comments | M03: Posts | Medium | **Luana Lima** | 100% |
+| US30 | Downvote News Items/Comments | M03: Posts | Medium | **Luana Lima** | 100% |
+| US31 | Change Vote on News Item/Comment | M03: Posts | Medium | **Luana Lima** | 100% |
+| US32 | Remove Vote on News Item/Comment | M03: Posts | Medium | **Luana Lima** | 100% |
+| US33 | Comment on News Item | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US34 | See Users Reputation | M02: User | Medium | **Luana Lima** | 100% |
+| US35 | See Post Tags | M03: Posts | Medium | **Luana Lima** | 100% |
+| US36 | Follow Users | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US37 | Unfollow Users | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US38 | Follow Tags | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US39 | Unfollow Tags | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US40 | Edit Own Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US41 | Delete Own Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US42 | Notification on Voted Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US43 | Notification on Commented Comments | M03: Posts | Medium | **Rafael Campeão** | 100% |
+| US44 | See Comment Details | M03: Posts | Medium | **Miguel Neri** | 100% |
+| US45 | Propose News Topics | M02: Users | Low(Medium) | **João Cordeiro** | 100% |
+| US54 | Add Tags to My News | M03: Posts | Medium | **Luana Lima** | 100% |
+| US55 | Likes on Posts Notifications | M03: Posts | Medium | **Luana Lima** | 100% |
+| US56 | Comments on Posts Notifications | M03: Posts | Medium | **Luana Lima** | 100% |
+| US58 | Delete Accounts | M04: Administrator | Medium | **João Cordeiro** | 100% |
+| US59 | Block Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
+| US60 | Unblock Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
+| US61 | Administrator Account | M04: Administrator | Medium | **João Cordeiro** | 100% |
+| US62 | Manage Topic Proposals | M04: Administrator | Medium | **João Cordeiro** | 100% |
 
 ---
 
-
 ## A10: Presentation
- 
+
 > This artifact corresponds to the presentation of the product.
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
+> Brief presentation of the product and its main features (2 paragraphs max).
 >
 > Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
-
 
 ### 2. Video presentation
 
@@ -100,17 +145,16 @@
 > - Upload the lbawYYgg.mp4 file to Moodle.
 > - The video must not exceed 2 minutes.
 
-
 ---
-
 
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
 
-***
+1. Item 1
+2. ..
+
+---
 
 GROUP104, 18/12/2024
 
