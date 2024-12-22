@@ -52,19 +52,19 @@ Example of a back-end input-validation:
 
 Example of a custom back-end input validation:
 
-![be-custom.png](uploads/1bf47660d3065d410bd37f9222353e8c/be-custom.png)
+![be-custom.png](uploads/9006d5561da6444371862d7e79cd357e/be-custom.png)
 
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> HTML: https://validator.w3.org/nu/\\\\ CSS: https://jigsaw.w3.org/css-validator/
+> HTML: https://validator.w3.org/nu/\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
