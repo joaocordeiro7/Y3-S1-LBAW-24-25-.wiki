@@ -66,13 +66,13 @@ Example of a custom back-end input validation:
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> HTML: https://validator.w3.org/nu/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
+> HTML: https://validator.w3.org/nu/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
@@ -83,7 +83,6 @@ Example of a custom back-end input validation:
 * New table for banned users: 'blacklist';
 * New table for topic proposals: 'topic_proposals';
 
-
 **Triggers**
 
 * Update trigger 09 'update_reputation_posts': Updates the reputation of the user who interacted with a post based on upvotes or downvotes (BR02);
@@ -93,16 +92,13 @@ Example of a custom back-end input validation:
 * New trigger 15 'update_reputation_posts_changed_like': Adjusts the user's reputation when a like or dislike is changed from a post (BR02);
 * New trigger 16 ‘update_reputation_comments_changed_like’: Adjusts the user's reputation when a like or dislike is cheanged from a comment (BR02);
 
-
 **User Stories**
 
 New low priority user stories were added:
-* US66 - See list of followers;
-* US67 - See list of following;
-* US68 - Tag page;
+
+* US66 - See list of followers and following;
+* US67 - Tag page;
 * US68 - Reply to a comment;
-
-
 
 ### 8. Implementation Details
 
@@ -181,12 +177,9 @@ New low priority user stories were added:
 | US63 | Manage Reports | M04: Administrator | Low |  | 0% |
 | US64 | Delete News | M04: Administrator | Low | **Rafael Campeão** | 100% |
 | US65 | Promote user to System Manager | M04: Administrator | Low | **Luana Lima** | 100% |
-| US66 | See list of followers | M02: Users | Low | **Luana Lima** | 100% |
-| US67 | See list of following | M02: Users | Low | **Luana Lima** | 100% |
-| US68 | Tag page | M03: Posts | Low | **Luana Lima** | 100% |
+| US66 | See list of followers and following | M02: Users | Low | **Luana Lima** | 100% |
+| US67 | Tag page | M03: Posts | Low | **Luana Lima** | 100% |
 | US68 | Reply to a comment | M03: Posts | Low | **Miguel Neri** | 100% |
-
-
 
 ---
 
@@ -196,7 +189,9 @@ New low priority user stories were added:
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).
+> The Bulletin is a web-based platform designed to enhance how users interact with and manage news. In an era where people want more control over the news they consume and share, this system allows readers and contributors to submit, vote on, and discuss news. The motivation behind The Bulletin is to foster a collaborative environment where users can shape the news narrative, creating a democratic platform driven by community engagement. 
+>
+> The platform enables users to submit news, vote on news items and comments, and engage with others through discussions. It offers personalized news feeds, the ability to follow specific tags or users and an advanced search functionality (allowing search through filters or tags and having different types of match search). The system includes voting mechanisms that affect user reputation.
 >
 > Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
 
