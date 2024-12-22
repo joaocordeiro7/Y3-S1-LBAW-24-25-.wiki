@@ -66,13 +66,13 @@ Example of a custom back-end input validation:
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> HTML: https://validator.w3.org/nu/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
+> HTML: https://validator.w3.org/nu/\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
@@ -167,19 +167,7 @@ New low priority user stories were added:
 | US60 | Unblock Users | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US61 | Administrator Account | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US62 | Manage Topic Proposals | M04: Administrator | Medium | **João Cordeiro** | 100% |
-| US45 | Propose News Topics | M02: Users | Low(Medium) | **João Cordeiro** | 100% |
-| US18 | Ordering of Results | M03: Posts | Low | **Miguel Neri** | 100% |
-| US46 | Appeal for Unblock | M02: Users | Low |  | 0% |
-| US47 | Add to Favorites | M02: Users | Low |  | 0% |
-| US48 | Remove from Favorites | M02: Users | Low |  | 0% |
-| US49 | Report News Items and Comments | M02: Users | Low |  | 0% |
-| US50 | Report User | M02: Users | Low |  | 0% |
-| US63 | Manage Reports | M04: Administrator | Low |  | 0% |
-| US64 | Delete News | M04: Administrator | Low | **Rafael Campeão** | 100% |
-| US65 | Promote user to System Manager | M04: Administrator | Low | **Luana Lima** | 100% |
-| US66 | See list of followers and following | M02: Users | Low | **Luana Lima** | 100% |
-| US67 | Tag page | M03: Posts | Low | **Luana Lima** | 100% |
-| US68 | Reply to a comment | M03: Posts | Low | **Miguel Neri** | 100% |
+| US45 | Propose News Topics | M02: Users | Medium | **João Cordeiro** | 100% |
 
 ---
 
@@ -189,7 +177,7 @@ New low priority user stories were added:
 
 ### 1. Product presentation
 
-> The Bulletin is a web-based platform designed to enhance how users interact with and manage news. In an era where people want more control over the news they consume and share, this system allows readers and contributors to submit, vote on, and discuss news. The motivation behind The Bulletin is to foster a collaborative environment where users can shape the news narrative, creating a democratic platform driven by community engagement. 
+> The Bulletin is a web-based platform designed to enhance how users interact with and manage news. In an era where people want more control over the news they consume and share, this system allows readers and contributors to submit, vote on, and discuss news. The motivation behind The Bulletin is to foster a collaborative environment where users can shape the news narrative, creating a democratic platform driven by community engagement.
 >
 > The platform enables users to submit news, vote on news items and comments, and engage with others through discussions. It offers personalized news feeds, the ability to follow specific tags or users and an advanced search functionality (allowing search through filters or tags and having different types of match search). The system includes voting mechanisms that affect user reputation.
 >
