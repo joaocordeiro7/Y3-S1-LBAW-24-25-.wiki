@@ -40,19 +40,22 @@
 
 > Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\
-> Usability: https://ux.sapo.pt/checklists/usabilidade/
+> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\\ Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
 > Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
 >
-> HTML: https://validator.w3.org/nu/\
-> CSS: https://jigsaw.w3.org/css-validator/
+> HTML: https://validator.w3.org/nu/\\ CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
 > Describe the revisions made to the project since the requirements specification stage.
+
+**Database Schema**
+
+* New table for banned users: 'blacklist'; 
+* New table for topic proposals: 'topic_proposals';
 
 ### 8. Implementation Details
 
@@ -60,6 +63,10 @@
 
 > Include reference to all the libraries and frameworks used in the product.\
 > Include library name and reference, description of the use, and link to the example where it's used in the product.
+
+* [Mailtrap](https://mailtrap.io/) - for Password Recovery (US26) and Contacts (US17)
+* [FontAwesome](https://fontawesome.com/) - for icons and buttons (e.g Profile Page (US20)
+* [Bootstrap](https://getbootstrap.com/) - for frontend intuitiveness and responsiveness
 
 #### 8.2 User Stories
 
