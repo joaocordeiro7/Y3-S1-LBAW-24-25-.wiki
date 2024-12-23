@@ -72,14 +72,17 @@ Example of a custom back-end input validation:
 >
 > https://ux.sapo.pt/checklists/usabilidade/
 >
-> The results can be accessed here: [accessibility](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/Checklist_de_Acessibilidade_-_SAPO_UX.pdf) and [usability](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/Checklist_de_Usabilidade_-_SAPO_UX.pdf)
+> The results can be accessed here: [accessibility](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/Checklist_de_Acessibilidade\_-\_SAPO_UX.pdf) and [usability](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/Checklist_de_Usabilidade\_-\_SAPO_UX.pdf).
 
 ### 6. HTML & CSS Validation
 
-> The HTML and CSS code were validated using the following tools:
-https://validator.w3.org/nu/ 
-CSS: https://jigsaw.w3.org/css-validator/
-> The results can be accessed here: [HTML](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/.pdf) and [CSS](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults.pdf)
+> The HTML and CSS code were validated using the following tools: 
+>
+> https://validator.w3.org/nu/
+>
+> https://jigsaw.w3.org/css-validator/ 
+>
+> The results can be accessed here: [HTML](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/.pdf) and [CSS](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults.pdf).
 
 ### 7. Revisions to the Project
 
