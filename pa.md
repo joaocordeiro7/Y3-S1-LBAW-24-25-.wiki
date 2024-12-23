@@ -78,9 +78,9 @@ Example of a custom back-end input validation:
 
 > The HTML and CSS code were validated using the following tools:
 >
-> https://validator.w3.org/nu/
+> (https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/HTMLvalidation)
 >
-> https://jigsaw.w3.org/css-validator/
+> (https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults)
 >
 > The results can be accessed here: [HTML](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/.pdf) and [CSS](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults.pdf).
 
@@ -92,6 +92,7 @@ Example of a custom back-end input validation:
 
 * New table for banned users: 'blacklist';
 * New table for topic proposals: 'topic_proposals';
+* changed composite keys for id;
 
 **Triggers**
 
