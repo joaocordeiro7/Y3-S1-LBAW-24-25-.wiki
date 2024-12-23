@@ -23,14 +23,14 @@
 
 | E-mail | Password |
 |--------|----------|
-| admin@test.com | password |
+| admin@test.com | 12345678 |
 
 #### 2.2. User Credentials
 
 | Type | E-mail | Password |
 |------|--------|----------|
-| basic account | t4@test.com | password |
-| news editor | [t3@test.com](mailto:t4@test.com) | password |
+| basic account | t4@test.com | 12345678 |
+| news editor | [t3@test.com](mailto:t4@test.com) | 12345678 |
 
 ### 3. Application Help
 
@@ -180,12 +180,12 @@ New low priority user stories were added:
 | US62 | Manage Topic Proposals | M04: Administrator | Medium | **João Cordeiro** | 100% |
 | US45 | Propose News Topics | M02: Users | Low(Medium) | **João Cordeiro** | 100% |
 | US18 | Ordering of Results | M03: Posts | Low | **Miguel Neri** | 100% |
-| US46 | Appeal for Unblock | M02: Users | Low |  | 0% |
-| US47 | Add to Favorites | M02: Users | Low |  | 0% |
-| US48 | Remove from Favorites | M02: Users | Low |  | 0% |
-| US49 | Report News Items and Comments | M02: Users | Low |  | 0% |
-| US50 | Report User | M02: Users | Low |  | 0% |
-| US63 | Manage Reports | M04: Administrator | Low |  | 0% |
+| US46 | Appeal for Unblock | M02: Users | Low | **Rafael Campeão** | 0% |
+| US47 | Add to Favorites | M02: Users | Low | **Miguel Neri** | 0% |
+| US48 | Remove from Favorites | M02: Users | Low | **Miguel Neri** | 0% |
+| US49 | Report News Items and Comments | M02: Users | Low | **Luana Lima** | 0% |
+| US50 | Report User | M02: Users | Low | **Luana Lima** | 0% |
+| US63 | Manage Reports | M04: Administrator | Low | **João Cordeiro** | 0% |
 | US64 | Delete News | M04: Administrator | Low | **Rafael Campeão** | 100% |
 | US65 | Promote user to System Manager | M04: Administrator | Low | **Luana Lima** | 100% |
 | US66 | See list of followers and following | M02: Users | Low | **Luana Lima** | 100% |
@@ -204,14 +204,10 @@ New low priority user stories were added:
 >
 > The platform enables users to submit news, vote on news items and comments, and engage with others through discussions. It offers personalized news feeds, the ability to follow specific tags or users and an advanced search functionality (allowing search through filters or tags and having different types of match search). The system includes voting mechanisms that affect user reputation.
 >
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+>
 
 ### 2. Video presentation
-
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
-
-> - Upload the lbawYYgg.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+> (https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/lbaw24104.mp4)
 
 ---
 
