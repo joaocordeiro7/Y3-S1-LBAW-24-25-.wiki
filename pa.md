@@ -13,6 +13,7 @@
 > Full Docker command to launch the image available in the group's GitLab Container Registry using the production database:
 
 ```
+docker run -d --name lbaw24104 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24104
 ```
 
 ### 2. Usage
