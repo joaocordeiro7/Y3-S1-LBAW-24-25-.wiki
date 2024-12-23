@@ -216,10 +216,45 @@ New low priority user stories were added:
 
 ## Revision history
 
-Changes made to the first submission:
+**28/11 - 05/12:** 
 
-1. Item 1
-2. ..
+High priority user stories were refined and started working on medium priority.\
+By:
+
+* João Cordeiro
+* Luana Lima
+* Miguel Neri
+* Rafael Campeão
+
+**06/12 - 12/12:** 
+
+Working on medium priority user stories.\
+By:
+
+* João Cordeiro
+* Luana Lima
+* Miguel Neri
+* Rafael Campeão
+
+**13/12 - 18/12:** 
+
+Finishing medium priority user stories.\
+By:
+
+* João Cordeiro
+* Luana Lima
+* Miguel Neri
+* Rafael Campeão
+
+**19/12 - 23/12:** 
+
+Working on low priority user stories. Some user stories were refined. Wiki for PA was updated.\
+By:
+
+* João Cordeiro
+* Luana Lima
+* Miguel Neri
+* Rafael Campeão
 
 ---
 
