@@ -78,11 +78,11 @@ Example of a custom back-end input validation:
 
 > The HTML and CSS code were validated using the following tools:
 >
-> (https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/HTMLvalidation)
+> 
 >
-> (https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults)
+> 
 >
-> The results can be accessed here: [HTML](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/.pdf) and [CSS](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults.pdf).
+> The results can be accessed here: [HTML](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/HTMLvalidation) and [CSS](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults.pdf).
 
 ### 7. Revisions to the Project
 
