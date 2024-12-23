@@ -21,16 +21,16 @@
 
 > Administration URL: URL
 
-| Username | Password |
-|----------|----------|
-| admin | password |
+| E-mail | Password |
+|--------|----------|
+| admin@test.com | password |
 
 #### 2.2. User Credentials
 
-| Type | Username | Password |
-|------|----------|----------|
-| basic account | user 1 | password |
-| news editor | user 1 | password |
+| Type | E-mail | Password |
+|------|--------|----------|
+| basic account | t4@test.com | password |
+| news editor | [t3@test.com](mailto:t4@test.com) | password |
 
 ### 3. Application Help
 
@@ -76,11 +76,11 @@ Example of a custom back-end input validation:
 
 ### 6. HTML & CSS Validation
 
-> The HTML and CSS code were validated using the following tools: 
+> The HTML and CSS code were validated using the following tools:
 >
 > https://validator.w3.org/nu/
 >
-> https://jigsaw.w3.org/css-validator/ 
+> https://jigsaw.w3.org/css-validator/
 >
 > The results can be accessed here: [HTML](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/.pdf) and [CSS](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/blob/main/docs/cssValidatorResults.pdf).
 
