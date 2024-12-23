@@ -8,7 +8,7 @@
 
 ### 1. Installation
 
-> The release with the final version of the source code in the group's Git repository is available[ here](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2255/-/tags), in PA tag.
+> The release with the final version of the source code in the group's Git repository is available[ here](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24104/-/tags/PA), in PA tag.
 
 > Full Docker command to launch the image available in the group's GitLab Container Registry using the production database:
 
