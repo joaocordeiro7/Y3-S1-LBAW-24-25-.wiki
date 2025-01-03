@@ -57,3 +57,10 @@
 - No AJAX or API features are implemented
 - Only one custom policy is implemented
 - No delete features are implemented
+
+**A9:**
+- README.md was not updated
+- Minor errors on HTML validation report
+- Code comments could be improved
+- Policies solely used for Posts and Users
+- Revision history section with changes to A2 and A7 not included
